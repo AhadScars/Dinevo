@@ -3,6 +3,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { drizzle } from "drizzle-orm/sqlite-proxy";
 import { readEnv } from "../env";
+import { openPostgres, type Sql, type SqlValue } from "./query";
 import * as schema from "./schema";
 import { seedDemo } from "./seed";
 
@@ -68,7 +69,6 @@ CREATE INDEX IF NOT EXISTS idx_items_category ON menu_items(category_id, sort_or
 CREATE INDEX IF NOT EXISTS idx_qr_restaurant ON qr_codes(restaurant_id);
 `;
 
-type SqlValue = string | number | bigint | null | Uint8Array;
 type AppDatabase = ReturnType<typeof drizzle<typeof schema>>;
 
 function columnNames(sqlite: DatabaseSync, table: string): string[] {
@@ -175,15 +175,137 @@ function migrateRestaurantDetails(sqlite: DatabaseSync) {
   }
 }
 
-const globalForDb = globalThis as unknown as { dinevo?: AppDatabase };
+type Store = { kind: "sqlite"; sqlite: DatabaseSync } | { kind: "pg"; sql: Sql };
 
-function openDatabase(): AppDatabase {
+const globalForDb = globalThis as unknown as { dinevoStore?: AppDatabase };
+let store: Store | null = null;
+let opening: Promise<void> | null = null;
+
+function sqliteFile(databasePath: string) {
+  // Relative paths stay inside data/ so the file tracer does not follow the whole repo.
+  return path.isAbsolute(databasePath)
+    ? databasePath
+    : path.join(process.cwd(), "data", path.basename(databasePath));
+}
+
+type SqliteBind = string | number | bigint | Uint8Array | null;
+
+function sqliteBind(params: readonly SqlValue[] = []): SqliteBind[] {
+  return params.map((value) => (value === true ? 1 : value === false ? 0 : value) as SqliteBind);
+}
+
+function sqliteApi(sqlite: DatabaseSync): Sql {
+  return {
+    async exec(text) {
+      sqlite.exec(text);
+    },
+    async all(text, params = []) {
+      const statement = sqlite.prepare(text);
+      statement.setReturnArrays(true);
+      return statement.all(...sqliteBind(params)) as unknown[][];
+    },
+    async get(text, params = []) {
+      const statement = sqlite.prepare(text);
+      statement.setReturnArrays(true);
+      return statement.get(...sqliteBind(params)) as unknown[] | undefined;
+    },
+    async run(text, params = []) {
+      const info = sqlite.prepare(text).run(...sqliteBind(params));
+      return Number(info.changes);
+    },
+  };
+}
+
+const COPY_TABLES: Array<{ table: string; columns: string[] }> = [
+  { table: "plans", columns: ["id", "name", "duration_days", "active", "note", "created_at"] },
+  {
+    table: "restaurants",
+    columns: [
+      "id",
+      "name",
+      "city",
+      "address",
+      "owner_name",
+      "phone",
+      "gst_number",
+      "username",
+      "password_hash",
+      "welcome",
+      "status",
+      "plan_id",
+      "plan_starts_at",
+      "plan_ends_at",
+      "created_at",
+    ],
+  },
+  { table: "categories", columns: ["id", "restaurant_id", "name", "image", "sort_order"] },
+  {
+    table: "menu_items",
+    columns: [
+      "id",
+      "restaurant_id",
+      "category_id",
+      "name",
+      "description",
+      "price_paise",
+      "diet",
+      "available",
+      "sort_order",
+    ],
+  },
+  { table: "qr_codes", columns: ["id", "restaurant_id", "label", "token", "revoked_at", "created_at"] },
+];
+
+/** Copies the local SQLite file once. Existing Postgres rows stay, including prices and QR tokens. */
+async function copySqliteFile(sql: Sql, file: string) {
+  if (!fs.existsSync(file)) return;
+  const sqlite = new DatabaseSync(file, { readOnly: true });
+  sqlite.exec("PRAGMA busy_timeout = 5000;");
+  try {
+    for (const { table, columns } of COPY_TABLES) {
+      const statement = sqlite.prepare(`SELECT ${columns.join(", ")} FROM ${table}`);
+      statement.setReturnArrays(true);
+      const rows = statement.all() as unknown[][];
+      const marks = columns.map(() => "?").join(", ");
+      for (const row of rows) {
+        await sql.run(
+          `INSERT INTO ${table} (${columns.join(", ")}) VALUES (${marks}) ON CONFLICT DO NOTHING`,
+          row as SqlValue[],
+        );
+      }
+    }
+  } finally {
+    sqlite.close();
+  }
+}
+
+function hideConnectionString(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  return new Error(message.replace(/postgres(?:ql)?:\/\/\S+/gi, "postgresql://[hidden]"));
+}
+
+async function openStore() {
   const env = readEnv();
   if (!env.ok) throw new Error("Database env is not ready.");
-  // Relative paths stay inside data/ so the file tracer does not follow the whole repo.
-  const file = path.isAbsolute(env.databasePath)
-    ? env.databasePath
-    : path.join(process.cwd(), "data", path.basename(env.databasePath));
+  const file = sqliteFile(env.databasePath);
+  if (env.supabaseDbUrl) {
+    const { sql } = openPostgres(env.supabaseDbUrl);
+    try {
+      // CREATE TABLE on every cold start locks the tables and makes login time out.
+      const tables = await sql.get("SELECT to_regclass('public.qr_codes')");
+      if (!tables?.[0]) await sql.exec(SCHEMA);
+      const demo = await sql.get("SELECT id FROM restaurants WHERE username = ?", ["demo"]);
+      if (!demo) {
+        await copySqliteFile(sql, file);
+        await seedDemo(sql);
+      }
+      store = { kind: "pg", sql };
+    } catch (error) {
+      throw hideConnectionString(error);
+    }
+    return;
+  }
+
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new DatabaseSync(file);
   // DELETE journal survives the Windows drive mount used by this workspace. WAL often locks there.
@@ -192,32 +314,58 @@ function openDatabase(): AppDatabase {
   migrateUsername(sqlite);
   migrateRestaurantDetails(sqlite);
   migrateCategoryImage(sqlite);
-  seedDemo(sqlite);
+  await seedDemo(sqliteApi(sqlite));
+  store = { kind: "sqlite", sqlite };
+}
 
-  return drizzle(async (sql, params, method) => {
-    const statement = sqlite.prepare(sql);
+function ready() {
+  if (!opening) {
+    opening = openStore().catch((error) => {
+      opening = null;
+      store = null;
+      throw error;
+    });
+  }
+  return opening;
+}
+
+async function execute(sqlText: string, params: unknown[], method: string) {
+  await ready();
+  const current = store;
+  if (!current) throw new Error("Database is not open.");
+  const bind = (params as SqlValue[]).map((value) => (value === true ? 1 : value === false ? 0 : value));
+  if (current.kind === "sqlite") {
+    const statement = current.sqlite.prepare(sqlText);
     statement.setReturnArrays(true);
-    const bind = params as SqlValue[];
     if (method === "run") {
       const info = statement.run(...bind);
-      const payload: { rows: unknown[]; changes: number } = {
-        rows: [],
-        changes: Number(info.changes),
-      };
-      return payload;
+      return { rows: [] as unknown[], changes: Number(info.changes) };
     }
     if (method === "get") {
       const row = statement.get(...bind) as SqlValue[] | undefined;
       // Drizzle reads `rows` as the single row array. null means no row.
-      const payload = { rows: (row ?? null) as unknown as unknown[] };
-      return payload;
+      return { rows: (row ?? null) as unknown as unknown[] };
     }
-    const rows = statement.all(...bind) as unknown[][];
-    return { rows };
-  }, { schema });
+    return { rows: statement.all(...bind) as unknown[][] };
+  }
+
+  if (method === "run") {
+    const changes = await current.sql.run(sqlText, bind);
+    return { rows: [] as unknown[], changes };
+  }
+  if (method === "get") {
+    const row = await current.sql.get(sqlText, bind);
+    return { rows: (row ?? null) as unknown as unknown[] };
+  }
+  return { rows: await current.sql.all(sqlText, bind) };
 }
 
 export function db(): AppDatabase {
-  if (!globalForDb.dinevo) globalForDb.dinevo = openDatabase();
-  return globalForDb.dinevo;
+  if (!globalForDb.dinevoStore) {
+    globalForDb.dinevoStore = drizzle(
+      async (sqlText, params, method) => execute(sqlText, params as unknown[], method),
+      { schema },
+    );
+  }
+  return globalForDb.dinevoStore;
 }

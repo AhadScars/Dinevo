@@ -1,6 +1,7 @@
 declare module "node:sqlite" {
   export class DatabaseSync {
-    constructor(path: string);
+    constructor(path: string, options?: { readOnly?: boolean; timeout?: number });
+    close(): void;
     exec(sql: string): void;
     prepare(sql: string): StatementSync;
   }

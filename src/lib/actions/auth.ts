@@ -30,7 +30,12 @@ export async function loginAction(_state: FormState, formData: FormData): Promis
     redirect("/admin");
   }
 
-  const account = await findLogin(key);
+  let account: Awaited<ReturnType<typeof findLogin>>;
+  try {
+    account = await findLogin(key);
+  } catch {
+    return { error: "Could not reach the restaurant list. Try again in a moment." };
+  }
   if (!account || !verifyPassword(password, account.passwordHash)) {
     loginFailed(key);
     return { error: "That username or password is incorrect." };

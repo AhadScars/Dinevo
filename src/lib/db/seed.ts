@@ -1,18 +1,14 @@
-import type { DatabaseSync } from "node:sqlite";
 import { hashPassword } from "../crypto";
 import { encryptId } from "../crypto";
 import { addDays, todayIST } from "../dates";
 import { readEnv } from "../env";
+import type { Sql, SqlValue } from "./query";
 
 const DEMO_USER = "demo";
 const DEMO_PASSWORD = "demo1234";
 
-type Row = unknown[] | undefined;
-
-function one(sqlite: DatabaseSync, sql: string, ...params: Array<string | number | null>): Row {
-  const statement = sqlite.prepare(sql);
-  statement.setReturnArrays(true);
-  return statement.get(...params) as Row;
+function one(db: Sql, text: string, ...params: SqlValue[]) {
+  return db.get(text, params);
 }
 
 /** One sample restaurant so the product can be opened without a fresh registration. */
@@ -57,60 +53,61 @@ const DEMO_ITEMS: Array<[string, string, string, string | null, number, string, 
 ];
 
 /** Adds the sample categories and their photos. Existing dishes, names, and prices stay. */
-function fillDemoMenu(sqlite: DatabaseSync) {
-  const current = one(sqlite, "SELECT image FROM categories WHERE id = ?", "cat_demo_starters");
+async function fillDemoMenu(db: Sql) {
+  const current = await one(db, "SELECT image FROM categories WHERE id = ?", "cat_demo_starters");
   const placeOnce = !current || current[0] == null;
-  const insertCategory = sqlite.prepare(
-    "INSERT OR IGNORE INTO categories (id, restaurant_id, name, sort_order, image) VALUES (?, 'rest_demo', ?, ?, ?)",
-  );
-  const setImage = sqlite.prepare(
-    "UPDATE categories SET image = ? WHERE id = ? AND restaurant_id = 'rest_demo' AND (image IS NULL OR image = '')",
-  );
-  const setSort = sqlite.prepare("UPDATE categories SET sort_order = ? WHERE id = ? AND restaurant_id = 'rest_demo'");
-  const insertItem = sqlite.prepare(
-    `INSERT OR IGNORE INTO menu_items (
-       id, restaurant_id, category_id, name, description, price_paise, diet, available, sort_order
-     ) VALUES (?, 'rest_demo', ?, ?, ?, ?, ?, 1, ?)`,
-  );
-
-  sqlite.exec("BEGIN");
-  try {
-    for (const [id, name, image, sort] of DEMO_CATEGORIES) {
-      insertCategory.run(id, name, sort, image);
-      setImage.run(image, id);
-      if (placeOnce) setSort.run(sort, id);
+  for (const [id, name, image, sort] of DEMO_CATEGORIES) {
+    await db.run(
+      "INSERT INTO categories (id, restaurant_id, name, sort_order, image) VALUES (?, 'rest_demo', ?, ?, ?) ON CONFLICT DO NOTHING",
+      [id, name, sort, image],
+    );
+    await db.run(
+      "UPDATE categories SET image = ? WHERE id = ? AND restaurant_id = 'rest_demo' AND (image IS NULL OR image = '')",
+      [image, id],
+    );
+    if (placeOnce) {
+      await db.run("UPDATE categories SET sort_order = ? WHERE id = ? AND restaurant_id = 'rest_demo'", [sort, id]);
     }
-    for (const item of DEMO_ITEMS) insertItem.run(...item);
-    sqlite.exec("COMMIT");
-  } catch (error) {
-    sqlite.exec("ROLLBACK");
-    throw error;
+  }
+  for (const [id, categoryId, name, description, price, diet, sort] of DEMO_ITEMS) {
+    await db.run(
+      `INSERT INTO menu_items (
+         id, restaurant_id, category_id, name, description, price_paise, diet, available, sort_order
+       ) VALUES (?, 'rest_demo', ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+      [id, categoryId, name, description, price, diet, sort],
+    );
   }
 }
 
-function refreshDemoCopy(sqlite: DatabaseSync) {
-  sqlite
-    .prepare("UPDATE restaurants SET welcome = ? WHERE username = ? AND welcome = ?")
-    .run(DEMO_WELCOME, DEMO_USER, "Swagat hai. Jo pasand aaye, waiter ko bol den.");
-  sqlite.prepare("UPDATE restaurants SET address = ? WHERE username = ? AND address = ''").run(DEMO_ADDRESS, DEMO_USER);
-  sqlite
-    .prepare("UPDATE restaurants SET gst_number = ? WHERE username = ? AND gst_number IS NULL")
-    .run(DEMO_GST, DEMO_USER);
-  sqlite
-    .prepare("UPDATE menu_items SET description = ? WHERE id = ? AND description = ?")
-    .run("Tandoor, light spice", "item_demo_paneer", "Tandoor, halka masala");
-  sqlite
-    .prepare("UPDATE menu_items SET description = ? WHERE id = ? AND description = ?")
-    .run("Tandoor, light spice", "item_demo_chicken", "Tandoor, halka masala");
-  sqlite
-    .prepare("UPDATE menu_items SET description = ? WHERE id = ? AND description = ?")
-    .run("Home-style tempering", "item_demo_dal", "Ghar jaisa tadka");
+async function refreshDemoCopy(db: Sql) {
+  await db.run("UPDATE restaurants SET welcome = ? WHERE username = ? AND welcome = ?", [
+    DEMO_WELCOME,
+    DEMO_USER,
+    "Swagat hai. Jo pasand aaye, waiter ko bol den.",
+  ]);
+  await db.run("UPDATE restaurants SET address = ? WHERE username = ? AND address = ''", [DEMO_ADDRESS, DEMO_USER]);
+  await db.run("UPDATE restaurants SET gst_number = ? WHERE username = ? AND gst_number IS NULL", [DEMO_GST, DEMO_USER]);
+  await db.run("UPDATE menu_items SET description = ? WHERE id = ? AND description = ?", [
+    "Tandoor, light spice",
+    "item_demo_paneer",
+    "Tandoor, halka masala",
+  ]);
+  await db.run("UPDATE menu_items SET description = ? WHERE id = ? AND description = ?", [
+    "Tandoor, light spice",
+    "item_demo_chicken",
+    "Tandoor, halka masala",
+  ]);
+  await db.run("UPDATE menu_items SET description = ? WHERE id = ? AND description = ?", [
+    "Home-style tempering",
+    "item_demo_dal",
+    "Ghar jaisa tadka",
+  ]);
 }
 
-export function seedDemo(sqlite: DatabaseSync) {
-  if (one(sqlite, "SELECT id FROM restaurants WHERE username = ?", DEMO_USER)) {
-    refreshDemoCopy(sqlite);
-    fillDemoMenu(sqlite);
+export async function seedDemo(db: Sql) {
+  if (await one(db, "SELECT id FROM restaurants WHERE username = ?", DEMO_USER)) {
+    await refreshDemoCopy(db);
+    await fillDemoMenu(db);
     return;
   }
   const env = readEnv();
@@ -121,48 +118,36 @@ export function seedDemo(sqlite: DatabaseSync) {
   const end = addDays(start, 364);
   const passwordHash = hashPassword(DEMO_PASSWORD);
 
-  sqlite.exec("BEGIN");
-  try {
-    sqlite
-      .prepare(
-        `INSERT OR IGNORE INTO plans (id, name, duration_days, active, note, created_at)
-         VALUES (?, ?, ?, 1, ?, ?)`,
-      )
-      .run("plan_demo", "Demo", 365, "Sample restaurant", now);
-
-    sqlite
-      .prepare(
-        `INSERT INTO restaurants (
-           id, name, city, address, owner_name, phone, gst_number, username, password_hash, welcome,
-           status, plan_id, plan_starts_at, plan_ends_at, created_at
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 'plan_demo', ?, ?, ?)`,
-      )
-      .run(
-        "rest_demo",
-        "Sitaram Dhaba",
-        "Kanpur",
-        DEMO_ADDRESS,
-        "Ramesh",
-        "9876543210",
-        DEMO_GST,
-        DEMO_USER,
-        passwordHash,
-        DEMO_WELCOME,
-        start,
-        end,
-        now,
-      );
-
-    sqlite
-      .prepare(
-        `INSERT INTO qr_codes (id, restaurant_id, label, token, revoked_at, created_at)
-         VALUES ('qr_demo_table', 'rest_demo', 'Menu', ?, NULL, ?)`,
-      )
-      .run(encryptId("qr_demo_table", env.menuTokenSecret), now);
-    sqlite.exec("COMMIT");
-  } catch (error) {
-    sqlite.exec("ROLLBACK");
-    throw error;
-  }
-  fillDemoMenu(sqlite);
+  await db.run(
+    `INSERT INTO plans (id, name, duration_days, active, note, created_at)
+     VALUES (?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+    ["plan_demo", "Demo", 365, "Sample restaurant", now],
+  );
+  await db.run(
+    `INSERT INTO restaurants (
+       id, name, city, address, owner_name, phone, gst_number, username, password_hash, welcome,
+       status, plan_id, plan_starts_at, plan_ends_at, created_at
+     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 'plan_demo', ?, ?, ?) ON CONFLICT DO NOTHING`,
+    [
+      "rest_demo",
+      "Sitaram Dhaba",
+      "Kanpur",
+      DEMO_ADDRESS,
+      "Ramesh",
+      "9876543210",
+      DEMO_GST,
+      DEMO_USER,
+      passwordHash,
+      DEMO_WELCOME,
+      start,
+      end,
+      now,
+    ],
+  );
+  await db.run(
+    `INSERT INTO qr_codes (id, restaurant_id, label, token, revoked_at, created_at)
+     VALUES ('qr_demo_table', 'rest_demo', 'Menu', ?, NULL, ?) ON CONFLICT DO NOTHING`,
+    [encryptId("qr_demo_table", env.menuTokenSecret), now],
+  );
+  await fillDemoMenu(db);
 }

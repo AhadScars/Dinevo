@@ -10,6 +10,7 @@ export type AppEnv = {
   supabasePublishableKey: string;
   supabaseSecretKey: string;
   supabaseJwksUrl: string;
+  supabaseDbUrl: string;
 };
 
 export type EnvProblem = {
@@ -30,6 +31,9 @@ export function readEnv(source: NodeJS.ProcessEnv = process.env): AppEnv | EnvPr
   const supabasePublishableKey = source.SUPABASE_PUBLISHABLE_KEY?.trim() ?? "";
   const supabaseSecretKey = source.SUPABASE_SECRET_KEY?.trim() ?? "";
   const supabaseJwksUrl = source.SUPABASE_JWKS_URL?.trim() ?? "";
+  const rawDbUrl = source.SUPABASE_DB_URL?.trim() ?? "";
+  const supabaseDbUrl =
+    rawDbUrl.includes("YOUR-DATABASE-PASSWORD") || rawDbUrl.includes("APNA-PASSWORD") ? "" : rawDbUrl;
 
   const problems: string[] = [];
   if (!adminId) problems.push("ADMIN_ID is empty.");
@@ -57,5 +61,6 @@ export function readEnv(source: NodeJS.ProcessEnv = process.env): AppEnv | EnvPr
     supabasePublishableKey,
     supabaseSecretKey,
     supabaseJwksUrl,
+    supabaseDbUrl,
   };
 }
