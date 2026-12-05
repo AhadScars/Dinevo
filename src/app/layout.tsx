@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Fraunces, Libre_Franklin, Lobster } from "next/font/google";
+import { connection } from "next/server";
+import "./globals.css";
+
+const sans = Libre_Franklin({
+  subsets: ["latin"],
+  variable: "--font-libre",
+});
+
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+});
+
+const script = Lobster({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-menu",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Dinevo",
+    template: "%s · Dinevo",
+  },
+  description: "QR menus for restaurants, by DigiHub Solutions.",
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await connection();
+  return (
+    <html lang="en" className={`${sans.variable} ${display.variable} ${script.variable} h-full antialiased`}>
+      <body className="min-h-full">{children}</body>
+    </html>
+  );
+}

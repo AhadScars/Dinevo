@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fff1d2;
+  --color-card: #ffffff;
+  --color-line: #f0dcc0;
+  --color-ink: #2c2118;
+  --color-muted: #8a6a62;
+  --color-olive: #7a1530;
+  --color-olive-dark: #162e26;
+  --color-veg: #1b7a3a;
+  --color-nonveg: #b42318;
+  --font-sans: var(--font-libre), "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", Palatino, serif;
+}
+
+html {
+  height: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #ffe56a;
+}
+
+dialog {
+  color: var(--color-ink);
+}
+
+dialog::backdrop {
+  background: rgba(20, 20, 19, 0.48);
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--color-olive);
+}
+
+@keyframes dinevo-load {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+[data-menu="wait"] .sheet {
+  display: none;
+}
+
+[data-menu="ready"] .loader {
+  display: none;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}

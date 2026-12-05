@@ -1,0 +1,617 @@
+import { and, asc, desc, eq, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import { randomUUID } from "node:crypto";
+import { connection } from "next/server";
+import { decryptId, encryptId, safeEqual } from "../crypto";
+import { todayIST } from "../dates";
+import { readEnv } from "../env";
+import { canManageMenu, statusOnDay, type RestaurantStatus } from "../status";
+import { db } from "./index";
+import { categories, menuItems, plans, qrCodes, restaurants } from "./schema";
+
+export type Diet = "veg" | "nonveg";
+
+export type Plan = {
+  id: string;
+  name: string;
+  durationDays: number;
+  active: boolean;
+  note: string | null;
+  createdAt: string;
+};
+
+export type Restaurant = {
+  id: string;
+  name: string;
+  city: string;
+  address: string;
+  ownerName: string;
+  phone: string;
+  gstNumber: string | null;
+  username: string;
+  welcome: string | null;
+  status: RestaurantStatus;
+  planId: string | null;
+  planStartsAt: string | null;
+  planEndsAt: string | null;
+  createdAt: string;
+};
+
+export type Category = {
+  id: string;
+  restaurantId: string;
+  name: string;
+  image: string | null;
+  sortOrder: number;
+};
+
+export type MenuItem = {
+  id: string;
+  restaurantId: string;
+  categoryId: string;
+  name: string;
+  description: string | null;
+  pricePaise: number;
+  diet: Diet;
+  available: boolean;
+  sortOrder: number;
+};
+
+export type QrCode = {
+  id: string;
+  restaurantId: string;
+  label: string;
+  token: string;
+  revokedAt: string | null;
+  createdAt: string;
+};
+
+type RestaurantRow = typeof restaurants.$inferSelect;
+
+async function gate() {
+  await connection();
+}
+
+function toRestaurant(row: RestaurantRow): Restaurant {
+  return {
+    id: row.id,
+    name: row.name,
+    city: row.city,
+    address: row.address,
+    ownerName: row.ownerName,
+    phone: row.phone,
+    gstNumber: row.gstNumber,
+    username: row.username,
+    welcome: row.welcome,
+    status: row.status as RestaurantStatus,
+    planId: row.planId,
+    planStartsAt: row.planStartsAt,
+    planEndsAt: row.planEndsAt,
+    createdAt: row.createdAt,
+  };
+}
+
+function toPlan(row: typeof plans.$inferSelect): Plan {
+  return { ...row };
+}
+
+function toCategory(row: typeof categories.$inferSelect): Category {
+  return { ...row };
+}
+
+function toItem(row: typeof menuItems.$inferSelect): MenuItem {
+  return { ...row, diet: row.diet as Diet };
+}
+
+function toQr(row: typeof qrCodes.$inferSelect): QrCode {
+  return { ...row };
+}
+
+function wrote(result: unknown) {
+  return Number((result as { changes?: number }).changes ?? 0) > 0;
+}
+
+export async function sweepExpired(today = todayIST()) {
+  await gate();
+  await db()
+    .update(restaurants)
+    .set({ status: "expired" })
+    .where(and(eq(restaurants.status, "active"), isNotNull(restaurants.planEndsAt), lt(restaurants.planEndsAt, today)))
+    .run();
+}
+
+export async function restaurantCounts(today = todayIST()) {
+  await sweepExpired(today);
+  const rows = await db()
+    .select({ status: restaurants.status, count: sql<number>`count(*)` })
+    .from(restaurants)
+    .groupBy(restaurants.status)
+    .all();
+  const counts: Record<RestaurantStatus | "total", number> = {
+    pending: 0,
+    active: 0,
+    suspended: 0,
+    rejected: 0,
+    expired: 0,
+    total: 0,
+  };
+  for (const row of rows) {
+    const count = Number(row.count);
+    counts[row.status as RestaurantStatus] = count;
+    counts.total += count;
+  }
+  return counts;
+}
+
+export async function listRestaurants(status?: RestaurantStatus) {
+  await sweepExpired();
+  const rows = status
+    ? await db()
+        .select()
+        .from(restaurants)
+        .where(eq(restaurants.status, status))
+        .orderBy(desc(restaurants.createdAt))
+        .all()
+    : await db().select().from(restaurants).orderBy(desc(restaurants.createdAt)).all();
+  return rows.map(toRestaurant);
+}
+
+export async function shownDishCounts() {
+  await gate();
+  const rows = await db()
+    .select({
+      restaurantId: menuItems.restaurantId,
+      shown: sql<number>`sum(case when ${menuItems.available} = 1 then 1 else 0 end)`,
+    })
+    .from(menuItems)
+    .groupBy(menuItems.restaurantId)
+    .all();
+  return new Map(rows.map((row) => [row.restaurantId, Number(row.shown)]));
+}
+
+export async function restaurantIdsWithMenuQr() {
+  await gate();
+  const rows = await db()
+    .select({ restaurantId: qrCodes.restaurantId })
+    .from(qrCodes)
+    .where(isNull(qrCodes.revokedAt))
+    .all();
+  return new Set(rows.map((row) => row.restaurantId));
+}
+
+export async function getRestaurant(id: string) {
+  await sweepExpired();
+  const row = await db().select().from(restaurants).where(eq(restaurants.id, id)).get();
+  return row ? toRestaurant(row) : null;
+}
+
+export async function findLogin(username: string) {
+  await gate();
+  const row = await db().select().from(restaurants).where(eq(restaurants.username, username)).get();
+  if (!row) return null;
+  return { ...toRestaurant(row), passwordHash: row.passwordHash };
+}
+
+export async function usernameTaken(username: string) {
+  await gate();
+  const row = await db()
+    .select({ id: restaurants.id })
+    .from(restaurants)
+    .where(eq(restaurants.username, username))
+    .get();
+  return Boolean(row);
+}
+
+export async function createRestaurant(input: {
+  name: string;
+  city: string;
+  address: string;
+  ownerName: string;
+  phone: string;
+  gstNumber: string | null;
+  username: string;
+  passwordHash: string;
+}) {
+  await gate();
+  const row: RestaurantRow = {
+    id: randomUUID(),
+    name: input.name,
+    city: input.city,
+    address: input.address,
+    ownerName: input.ownerName,
+    phone: input.phone,
+    gstNumber: input.gstNumber,
+    username: input.username,
+    passwordHash: input.passwordHash,
+    welcome: null,
+    status: "pending",
+    planId: null,
+    planStartsAt: null,
+    planEndsAt: null,
+    createdAt: new Date().toISOString(),
+  };
+  await db().insert(restaurants).values(row).run();
+  return toRestaurant(row);
+}
+
+export async function setRestaurantAccess(
+  id: string,
+  input: {
+    status: RestaurantStatus;
+    planId: string | null;
+    planStartsAt: string | null;
+    planEndsAt: string | null;
+  },
+) {
+  await gate();
+  await db().update(restaurants).set(input).where(eq(restaurants.id, id)).run();
+}
+
+export async function updateRestaurantProfile(
+  id: string,
+  input: {
+    name: string;
+    city: string;
+    address: string;
+    phone: string;
+    gstNumber: string | null;
+    welcome: string | null;
+  },
+) {
+  await gate();
+  await db().update(restaurants).set(input).where(eq(restaurants.id, id)).run();
+}
+
+export async function updatePassword(id: string, passwordHash: string) {
+  await gate();
+  await db().update(restaurants).set({ passwordHash }).where(eq(restaurants.id, id)).run();
+}
+
+export async function listPlans() {
+  await gate();
+  const rows = await db().select().from(plans).orderBy(desc(plans.createdAt)).all();
+  return rows.map(toPlan);
+}
+
+export async function getPlan(id: string) {
+  await gate();
+  const row = await db().select().from(plans).where(eq(plans.id, id)).get();
+  return row ? toPlan(row) : null;
+}
+
+export async function createPlan(input: { name: string; durationDays: number; note: string | null }) {
+  await gate();
+  const row = {
+    id: randomUUID(),
+    name: input.name,
+    durationDays: input.durationDays,
+    active: true,
+    note: input.note,
+    createdAt: new Date().toISOString(),
+  };
+  await db().insert(plans).values(row).run();
+  return toPlan(row);
+}
+
+export async function updatePlan(
+  id: string,
+  input: { name: string; durationDays: number; active: boolean; note: string | null },
+) {
+  await gate();
+  await db().update(plans).set(input).where(eq(plans.id, id)).run();
+}
+
+export async function deletePlan(id: string) {
+  await gate();
+  const used = await db().select({ id: restaurants.id }).from(restaurants).where(eq(restaurants.planId, id)).get();
+  if (used) return false;
+  await db().delete(plans).where(eq(plans.id, id)).run();
+  return true;
+}
+
+export async function listCategories(restaurantId: string) {
+  await gate();
+  const rows = await db()
+    .select()
+    .from(categories)
+    .where(eq(categories.restaurantId, restaurantId))
+    .orderBy(asc(categories.sortOrder), asc(categories.name))
+    .all();
+  return rows.map(toCategory);
+}
+
+async function nextCategorySort(restaurantId: string) {
+  const row = await db()
+    .select({ max: sql<number>`coalesce(max(${categories.sortOrder}), -1)` })
+    .from(categories)
+    .where(eq(categories.restaurantId, restaurantId))
+    .get();
+  return Number(row?.max ?? -1) + 1;
+}
+
+async function nextItemSort(categoryId: string) {
+  const row = await db()
+    .select({ max: sql<number>`coalesce(max(${menuItems.sortOrder}), -1)` })
+    .from(menuItems)
+    .where(eq(menuItems.categoryId, categoryId))
+    .get();
+  return Number(row?.max ?? -1) + 1;
+}
+
+export async function createCategory(restaurantId: string, name: string, image: string) {
+  await gate();
+  const row = {
+    id: randomUUID(),
+    restaurantId,
+    name,
+    image,
+    sortOrder: await nextCategorySort(restaurantId),
+  };
+  await db().insert(categories).values(row).run();
+  return toCategory(row);
+}
+
+export async function updateCategory(restaurantId: string, id: string, name: string) {
+  await gate();
+  const result = await db()
+    .update(categories)
+    .set({ name })
+    .where(and(eq(categories.id, id), eq(categories.restaurantId, restaurantId)))
+    .run();
+  return wrote(result);
+}
+
+export async function deleteCategory(restaurantId: string, id: string) {
+  await gate();
+  const category = await db()
+    .select()
+    .from(categories)
+    .where(and(eq(categories.id, id), eq(categories.restaurantId, restaurantId)))
+    .get();
+  if (!category) return "missing" as const;
+  const item = await db().select({ id: menuItems.id }).from(menuItems).where(eq(menuItems.categoryId, id)).get();
+  if (item) return "has-items" as const;
+  await db().delete(categories).where(eq(categories.id, id)).run();
+  return "ok" as const;
+}
+
+async function swapSort<T extends { id: string }>(
+  rows: T[],
+  id: string,
+  direction: -1 | 1,
+  write: (id: string, sortOrder: number) => Promise<void>,
+) {
+  const index = rows.findIndex((row) => row.id === id);
+  const target = index + direction;
+  if (index < 0 || target < 0 || target >= rows.length) return;
+  const next = rows.slice();
+  const [moved] = next.splice(index, 1);
+  next.splice(target, 0, moved);
+  for (let sortOrder = 0; sortOrder < next.length; sortOrder += 1) {
+    await write(next[sortOrder].id, sortOrder);
+  }
+}
+
+export async function moveCategory(restaurantId: string, id: string, direction: -1 | 1) {
+  await gate();
+  const rows = await listCategories(restaurantId);
+  await swapSort(rows, id, direction, async (rowId, sortOrder) => {
+    await db().update(categories).set({ sortOrder }).where(eq(categories.id, rowId)).run();
+  });
+}
+
+export async function listItems(restaurantId: string) {
+  await gate();
+  const rows = await db()
+    .select()
+    .from(menuItems)
+    .where(eq(menuItems.restaurantId, restaurantId))
+    .orderBy(asc(menuItems.sortOrder), asc(menuItems.name))
+    .all();
+  return rows.map(toItem);
+}
+
+export async function createItem(input: {
+  restaurantId: string;
+  categoryId: string;
+  name: string;
+  description: string | null;
+  pricePaise: number;
+  diet: Diet;
+}) {
+  await gate();
+  const category = await db()
+    .select()
+    .from(categories)
+    .where(and(eq(categories.id, input.categoryId), eq(categories.restaurantId, input.restaurantId)))
+    .get();
+  if (!category) return null;
+  const row = {
+    id: randomUUID(),
+    restaurantId: input.restaurantId,
+    categoryId: input.categoryId,
+    name: input.name,
+    description: input.description,
+    pricePaise: input.pricePaise,
+    diet: input.diet,
+    available: true,
+    sortOrder: await nextItemSort(input.categoryId),
+  };
+  await db().insert(menuItems).values(row).run();
+  return toItem(row);
+}
+
+export async function updateItem(
+  restaurantId: string,
+  id: string,
+  input: {
+    categoryId: string;
+    name: string;
+    description: string | null;
+    pricePaise: number;
+    diet: Diet;
+    available: boolean;
+  },
+) {
+  await gate();
+  const category = await db()
+    .select()
+    .from(categories)
+    .where(and(eq(categories.id, input.categoryId), eq(categories.restaurantId, restaurantId)))
+    .get();
+  if (!category) return false;
+  const result = await db()
+    .update(menuItems)
+    .set(input)
+    .where(and(eq(menuItems.id, id), eq(menuItems.restaurantId, restaurantId)))
+    .run();
+  return wrote(result);
+}
+
+export async function deleteItem(restaurantId: string, id: string) {
+  await gate();
+  await db()
+    .delete(menuItems)
+    .where(and(eq(menuItems.id, id), eq(menuItems.restaurantId, restaurantId)))
+    .run();
+}
+
+export async function moveItem(restaurantId: string, id: string, direction: -1 | 1) {
+  await gate();
+  const item = await db()
+    .select()
+    .from(menuItems)
+    .where(and(eq(menuItems.id, id), eq(menuItems.restaurantId, restaurantId)))
+    .get();
+  if (!item) return;
+  const rows = await db()
+    .select()
+    .from(menuItems)
+    .where(eq(menuItems.categoryId, item.categoryId))
+    .orderBy(asc(menuItems.sortOrder), asc(menuItems.name))
+    .all();
+  await swapSort(rows.map(toItem), id, direction, async (rowId, sortOrder) => {
+    await db().update(menuItems).set({ sortOrder }).where(eq(menuItems.id, rowId)).run();
+  });
+}
+
+function menuSecret() {
+  const env = readEnv();
+  if (!env.ok) throw new Error("Menu token secret is missing.");
+  return env.menuTokenSecret;
+}
+
+export async function listQrCodes(restaurantId: string) {
+  await gate();
+  const rows = await db()
+    .select()
+    .from(qrCodes)
+    .where(eq(qrCodes.restaurantId, restaurantId))
+    .orderBy(desc(qrCodes.createdAt))
+    .all();
+  return rows.map(toQr);
+}
+
+export async function getOwnedQr(restaurantId: string, id: string) {
+  await gate();
+  const row = await db()
+    .select()
+    .from(qrCodes)
+    .where(and(eq(qrCodes.id, id), eq(qrCodes.restaurantId, restaurantId)))
+    .get();
+  return row ? toQr(row) : null;
+}
+
+export async function getMenuQr(restaurantId: string) {
+  await gate();
+  const row = await db()
+    .select()
+    .from(qrCodes)
+    .where(and(eq(qrCodes.restaurantId, restaurantId), isNull(qrCodes.revokedAt)))
+    .orderBy(asc(qrCodes.createdAt))
+    .get();
+  return row ? toQr(row) : null;
+}
+
+/** Approval creates the one menu QR. A later approval keeps the same code. */
+export async function ensureMenuQr(restaurantId: string) {
+  const existing = await getMenuQr(restaurantId);
+  if (existing) return existing;
+  return createQrCode(restaurantId, "Menu");
+}
+
+export async function createQrCode(restaurantId: string, label: string) {
+  await gate();
+  const id = randomUUID();
+  const row = {
+    id,
+    restaurantId,
+    label,
+    token: encryptId(id, menuSecret()),
+    revokedAt: null,
+    createdAt: new Date().toISOString(),
+  };
+  await db().insert(qrCodes).values(row).run();
+  return toQr(row);
+}
+
+export type PublicMenu = {
+  restaurantName: string;
+  address: string;
+  phone: string;
+  gstNumber: string | null;
+  welcome: string | null;
+  categories: {
+    id: string;
+    name: string;
+    image: string | null;
+    items: {
+      id: string;
+      name: string;
+      description: string | null;
+      pricePaise: number;
+      diet: Diet;
+    }[];
+  }[];
+};
+
+export async function resolvePublicMenu(token: string, today = todayIST()) {
+  await gate();
+  const env = readEnv();
+  if (!env.ok) return null;
+  const id = decryptId(token, env.menuTokenSecret);
+  if (!id) return null;
+  const qr = await db().select().from(qrCodes).where(eq(qrCodes.id, id)).get();
+  // A regenerated code still decrypts to the same id. Only the stored token is valid.
+  if (!qr || qr.revokedAt || !safeEqual(qr.token, token)) return null;
+  await sweepExpired(today);
+  const restaurant = await db().select().from(restaurants).where(eq(restaurants.id, qr.restaurantId)).get();
+  if (!restaurant) return null;
+  const status = statusOnDay(restaurant.status as RestaurantStatus, restaurant.planEndsAt, today);
+  if (!canManageMenu(status, restaurant.planStartsAt, restaurant.planEndsAt, today)) return null;
+  const groups = await listCategories(restaurant.id);
+  const items = (await listItems(restaurant.id)).filter((item) => item.available);
+  const menu: PublicMenu = {
+    restaurantName: restaurant.name,
+    address: restaurant.address || restaurant.city,
+    phone: restaurant.phone,
+    gstNumber: restaurant.gstNumber,
+    welcome: restaurant.welcome,
+    categories: groups
+      .map((category) => ({
+        id: category.id,
+        name: category.name,
+        image: category.image,
+        items: items
+          .filter((item) => item.categoryId === category.id)
+          .map((item) => ({
+            id: item.id,
+            name: item.name,
+            description: item.description,
+            pricePaise: item.pricePaise,
+            diet: item.diet,
+          })),
+      }))
+      .filter((category) => category.items.length > 0),
+  };
+  return menu;
+}
