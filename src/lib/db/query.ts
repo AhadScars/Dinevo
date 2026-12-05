@@ -77,8 +77,8 @@ export function openPostgres(url: string): { sql: Sql; close: () => Promise<void
     ssl: "require",
     connect_timeout: 15,
     idle_timeout: 5,
-    // One stuck query must not hold the pool until the function is killed.
-    query_timeout: 12,
+    // A cold connection to the Seoul pool can take longer than a few seconds.
+    query_timeout: 20,
     onnotice: false,
   });
 

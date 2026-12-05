@@ -360,6 +360,18 @@ async function execute(sqlText: string, params: unknown[], method: string) {
   return { rows: await current.sql.all(sqlText, bind) };
 }
 
+/** One statement, no placeholders. Postgres then uses the simple protocol. */
+export async function execRaw(text: string): Promise<void> {
+  await ready();
+  const current = store;
+  if (!current) throw new Error("Database is not open.");
+  if (current.kind === "sqlite") {
+    current.sqlite.exec(text);
+    return;
+  }
+  await current.sql.exec(text);
+}
+
 export function db(): AppDatabase {
   if (!globalForDb.dinevoStore) {
     globalForDb.dinevoStore = drizzle(

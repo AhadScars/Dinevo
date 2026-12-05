@@ -1,11 +1,11 @@
-import { and, asc, desc, eq, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { connection } from "next/server";
 import { decryptId, encryptId, safeEqual } from "../crypto";
 import { todayIST } from "../dates";
 import { readEnv } from "../env";
 import { canManageMenu, statusOnDay, type RestaurantStatus } from "../status";
-import { db } from "./index";
+import { db, execRaw } from "./index";
 import { categories, menuItems, plans, qrCodes, restaurants } from "./schema";
 
 export type Diet = "veg" | "nonveg";
@@ -110,13 +110,21 @@ function wrote(result: unknown) {
   return Number((result as { changes?: number }).changes ?? 0) > 0;
 }
 
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
 export async function sweepExpired(today = todayIST()) {
   await gate();
-  await db()
-    .update(restaurants)
-    .set({ status: "expired" })
-    .where(and(eq(restaurants.status, "active"), isNotNull(restaurants.planEndsAt), lt(restaurants.planEndsAt, today)))
-    .run();
+  // A bound update stalls on the pooler and the whole dashboard crashes.
+  // The day comes from our clock, so the statement can stay literal.
+  if (!DAY.test(today)) return;
+  try {
+    await execRaw(
+      `update restaurants set status = 'expired' where status = 'active' and plan_ends_at is not null and plan_ends_at < '${today}'`,
+    );
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message.replace(/postgres(?:ql)?:\/\/\S+/gi, "postgresql://[hidden]").slice(0, 300));
+  }
 }
 
 export async function restaurantCounts(today = todayIST()) {
