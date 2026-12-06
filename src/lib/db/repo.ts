@@ -1,6 +1,8 @@
 import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
 import { randomUUID } from "node:crypto";
 import { connection } from "next/server";
+import { cache } from "react";
 import { decryptId, encryptId, safeEqual } from "../crypto";
 import { todayIST } from "../dates";
 import { readEnv } from "../env";
@@ -316,8 +318,7 @@ export async function deletePlan(id: string) {
   return true;
 }
 
-export async function listCategories(restaurantId: string) {
-  await gate();
+async function categoriesFor(restaurantId: string) {
   const rows = await db()
     .select()
     .from(categories)
@@ -325,6 +326,11 @@ export async function listCategories(restaurantId: string) {
     .orderBy(asc(categories.sortOrder), asc(categories.name))
     .all();
   return rows.map(toCategory);
+}
+
+export async function listCategories(restaurantId: string) {
+  await gate();
+  return categoriesFor(restaurantId);
 }
 
 async function nextCategorySort(restaurantId: string) {
@@ -407,8 +413,7 @@ export async function moveCategory(restaurantId: string, id: string, direction: 
   });
 }
 
-export async function listItems(restaurantId: string) {
-  await gate();
+async function itemsFor(restaurantId: string) {
   const rows = await db()
     .select()
     .from(menuItems)
@@ -416,6 +421,11 @@ export async function listItems(restaurantId: string) {
     .orderBy(asc(menuItems.sortOrder), asc(menuItems.name))
     .all();
   return rows.map(toItem);
+}
+
+export async function listItems(restaurantId: string) {
+  await gate();
+  return itemsFor(restaurantId);
 }
 
 export async function createItem(input: {
@@ -582,23 +592,38 @@ export type PublicMenu = {
   }[];
 };
 
-export async function resolvePublicMenu(token: string, today = todayIST()) {
-  await gate();
-  const env = readEnv();
-  if (!env.ok) return null;
-  const id = decryptId(token, env.menuTokenSecret);
-  if (!id) return null;
-  const qr = await db().select().from(qrCodes).where(eq(qrCodes.id, id)).get();
-  // A regenerated code still decrypts to the same id. Only the stored token is valid.
-  if (!qr || qr.revokedAt || !safeEqual(qr.token, token)) return null;
-  await sweepExpired(today);
-  const restaurant = await db().select().from(restaurants).where(eq(restaurants.id, qr.restaurantId)).get();
+const PUBLIC_MENU_SECONDS = 60;
+
+/** Owner and super-admin saves pass this to updateTag so the saved menu drops at once. */
+export function publicMenuTag(restaurantId: string) {
+  return `public-menu-${restaurantId}`;
+}
+
+async function readPublicQr(qrId: string) {
+  const qr = await db().select().from(qrCodes).where(eq(qrCodes.id, qrId)).get();
+  if (!qr) return null;
+  return {
+    id: qr.id,
+    restaurantId: qr.restaurantId,
+    token: qr.token,
+    revokedAt: qr.revokedAt,
+  };
+}
+
+function cachedPublicQr(qrId: string) {
+  return unstable_cache(() => readPublicQr(qrId), ["public-qr", qrId], {
+    revalidate: PUBLIC_MENU_SECONDS,
+  })();
+}
+
+async function readPublicMenu(restaurantId: string, today: string): Promise<PublicMenu | null> {
+  const restaurant = await db().select().from(restaurants).where(eq(restaurants.id, restaurantId)).get();
   if (!restaurant) return null;
   const status = statusOnDay(restaurant.status as RestaurantStatus, restaurant.planEndsAt, today);
   if (!canManageMenu(status, restaurant.planStartsAt, restaurant.planEndsAt, today)) return null;
-  const groups = await listCategories(restaurant.id);
-  const items = (await listItems(restaurant.id)).filter((item) => item.available);
-  const menu: PublicMenu = {
+  const groups = await categoriesFor(restaurant.id);
+  const items = (await itemsFor(restaurant.id)).filter((item) => item.available);
+  return {
     restaurantName: restaurant.name,
     address: restaurant.address || restaurant.city,
     phone: restaurant.phone,
@@ -621,5 +646,22 @@ export async function resolvePublicMenu(token: string, today = todayIST()) {
       }))
       .filter((category) => category.items.length > 0),
   };
-  return menu;
 }
+
+function cachedPublicMenu(restaurantId: string, today: string) {
+  return unstable_cache(() => readPublicMenu(restaurantId, today), ["public-menu", restaurantId, today], {
+    revalidate: PUBLIC_MENU_SECONDS,
+    tags: [publicMenuTag(restaurantId)],
+  })();
+}
+
+export const resolvePublicMenu = cache(async (token: string, today = todayIST()): Promise<PublicMenu | null> => {
+  const env = readEnv();
+  if (!env.ok) return null;
+  const id = decryptId(token, env.menuTokenSecret);
+  if (!id) return null;
+  const qr = await cachedPublicQr(id);
+  // A regenerated code still decrypts to the same id. Only the stored token is valid.
+  if (!qr || qr.revokedAt || !safeEqual(qr.token, token)) return null;
+  return cachedPublicMenu(qr.restaurantId, today);
+});

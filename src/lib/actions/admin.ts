@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   createPlan,
@@ -8,6 +8,7 @@ import {
   getPlan,
   getRestaurant,
   ensureMenuQr,
+  publicMenuTag,
   setRestaurantAccess,
   updatePlan,
 } from "../db/repo";
@@ -29,7 +30,10 @@ function refreshAdmin(id?: string): void {
   revalidatePath("/admin");
   revalidatePath("/admin/restaurants");
   revalidatePath("/admin/plans");
-  if (id) revalidatePath(`/admin/restaurants/${id}`);
+  if (id) {
+    revalidatePath(`/admin/restaurants/${id}`);
+    updateTag(publicMenuTag(id));
+  }
   revalidatePath("/owner", "layout");
 }
 

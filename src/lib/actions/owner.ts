@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { hashPassword, verifyPassword } from "../crypto";
 import {
@@ -14,6 +14,7 @@ import {
   moveItem,
   updateCategory,
   updateItem,
+  publicMenuTag,
   updatePassword,
   updateRestaurantProfile,
   type Diet,
@@ -44,8 +45,9 @@ async function ownerContext() {
   };
 }
 
-function refreshMenu(): void {
+function refreshMenu(restaurantId: string): void {
   revalidatePath("/owner", "layout");
+  updateTag(publicMenuTag(restaurantId));
 }
 
 function dietOf(value: FormDataEntryValue | null): Diet | null {
@@ -73,13 +75,13 @@ export async function menuAction(_state: FormState, formData: FormData): Promise
       const ok = await updateCategory(restaurant.id, id, name);
       if (!ok) return { error: "Category not found." };
     }
-    refreshMenu();
+    refreshMenu(restaurant.id);
     return { ok: "Category saved." };
   }
 
   if (intent === "delete-category") {
     const result = await deleteCategory(restaurant.id, id);
-    refreshMenu();
+    refreshMenu(restaurant.id);
     if (result === "has-items") return { error: "Remove the dishes in this category first." };
     if (result === "missing") return { error: "Category not found." };
     return { ok: "Category removed." };
@@ -89,13 +91,13 @@ export async function menuAction(_state: FormState, formData: FormData): Promise
     const direction = formData.get("direction") === "-1" ? -1 : 1;
     if (intent === "move-category") await moveCategory(restaurant.id, id, direction);
     else await moveItem(restaurant.id, id, direction);
-    refreshMenu();
+    refreshMenu(restaurant.id);
     return {};
   }
 
   if (intent === "delete-item") {
     await deleteItem(restaurant.id, id);
-    refreshMenu();
+    refreshMenu(restaurant.id);
     return { ok: "Dish removed." };
   }
 
@@ -129,7 +131,7 @@ export async function menuAction(_state: FormState, formData: FormData): Promise
       });
       if (!ok) return { error: "Dish not found." };
     }
-    refreshMenu();
+    refreshMenu(restaurant.id);
     return { ok: "Dish saved." };
   }
 
@@ -160,7 +162,7 @@ export async function settingsAction(_state: FormState, formData: FormData): Pro
       gstNumber: gstNumber || null,
       welcome,
     });
-    refreshMenu();
+    refreshMenu(restaurant.id);
     return { ok: "Settings saved." };
   }
 
