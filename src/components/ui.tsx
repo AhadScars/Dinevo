@@ -7,24 +7,28 @@ export function Wordmark({
   light = false,
   plain = false,
   compact = false,
+  name = "Dinevo",
+  mark = "Scanora Digital",
 }: {
   href?: string;
   light?: boolean;
   plain?: boolean;
   compact?: boolean;
+  name?: string;
+  mark?: string;
 }) {
-  const name = plain
+  const nameClass = plain
     ? "font-sans text-2xl font-semibold tracking-tight"
     : compact
       ? "font-[family-name:var(--font-menu)] text-3xl leading-none min-[420px]:text-4xl"
       : "font-[family-name:var(--font-menu)] text-4xl leading-none";
   return (
     <Link href={href} className="block min-w-0 leading-tight">
-      <span className={`${name} ${light ? "text-white" : "text-[#7a1530]"}`}>Dinevo</span>
+      <span className={`${nameClass} ${light ? "text-white" : "text-[#7a1530]"}`}>{name}</span>
       <span
         className={`mt-1 block text-[11px] tracking-[0.14em] uppercase ${compact ? "max-[359px]:hidden" : ""} ${light ? "text-[#ffd54a]" : "text-[#8a6a62]"}`}
       >
-        DigiHub Solutions
+        {mark}
       </span>
     </Link>
   );

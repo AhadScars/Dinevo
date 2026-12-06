@@ -53,7 +53,15 @@ export function HomeNav({ items, className }: { items: Item[]; className: string
   );
 }
 
-export function PhoneMenu({ items }: { items: Item[] }) {
+export function PhoneMenu({
+  items,
+  startHref = "/register",
+  startLabel = "Start free",
+}: {
+  items: Item[];
+  startHref?: string;
+  startLabel?: string;
+}) {
   const frame = useRef(0);
   const [open, setOpen] = useState(false);
 
@@ -94,8 +102,8 @@ export function PhoneMenu({ items }: { items: Item[] }) {
           <Link href="/login" className={`${quietButton} flex-1`} onClick={() => setOpen(false)}>
             Log in
           </Link>
-          <Link href="/register" className={`${primaryButton} flex-1`} onClick={() => setOpen(false)}>
-            Start free
+          <Link href={startHref} className={`${primaryButton} flex-1`} onClick={() => setOpen(false)}>
+            {startLabel}
           </Link>
         </div>
       </nav>

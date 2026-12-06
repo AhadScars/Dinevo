@@ -49,7 +49,7 @@ export function ConsoleShell({
       </aside>
       <div className="flex min-h-full min-w-0 flex-col bg-[#fff1d2]">
         <main className={wide ? "w-full min-w-0 flex-1 px-4 py-6 md:px-8" : "mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8 md:px-8"}>{children}</main>
-        <footer className="px-4 pb-8 text-xs text-[#8a6a62] md:px-8">Dinevo by DigiHub Solutions</footer>
+        <footer className="px-4 pb-8 text-xs text-[#8a6a62] md:px-8">Dinevo by Scanora Digital</footer>
       </div>
     </div>
   );

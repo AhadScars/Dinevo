@@ -107,7 +107,7 @@ function MenuNote() {
 </p>
         <Spark className="h-5 w-5 shrink-0 text-[#ffd54a]" />
       </div>
-      <p className="mt-4 text-center text-[11px] text-[#8a6a62]">Dinevo by DigiHub Solutions</p>
+      <p className="mt-4 text-center text-[11px] text-[#8a6a62]">Dinevo by Scanora Digital</p>
     </div>
   );
 }

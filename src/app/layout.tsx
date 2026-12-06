@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     default: "Dinevo",
     template: "%s · Dinevo",
   },
-  description: "QR menus for restaurants, by DigiHub Solutions.",
+  description: "Scanora Digital. Where Scanner Meets Technology.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

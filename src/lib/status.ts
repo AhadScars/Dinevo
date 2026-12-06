@@ -49,7 +49,7 @@ export function ownerBlockMessage(
     return "This registration is pending. The menu opens after a super admin approves it.";
   }
   if (status === "rejected") {
-    return "This registration was rejected. Contact DigiHub Solutions.";
+    return "This registration was rejected. Contact Scanora Digital.";
   }
   if (status === "suspended") {
     return "This account is suspended. The menu and QR code are closed.";
