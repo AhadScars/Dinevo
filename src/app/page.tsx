@@ -14,6 +14,7 @@ export const metadata = {
 const nav = [
   { href: "#product", label: "Features" },
   { href: "#how", label: "How it works" },
+  { href: "#migration", label: "Free setup" },
   { href: "#pricing", label: "Pricing" },
   { href: "#owners", label: "For restaurants" },
   { href: "#questions", label: "FAQ" },
@@ -68,6 +69,7 @@ const prices = [
 const questions = [
   ["Who is Dinevo for?", "Restaurants that want one menu on every table. Your team updates the dishes. Guests only read and order with the waiter."],
   ["What does it cost?", "Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year. Register, and we start the plan you choose."],
+  ["Can you move my current menu?", "Yes. Send a photo, a PDF, or a list of your dishes. We add the categories, names, and prices into your account for free. You can edit them any time after that."],
   ["What do guests see?", "Your name, address, phone, and GSTIN, then the categories and prices. They tell the waiter what they would like."],
   ["How many QR codes do I get?", "One. Print as many copies as you need. The code stays the same when you renew."],
   ["When can I change the menu?", "Any day your plan is active. Outside those dates, guests see a short notice instead of the menu."],
@@ -159,6 +161,30 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section id="migration" className="scroll-mt-24 border-t border-[#f0d7a8] bg-[#fff6e8]">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-20">
+          <div>
+            <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Free menu move</p>
+            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">We add your menu for you.</h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#5c3a32]">
+              Already have a menu on paper, in a PDF, or on your phone? Send it to us. We enter your categories, dish names, and prices into Dinevo. This move is free.
+            </p>
+          </div>
+          <ul className="grid gap-3">
+            {[
+              ["Send what you have", "A photo of the card, a PDF, or a simple list is enough."],
+              ["We type it in", "Categories, prices, and veg or non-veg marks go into your account."],
+              ["You stay in charge", "After that, change a price or hide a dish yourself, any day your plan is active."],
+            ].map(([title, text]) => (
+              <li key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-5">
+                <h3 className="font-semibold text-[#7a1530]">{title}</h3>
+                <p className="mt-1 text-sm leading-6 text-[#5c3a32]">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="bg-[#7a1530] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
           <div>
@@ -182,7 +208,7 @@ export default async function HomePage() {
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Pricing</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Three days on us.</h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5c3a32]">
-            Demo, monthly, and yearly all include the same menu and the same QR. Only the length changes. Pay DigiHub when your account is ready. This page does not charge a card.
+            Demo, monthly, and yearly all include the same menu and the same QR. Moving your current menu into Dinevo is free. Pay DigiHub when your account is ready. This page does not charge a card.
           </p>
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
             {prices.map((plan) => (
