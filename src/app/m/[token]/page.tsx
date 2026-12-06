@@ -98,16 +98,9 @@ function MenuHeading({ menu }: { menu: NonNullable<Awaited<ReturnType<typeof res
 
 function MenuNote() {
   return (
-    <div className="pt-6 pb-5">
-      <div className="flex items-center gap-3 rounded-full bg-[#7a1530] px-4 py-3 text-[#fff6e4]">
-        <ClocheIcon />
-        <span className="h-8 w-px shrink-0 bg-[#ffd54a]" />
-        <p className="flex-1 whitespace-nowrap text-center text-xs leading-5 italic">
-  Please tell your waiter what you would like.
-</p>
-        <Spark className="h-5 w-5 shrink-0 text-[#ffd54a]" />
-      </div>
-      <p className="mt-4 text-center text-[11px] text-[#8a6a62]">Dinevo by Scanora Digital</p>
+    <div className="px-4 pt-6 pb-5 text-center">
+      <p className="text-sm leading-5 text-[#2c2118]">Please tell your waiter what you would like.</p>
+      <p className="mt-4 text-[11px] text-[#8a6a62]">Dinevo by Scanora Digital</p>
     </div>
   );
 }
