@@ -17,7 +17,7 @@ export default async function PlansPage() {
           <input type="hidden" name="intent" value="create" />
           <Field label="Name" name="name" required />
           <Field label="Duration (days)" name="durationDays" type="number" min={1} max={3650} required />
-          <Field label="Note" name="note" hint="For example ₹499. For your records only." />
+          <Field label="Note" name="note" hint="For example ₹299. For your records only." />
           <div className="flex items-end">
             <SubmitButton>Create plan</SubmitButton>
           </div>

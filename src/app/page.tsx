@@ -13,6 +13,7 @@ export const metadata = {
 const nav = [
   { href: "#product", label: "Product" },
   { href: "#how", label: "How it works" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#owners", label: "Owners" },
   { href: "#questions", label: "Questions" },
 ];
@@ -39,13 +40,37 @@ const ownerTools = [
   ["The printed code", "The owner opens the QR, copies the link, and prints the same card again whenever a table needs one."],
 ];
 
+const prices = [
+  {
+    name: "Demo",
+    price: "Free",
+    unit: "for 3 days",
+    detail: "The full menu and one QR, so the restaurant can try Dinevo on a real table.",
+    featured: false,
+  },
+  {
+    name: "Monthly",
+    price: "₹299",
+    unit: "for 30 days",
+    detail: "The same menu and the same QR. Renew it when the 30 days end.",
+    featured: false,
+  },
+  {
+    name: "Yearly",
+    price: "₹999",
+    unit: "for 365 days",
+    detail: "A full year for a little more than three months at the monthly price.",
+    featured: true,
+  },
+];
+
 const questions = [
   ["Who is Dinevo for?", "Restaurant owners keep the menu. A super admin at DigiHub approves accounts and plans. Guests only read."],
+  ["What does it cost?", "The demo is free for 3 days. Monthly is ₹299 for 30 days. Yearly is ₹999 for 365 days. Register first. DigiHub sets the plan when the account is approved."],
   ["What happens after a scan?", "The phone shows the restaurant name, address, phone, GSTIN when it is set, and the dishes. The guest tells the waiter."],
   ["How many QR codes does one restaurant get?", "One. Every table uses that print. Approving the restaurant again does not replace the code."],
   ["When can the owner change dishes?", "While the account is active and today falls inside the plan dates. The public menu closes outside that window."],
   ["Do dishes have photos?", "Categories use a photo. A dish shows its name, price, diet mark, and an optional note of about 240 characters."],
-  ["Does Dinevo collect the plan fee?", "The super admin records the plan and the dates. The app itself does not take a payment."],
 ];
 
 const sampleChips = [
@@ -163,7 +188,38 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="owners" className="scroll-mt-24">
+      <section id="pricing" className="scroll-mt-24">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Pricing</p>
+          <h2 className="mt-3 max-w-xl font-display text-4xl tracking-tight md:text-5xl">Start with 3 free days.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5c3a32]">
+            Every plan includes the same menu, the same QR, and the same guest page. The demo, the month, and the year only change how long it stays open. Dinevo does not take the payment on this website. DigiHub confirms it when the account is approved.
+          </p>
+          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+            {prices.map((plan) => (
+              <article
+                key={plan.name}
+                className={`flex flex-col rounded-[28px] border p-6 ${plan.featured ? "border-[#ffd54a] bg-[#7a1530] text-white" : "border-[#f3e0b8] bg-white"}`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className={`text-lg font-semibold ${plan.featured ? "text-[#ffd54a]" : "text-[#7a1530]"}`}>{plan.name}</h3>
+                  {plan.featured ? (
+                    <span className="rounded-full bg-[#ffd54a] px-3 py-1 text-xs font-semibold text-[#6e1228]">Best value</span>
+                  ) : null}
+                </div>
+                <p className="mt-4 font-display text-5xl tracking-tight">{plan.price}</p>
+                <p className={`mt-1 text-sm ${plan.featured ? "text-[#f6d7c8]" : "text-[#8a6a62]"}`}>{plan.unit}</p>
+                <p className={`mt-4 flex-1 text-sm leading-6 ${plan.featured ? "text-[#f6d7c8]" : "text-[#5c3a32]"}`}>{plan.detail}</p>
+                <Link href="/register" className={`${primaryButton} mt-6`}>
+                  Register
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="owners" className="scroll-mt-24 border-t border-[#f0d7a8]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Restaurant owner</p>
           <h2 className="mt-3 max-w-xl font-display text-4xl tracking-tight md:text-5xl">The desk where the menu stays current.</h2>
