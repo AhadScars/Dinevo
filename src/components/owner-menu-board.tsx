@@ -79,7 +79,7 @@ export function OwnerMenuBoard({
               </div>
               {item.description ? <p className="mt-1 text-sm text-muted">{item.description}</p> : null}
               {open ? (
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2 flex flex-nowrap items-center gap-1 [&_button]:!px-2 [&_button]:!py-1 [&_button]:!text-xs [&_button]:whitespace-nowrap [&_form]:shrink-0 sm:gap-2 sm:[&_button]:!px-3 sm:[&_button]:!py-1.5 sm:[&_button]:!text-sm">
                   <EditDishButton item={item} categories={categories} />
                   <ActionForm action={menuAction}>
                     <input type="hidden" name="intent" value="move-item" />
