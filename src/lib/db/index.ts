@@ -294,8 +294,9 @@ async function openStore() {
       // CREATE TABLE on every cold start locks the tables and makes login time out.
       const tables = await sql.get("SELECT to_regclass('public.qr_codes')");
       if (!tables?.[0]) await sql.exec(SCHEMA);
-      const demo = await sql.get("SELECT id FROM restaurants WHERE username = ?", ["demo"]);
-      if (!demo) {
+      // A deleted demo must stay deleted. Seed only a brand-new empty database.
+      const anyRestaurant = await sql.get("SELECT id FROM restaurants LIMIT 1");
+      if (!anyRestaurant) {
         await copySqliteFile(sql, file);
         await seedDemo(sql);
       }
