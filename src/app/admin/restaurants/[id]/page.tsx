@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CopyButton } from "@/components/copy-button";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { ValidityFields } from "@/components/validity-fields";
-import { Card, Notice, PosterBanner, StatusPill } from "@/components/ui";
+import { Card, Notice, PosterBanner, StatusPill, quietButton } from "@/components/ui";
 import { accessAction } from "@/lib/actions/admin";
-import { getPlan, getRestaurant, listPlans } from "@/lib/db/repo";
+import { getMenuQr, getPlan, getRestaurant, listPlans } from "@/lib/db/repo";
 import { formatDay, formatStamp } from "@/lib/dates";
+import { readEnv } from "@/lib/env";
 
 export const metadata = { title: "Restaurant" };
 
@@ -16,6 +18,9 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
   const plans = await listPlans();
   const current = restaurant.planId ? await getPlan(restaurant.planId) : null;
   const choices = plans.filter((plan) => plan.active || plan.id === restaurant.planId);
+  const env = readEnv();
+  const code = await getMenuQr(restaurant.id);
+  const menuUrl = env.ok && code ? `${env.appUrl}/m/${code.token}` : "";
 
   return (
     <div className="grid gap-6">
@@ -65,6 +70,32 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
             </dd>
           </div>
         </dl>
+      </Card>
+
+      <Card tone="menu" className="text-center">
+        <h2 className="font-sans text-xl font-semibold text-[#7a1530]">Menu QR</h2>
+        {code ? (
+          <>
+            <p className="mt-1 text-sm text-muted">Print this same code for every table.</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/admin/restaurants/${restaurant.id}/qr`}
+              alt={`Menu QR for ${restaurant.name}`}
+              width={220}
+              height={220}
+              className="mx-auto mt-4"
+            />
+            <p className="mx-auto mt-3 max-w-xl break-all text-sm text-muted">{menuUrl}</p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <CopyButton value={menuUrl} />
+              <Link href={`/admin/restaurants/${restaurant.id}/print`} className={quietButton}>
+                Print
+              </Link>
+            </div>
+          </>
+        ) : (
+          <p className="mt-3 text-sm leading-6 text-muted">The QR is created when this restaurant is approved.</p>
+        )}
       </Card>
 
       <Card tone="menu">
