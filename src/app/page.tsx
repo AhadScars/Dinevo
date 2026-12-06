@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { HomeNav, PhoneMenu } from "@/components/home-nav";
-import { Wordmark, primaryButton, quietButton } from "@/components/ui";
+import { CompanyFrame, companyPages } from "@/components/company-site";
+import { primaryButton, quietButton } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 import { getSession } from "@/lib/session";
 
@@ -9,11 +9,6 @@ export const metadata = {
   title: { absolute: "Scanora Digital" },
   description: "Scanora Digital. Where Scanner Meets Technology. Dinevo is our QR menu for restaurants.",
 };
-
-const nav = [
-  { href: "#products", label: "Products" },
-  { href: "/dinevo", label: "Dinevo" },
-];
 
 export default async function HomePage() {
   const env = readEnv();
@@ -23,23 +18,7 @@ export default async function HomePage() {
   if (session?.role === "owner") redirect("/owner");
 
   return (
-    <div className="min-h-full bg-[#fff1d2] text-[#2c2118]">
-      <header className="sticky top-0 z-20 border-b border-[#f0d7a8] bg-[#fff1d2]/95 backdrop-blur">
-        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-5">
-          <Wordmark compact name="Scanora" mark="Digital" />
-          <HomeNav items={nav} className="hidden items-center gap-6 text-sm font-medium text-[#7a1530] md:flex" />
-          <div className="hidden gap-2 md:flex">
-            <Link href="/login" className={quietButton}>
-              Log in
-            </Link>
-            <Link href="/dinevo" className={primaryButton}>
-              Dinevo
-            </Link>
-          </div>
-          <PhoneMenu items={nav} startHref="/dinevo" startLabel="Dinevo" />
-        </div>
-      </header>
-
+    <CompanyFrame>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
         <div>
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Scanora Digital</p>
@@ -53,7 +32,7 @@ export default async function HomePage() {
             <Link href="/dinevo" className={primaryButton}>
               Explore Dinevo
             </Link>
-            <Link href="#products" className={quietButton}>
+            <Link href="/products" className={quietButton}>
               Our products
             </Link>
           </div>
@@ -117,19 +96,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-[#f0d7a8]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-[family-name:var(--font-menu)] text-3xl text-[#7a1530]">Scanora</p>
-            <p className="mt-1 text-sm text-[#5c3a32]">Scanora Digital. Where Scanner Meets Technology.</p>
-          </div>
-          <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
-            <Link href="/dinevo">Dinevo</Link>
-            <Link href="/login">Log in</Link>
-            <Link href="/register">Register</Link>
+      <section className="border-t border-[#f0d7a8]">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">The company</p>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Read more about Scanora</h2>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {companyPages.map((page) => (
+              <Link key={page.href} href={page.href} className="rounded-2xl border border-[#f3e0b8] bg-white p-5 hover:border-[#7a1530]">
+                <h3 className="font-display text-2xl text-[#7a1530]">{page.label}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{page.blurb}</p>
+              </Link>
+            ))}
           </div>
         </div>
-      </footer>
-    </div>
+      </section>
+    </CompanyFrame>
   );
 }

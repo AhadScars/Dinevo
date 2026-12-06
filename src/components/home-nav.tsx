@@ -2,9 +2,14 @@
 
 import { useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { primaryButton, quietButton } from "@/components/ui";
 
 type Item = { href: string; label: string };
+
+function isPageHash(href: string) {
+  return href.startsWith("#") && Boolean(document.getElementById(href.slice(1)));
+}
 
 function scrollToSection(href: string, frame: { current: number }) {
   const id = href.slice(1);
@@ -35,20 +40,30 @@ function scrollToSection(href: string, frame: { current: number }) {
 
 export function HomeNav({ items, className }: { items: Item[]; className: string }) {
   const frame = useRef(0);
+  const path = usePathname();
 
   function go(event: MouseEvent<HTMLAnchorElement>, href: string) {
-    if (!document.getElementById(href.slice(1))) return;
+    if (!isPageHash(href)) return;
     event.preventDefault();
     scrollToSection(href, frame);
   }
 
   return (
     <nav className={className}>
-      {items.map((item) => (
-        <a key={item.href} href={item.href} className="shrink-0 hover:text-[#6e1228]" onClick={(event) => go(event, item.href)}>
-          {item.label}
-        </a>
-      ))}
+      {items.map((item) => {
+        const current = path === item.href;
+        return (
+          <a
+            key={item.href}
+            href={item.href}
+            aria-current={current ? "page" : undefined}
+            className={`shrink-0 hover:text-[#6e1228] ${current ? "underline decoration-[#ffd54a] decoration-2 underline-offset-8" : ""}`}
+            onClick={(event) => go(event, item.href)}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </nav>
   );
 }
@@ -57,16 +72,23 @@ export function PhoneMenu({
   items,
   startHref = "/register",
   startLabel = "Start free",
+  until = "md",
 }: {
   items: Item[];
   startHref?: string;
   startLabel?: string;
+  until?: "md" | "lg";
 }) {
   const frame = useRef(0);
+  const path = usePathname();
   const [open, setOpen] = useState(false);
+  const hiddenFrom = until === "lg" ? "lg:hidden" : "md:hidden";
 
   function go(event: MouseEvent<HTMLAnchorElement>, href: string) {
-    if (!document.getElementById(href.slice(1))) return;
+    if (!isPageHash(href)) {
+      setOpen(false);
+      return;
+    }
     event.preventDefault();
     setOpen(false);
     window.setTimeout(() => scrollToSection(href, frame), 40);
@@ -76,7 +98,7 @@ export function PhoneMenu({
     <>
       <button
         type="button"
-        className={`${quietButton} md:hidden`}
+        className={`${quietButton} ${hiddenFrom}`}
         aria-expanded={open}
         aria-controls="home-phone-menu"
         onClick={() => setOpen((value) => !value)}
@@ -86,13 +108,14 @@ export function PhoneMenu({
       <nav
         id="home-phone-menu"
         aria-hidden={!open}
-        className={`absolute inset-x-0 top-full z-30 border-b border-[#f0d7a8] bg-[#fff1d2] px-4 py-2 shadow-[0_16px_32px_rgba(122,21,48,0.08)] transition duration-200 md:hidden ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}
+        className={`absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-[#f0d7a8] bg-[#fff1d2] px-4 py-2 shadow-[0_16px_32px_rgba(122,21,48,0.08)] transition duration-200 ${hiddenFrom} ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}
       >
         {items.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="block border-b border-[#f0d7a8] py-3 text-base font-medium text-[#7a1530]"
+            aria-current={path === item.href ? "page" : undefined}
+            className={`-mx-4 block border-b border-[#f0d7a8] px-4 py-3 text-base font-medium text-[#7a1530] ${path === item.href ? "bg-[#fff6e8]" : ""}`}
             onClick={(event) => go(event, item.href)}
           >
             {item.label}
