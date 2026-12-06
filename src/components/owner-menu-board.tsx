@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AddDishButton, EditDishButton } from "@/components/dish-dialog";
 import { ActionForm, SubmitButton } from "@/components/forms";
-import { Card, DietTag, quietButton } from "@/components/ui";
+import { Card, DietTag } from "@/components/ui";
 import { menuAction } from "@/lib/actions/owner";
 import { formatRupee } from "@/lib/money";
 
@@ -19,8 +19,6 @@ type Dish = {
 
 type CategoryOption = { id: string; name: string; image: string | null };
 
-const PAGE_SIZE = 5;
-
 export function OwnerMenuBoard({
   categories,
   items,
@@ -31,14 +29,9 @@ export function OwnerMenuBoard({
   open: boolean;
 }) {
   const [active, setActive] = useState(categories[0]?.id ?? "");
-  const [page, setPage] = useState(0);
   const current = categories.find((category) => category.id === active) ?? categories[0];
   if (!current) return null;
   const dishes = items.filter((item) => item.categoryId === current.id);
-  const pageCount = Math.max(1, Math.ceil(dishes.length / PAGE_SIZE));
-  const safePage = Math.min(page, pageCount - 1);
-  const start = safePage * PAGE_SIZE;
-  const visible = dishes.slice(start, start + PAGE_SIZE);
 
   return (
     <div className="grid gap-4">
@@ -55,10 +48,7 @@ export function OwnerMenuBoard({
                 type="button"
                 aria-pressed={on}
                 onPointerDown={(event) => event.preventDefault()}
-                onClick={() => {
-                  setActive(category.id);
-                  setPage(0);
-                }}
+                onClick={() => setActive(category.id)}
                 className={`rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap ${on ? "bg-[#ffd54a] text-[#6e1228]" : "bg-white text-[#4a3428]"}`}
               >
                 {category.name}
@@ -76,7 +66,7 @@ export function OwnerMenuBoard({
           <h2 className="text-lg font-semibold text-[#7a1530]">{current.name}</h2>
         </div>
         <ul className="mt-4 grid gap-2">
-          {visible.map((item) => (
+          {dishes.map((item) => (
             <li key={item.id} className="w-full rounded-2xl bg-white px-4 py-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
@@ -113,24 +103,6 @@ export function OwnerMenuBoard({
             </li>
           ))}
         </ul>
-        {pageCount > 1 ? (
-          <nav aria-label="Dish pages" className="mt-4 flex items-center justify-center gap-2">
-            <button type="button" className={quietButton} disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>
-              Previous
-            </button>
-            <p className="min-w-24 text-center text-sm text-[#5c3a32]">
-              {start + 1}–{start + visible.length} of {dishes.length}
-            </p>
-            <button
-              type="button"
-              className={quietButton}
-              disabled={safePage >= pageCount - 1}
-              onClick={() => setPage(safePage + 1)}
-            >
-              Next
-            </button>
-          </nav>
-        ) : null}
         {open ? (
           <div className="mt-4 border-t border-line pt-4">
             <AddDishButton categoryId={current.id} categories={categories} />
