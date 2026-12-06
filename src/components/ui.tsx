@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { RestaurantStatus } from "@/lib/status";
+import { SecretInput } from "./secret-input";
 
 export function Wordmark({
   href = "/",
@@ -152,20 +153,34 @@ export function Field({
   return (
     <label className="block">
       <span className="mb-1 block text-sm">{label}</span>
-      <input
-        className={error ? "w-full rounded-lg border border-[#c62828] bg-card px-3 py-2 text-[15px] text-ink outline-none focus:border-olive" : control}
-        name={name}
-        type={type}
-        required={required}
-        defaultValue={value === undefined ? defaultValue : undefined}
-        value={value}
-        onChange={onChange ? (event) => onChange(event.target.value) : undefined}
-        autoComplete={autoComplete}
-        min={min}
-        max={max}
-        autoFocus={autoFocus}
-        aria-invalid={error ? true : undefined}
-      />
+      {type === "password" ? (
+        <SecretInput
+          className={error ? "w-full rounded-lg border border-[#c62828] bg-card px-3 py-2 text-[15px] text-ink outline-none focus:border-olive" : control}
+          name={name}
+          required={required}
+          defaultValue={value === undefined ? defaultValue : undefined}
+          value={value}
+          onChange={onChange ? (event) => onChange(event.target.value) : undefined}
+          autoComplete={autoComplete}
+          autoFocus={autoFocus}
+          aria-invalid={error ? true : undefined}
+        />
+      ) : (
+        <input
+          className={error ? "w-full rounded-lg border border-[#c62828] bg-card px-3 py-2 text-[15px] text-ink outline-none focus:border-olive" : control}
+          name={name}
+          type={type}
+          required={required}
+          defaultValue={value === undefined ? defaultValue : undefined}
+          value={value}
+          onChange={onChange ? (event) => onChange(event.target.value) : undefined}
+          autoComplete={autoComplete}
+          min={min}
+          max={max}
+          autoFocus={autoFocus}
+          aria-invalid={error ? true : undefined}
+        />
+      )}
       {error ? <span className="mt-1 block text-xs text-[#c62828]">{error}</span> : hint ? <span className="mt-1 block text-xs text-muted">{hint}</span> : null}
     </label>
   );
