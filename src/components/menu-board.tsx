@@ -83,7 +83,7 @@ export function MenuBoard({
         {categories.length > 1 ? (
           <nav
             ref={navRef}
-            className="flex snap-x snap-proximity gap-4 overflow-x-auto px-4 pt-2 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-proximity gap-3 overflow-x-auto px-4 pt-1 pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             style={{ overflowAnchor: "none", overscrollBehaviorX: "contain", scrollPaddingInline: "16px" }}
           >
             {categories.map((category) => {
@@ -102,14 +102,14 @@ export function MenuBoard({
                   className="flex shrink-0 snap-start flex-col items-center gap-1.5 bg-transparent"
                 >
                   <span
-                    className={`block h-14 w-14 overflow-hidden rounded-full border-2 ${on ? "border-[#ffd54a]" : "border-white"}`}
+                    className={`block h-11 w-11 overflow-hidden rounded-full border-2 ${on ? "border-[#ffd54a]" : "border-white"}`}
                   >
                     {photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={photo} alt="" className="h-full w-full object-cover" />
                     ) : null}
                   </span>
-                  <span className={`whitespace-nowrap text-center text-[13px] font-semibold leading-tight ${on ? "text-[#7a1530]" : "text-[#4a3428]"}`}>
+                  <span className={`whitespace-nowrap text-center text-xs font-semibold leading-tight ${on ? "text-[#7a1530]" : "text-[#4a3428]"}`}>
                     {category.name}
                   </span>
                 </button>
@@ -125,10 +125,10 @@ export function MenuBoard({
         style={{ overflowAnchor: "none", overscrollBehavior: "contain" }}
       >
         {categories.map((category) => (
-          <section key={category.id} data-pane hidden={category.id !== current?.id} className="pt-2">
+          <section key={category.id} data-pane hidden={category.id !== current?.id} className="pt-1">
             <div className="flex items-end justify-between gap-3">
               <div>
-                <h2 className="font-[family-name:var(--font-menu)] text-4xl leading-none text-[#7a1530]">{category.name}</h2>
+                <h2 className="font-[family-name:var(--font-menu)] text-3xl leading-none text-[#7a1530]">{category.name}</h2>
                 <div className="mt-1 h-1 w-16 rounded-full bg-[#ffd54a]" />
               </div>
               <span className="mb-1 flex items-center text-[#7a1530]">
@@ -136,13 +136,13 @@ export function MenuBoard({
                 <BowlIcon />
               </span>
             </div>
-            <ul className="mt-3 grid gap-3">
+            <ul className="mt-2 grid gap-2">
               {category.items.map((item) => (
-                <li key={item.id} className="flex items-start gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
+                <li key={item.id} className="flex items-start gap-2.5 rounded-2xl bg-white px-3 py-2 shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
                   <MenuDiet diet={item.diet} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                      <h3 className="text-sm font-bold text-[#2c2118]">{item.name}</h3>
+                    <div className="flex flex-nowrap items-center gap-2">
+                      <h3 className="min-w-0 flex-1 text-sm font-bold leading-tight text-[#2c2118]">{item.name}</h3>
                       <PortionPrice name={item.name} pricePaise={item.pricePaise} portions={item.portions} />
                     </div>
                     {item.description ? <p className="mt-0.5 text-xs leading-4 text-[#7a675c]">{item.description}</p> : null}

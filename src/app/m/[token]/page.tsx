@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Lobster } from "next/font/google";
 import { MenuBoard } from "@/components/menu-board";
-import { BurgerIcon, ClocheIcon, PhoneIcon, PinIcon, PizzaIcon, Spark } from "@/components/menu-icons";
+import { BowlIcon, BurgerIcon, ClocheIcon, FriesIcon, PhoneIcon, PinIcon, PizzaIcon, Spark } from "@/components/menu-icons";
 import { MenuReveal } from "@/components/menu-reveal";
 import { resolvePublicMenu } from "@/lib/db/repo";
 
@@ -40,56 +40,60 @@ function MenuHeading({ menu }: { menu: NonNullable<Awaited<ReturnType<typeof res
   const rest = parts.slice(1).join(" ");
   return (
     <div>
-      <header className="bg-[#7a1530] text-center text-white">
-        <div className="relative px-3 pt-4 pb-1">
-          <BurgerIcon className="pointer-events-none absolute top-3 left-1 h-9 w-9 -rotate-12 text-[#ff8f86]" />
-          <PizzaIcon className="pointer-events-none absolute top-3 right-1 h-9 w-9 rotate-12 text-[#ff8f86]" />
-          <div className="relative z-10 px-9">
-            <div className="flex items-center justify-center gap-2 text-[#ffd54a]">
-              <Spark className="h-5 w-5" />
-              <ClocheIcon />
-              <Spark className="h-5 w-5" />
-            </div>
-            <h1 className="mt-1 font-[family-name:var(--font-menu)] text-[2.35rem] leading-none">
-              <span className="text-white">{lead}</span>
-              {rest ? <span className="text-[#ffd54a]"> {rest}</span> : null}
-            </h1>
-            <div className="mt-2 flex items-center justify-center gap-2 text-[11px] tracking-[0.28em] text-[#ffd54a] uppercase">
-              <span className="h-px w-8 bg-[#ffd54a]" />
-              Dinevo
-              <span className="h-px w-8 bg-[#ffd54a]" />
-            </div>
+      <header className="relative bg-[#7a1530] text-center text-white">
+        <div className="pointer-events-none absolute inset-y-1 left-0 flex w-9 flex-col items-center justify-between py-1 text-[#ff8f86]">
+          <BurgerIcon className="h-7 w-7 -rotate-12" />
+          <FriesIcon className="h-6 w-6 rotate-6 text-[#ffb199]" />
+        </div>
+        <div className="pointer-events-none absolute inset-y-1 right-0 flex w-9 flex-col items-center justify-between py-1 text-[#ff8f86]">
+          <PizzaIcon className="h-7 w-7 rotate-12" />
+          <BowlIcon className="h-6 w-6 -rotate-6 text-[#ffb199]" />
+        </div>
+        <div className="relative z-10 px-10 pt-2 pb-1">
+          <div className="flex flex-col items-center gap-0.5">
+            {menu.address ? (
+              <p className="flex items-center justify-center gap-1 text-xs leading-4 text-[#ffe7a3]">
+                <PinIcon />
+                <span>{menu.address}</span>
+              </p>
+            ) : null}
+            <p className="flex items-center justify-center gap-1 text-xs leading-4 font-semibold text-white">
+              <PhoneIcon />
+              <span>{menu.phone}</span>
+            </p>
+            {menu.gstNumber ? <p className="text-[11px] leading-4 tracking-wide text-[#ffd0d8]">GSTIN {menu.gstNumber}</p> : null}
+          </div>
+          <div className="mt-1 flex items-center justify-center gap-1.5 text-[#ffd54a]">
+            <Spark className="h-4 w-4" />
+            <ClocheIcon className="h-5 w-5" />
+            <Spark className="h-4 w-4" />
+          </div>
+          <h1 className="mt-0.5 font-[family-name:var(--font-menu)] text-[1.85rem] leading-none">
+            <span className="text-white">{lead}</span>
+            {rest ? <span className="text-[#ffd54a]"> {rest}</span> : null}
+          </h1>
+          <div className="mt-1 flex items-center justify-center gap-2 text-[10px] tracking-[0.22em] text-[#ffd54a] uppercase">
+            <span className="h-px w-6 bg-[#ffd54a]" />
+            Dinevo
+            <span className="h-px w-6 bg-[#ffd54a]" />
           </div>
         </div>
-        <div className="relative z-10 flex flex-col items-center gap-1.5 px-4 pt-2 pb-3">
-          {menu.address ? (
-            <p className="flex items-start justify-center gap-1.5 text-sm leading-5 text-[#ffe7a3]">
-              <PinIcon />
-              <span>{menu.address}</span>
-            </p>
-          ) : null}
-          <p className="flex items-center justify-center gap-1.5 text-sm leading-none font-semibold text-white">
-            <PhoneIcon />
-            <span>{menu.phone}</span>
-          </p>
-          {menu.gstNumber ? <p className="text-xs tracking-wide text-[#ffd0d8]">GSTIN {menu.gstNumber}</p> : null}
-        </div>
       </header>
-      <svg viewBox="0 0 360 56" preserveAspectRatio="none" className="-mt-px block h-14 w-full" aria-hidden>
-        <path fill="#7a1530" d="M0 0H360V28C270 6 90 6 0 28Z" />
-        <path fill="#ffd54a" d="M0 28C90 6 270 6 360 28V46C270 24 90 24 0 46Z" />
-        <path fill="#fff6e8" d="M0 46C90 24 270 24 360 46V56H0Z" />
+      <svg viewBox="0 0 360 40" preserveAspectRatio="none" className="-mt-px block h-8 w-full" aria-hidden>
+        <path fill="#7a1530" d="M0 0H360V16C270 4 90 4 0 16Z" />
+        <path fill="#ffd54a" d="M0 16C90 4 270 4 360 16V28C270 16 90 16 0 28Z" />
+        <path fill="#fff6e8" d="M0 28C90 16 270 16 360 28V40H0Z" />
       </svg>
-      <div className="px-4 pt-1 text-center">
-        <div className="flex items-center justify-center gap-2 text-[#ffd54a]">
-          <Spark />
-          <p className="font-[family-name:var(--font-menu)] text-4xl text-[#7a1530]">Our Menu</p>
-          <Spark />
+      <div className="px-4 text-center">
+        <div className="flex items-center justify-center gap-1.5 text-[#ffd54a]">
+          <Spark className="h-4 w-4" />
+          <p className="font-[family-name:var(--font-menu)] text-[1.65rem] leading-none text-[#7a1530]">Our Menu</p>
+          <Spark className="h-4 w-4" />
         </div>
-        <div className="mt-1 flex items-center justify-center gap-2 text-sm font-semibold text-[#3a2418]">
-          <span className="h-px w-6 shrink-0 bg-[#ffd54a]" />
+        <div className="mt-0.5 flex items-center justify-center gap-2 text-xs font-semibold text-[#3a2418]">
+          <span className="h-px w-5 shrink-0 bg-[#ffd54a]" />
           <p className="whitespace-nowrap">Fresh. Tasty. Served hot.</p>
-          <span className="h-px w-6 shrink-0 bg-[#ffd54a]" />
+          <span className="h-px w-5 shrink-0 bg-[#ffd54a]" />
         </div>
       </div>
     </div>
@@ -109,7 +113,7 @@ function MenuSheet({ menu }: { menu: NonNullable<Awaited<ReturnType<typeof resol
   return (
     <main className="fixed inset-0 flex flex-col overflow-hidden bg-[#fff1d2]">
       <style>{`html,body{height:100%;overflow:hidden}`}</style>
-      <div className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col px-3 py-3">
+      <div className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col px-2.5 pt-1.5 pb-2">
         <article className={`${script.variable} flex min-h-0 flex-1 flex-col overflow-hidden rounded-[28px] bg-[#fff6e8] shadow-[0_16px_40px_rgba(122,21,48,0.18)]`}>
           {menu.categories.length === 0 ? (
             <>

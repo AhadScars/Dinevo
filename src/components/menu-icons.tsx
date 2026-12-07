@@ -37,9 +37,9 @@ export function PhoneIcon() {
   );
 }
 
-export function ClocheIcon() {
+export function ClocheIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden>
+    <svg viewBox="0 0 32 32" className={className} aria-hidden>
       <path
         d="M6 22h20M8 22a8 8 0 0 1 16 0M16 8v2M13 7h6"
         fill="none"

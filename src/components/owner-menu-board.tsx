@@ -71,10 +71,10 @@ export function OwnerMenuBoard({
         <ul className="mt-4 grid gap-2">
           {dishes.map((item) => (
             <li key={item.id} className="w-full rounded-2xl bg-white px-4 py-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
+              <div className="flex flex-nowrap items-center justify-between gap-2">
+                <div className="flex min-w-0 flex-1 items-center gap-2">
                   <DietTag diet={item.diet} />
-                  <p className={`text-sm font-semibold ${item.available ? "text-[#2c2118]" : "text-muted line-through"}`}>{item.name}</p>
+                  <p className={`min-w-0 text-sm font-semibold leading-tight ${item.available ? "text-[#2c2118]" : "text-muted line-through"}`}>{item.name}</p>
                 </div>
                 <PortionPrice name={item.name} pricePaise={item.pricePaise} portions={item.portions} priceClassName="font-sans" />
               </div>
