@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CompanyFrame, CompanyIntro } from "@/components/company-site";
+import { CompanyFrame, CompanyIntro, modernLink } from "@/components/company-site";
 import { FaqList } from "@/components/faq-list";
 
 export const metadata = {
@@ -27,8 +27,8 @@ export default function FaqPage() {
         <div className="mt-10">
           <FaqList tone="cards" items={questions} />
         </div>
-        <p className="mt-8 text-sm leading-6 text-[#5c3a32]">
-          The list of products is on <Link href="/products" className="font-semibold text-[#7a1530] underline decoration-[#ffd54a] underline-offset-4">Our products</Link>.
+        <p className="mt-8 text-sm leading-6 text-[#3d4d66]">
+          The list of products is on <Link href="/products" className={modernLink}>Our products</Link>.
         </p>
       </article>
     </CompanyFrame>

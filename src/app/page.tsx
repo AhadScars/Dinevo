@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CompanyFrame } from "@/components/company-site";
-
-const homePrimary =
-  "inline-flex items-center justify-center rounded-full bg-[#2f6bff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f5bef]";
-const homeQuiet =
-  "inline-flex items-center justify-center rounded-full border border-[#2f6bff] bg-white px-4 py-2 text-sm font-semibold text-[#0b1f44] hover:bg-[#f4f7ff]";
+import { CompanyFrame, modernPrimary, modernQuiet } from "@/components/company-site";
 import { readEnv } from "@/lib/env";
 import { getSession } from "@/lib/session";
 
@@ -22,7 +17,7 @@ export default async function HomePage() {
   if (session?.role === "owner") redirect("/owner");
 
   return (
-    <CompanyFrame tone="home">
+    <CompanyFrame>
       <section className="mx-auto grid max-w-6xl items-center gap-12 bg-white px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
         <div>
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Scanora Digital</p>
@@ -33,10 +28,10 @@ export default async function HomePage() {
             Scanora Digital is the parent company. The products are not described on this page. Each one has its own site, and the list is on Our products.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/products" className={homePrimary}>
+            <Link href="/products" className={modernPrimary}>
               Our products
             </Link>
-            <Link href="/who-we-are" className={homeQuiet}>
+            <Link href="/who-we-are" className={modernQuiet}>
               Who we are
             </Link>
           </div>
@@ -47,7 +42,7 @@ export default async function HomePage() {
           <p className="mt-4 text-sm leading-7 text-[#3d4d66]">
             This website is Scanora. A product keeps its own page, its own price, and its own account. We add it to the list when people can use it.
           </p>
-          <Link href="/products" className={`${homePrimary} mt-8`}>
+          <Link href="/products" className={`${modernPrimary} mt-8`}>
             See the list
           </Link>
         </aside>

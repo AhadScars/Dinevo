@@ -22,9 +22,9 @@ export default function VisionPage() {
         />
         <div className="mt-10 space-y-4">
           {aims.map(([title, text]) => (
-            <article key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-5">
-              <h2 className="font-display text-2xl text-[#7a1530]">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{text}</p>
+            <article key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_12px_32px_rgba(11,31,68,0.06)]">
+              <h2 className="font-display text-2xl text-[#0b1f44]">{title}</h2>
+              <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
             </article>
           ))}
         </div>

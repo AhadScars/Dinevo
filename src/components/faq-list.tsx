@@ -14,11 +14,11 @@ export function FaqList({
           key={item.question}
           className={
             tone === "cards"
-              ? "group rounded-2xl border border-[#f3e0b8] bg-white px-5 py-4 open:border-[#7a1530]"
+              ? "group rounded-2xl border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_12px_32px_rgba(11,31,68,0.06)] open:border-[#2f6bff]"
               : "group py-4"
           }
         >
-          <summary className="cursor-pointer list-none font-semibold text-[#7a1530] [&::-webkit-details-marker]:hidden">
+          <summary className={`cursor-pointer list-none font-semibold [&::-webkit-details-marker]:hidden ${tone === "cards" ? "text-[#0b1f44]" : "text-[#7a1530]"}`}>
             <span className="flex items-center justify-between gap-4">
               {item.question}
               <span className="inline-block text-xl leading-none transition-transform duration-300 ease-out group-open:rotate-45 motion-reduce:transition-none" aria-hidden>
@@ -28,7 +28,7 @@ export function FaqList({
           </summary>
           <div className="faq-panel">
             <div>
-              <div className="pt-3 text-sm leading-6 text-[#5c3a32]">{item.answer}</div>
+              <div className={`pt-3 text-sm leading-6 ${tone === "cards" ? "text-[#3d4d66]" : "text-[#5c3a32]"}`}>{item.answer}</div>
             </div>
           </div>
         </details>

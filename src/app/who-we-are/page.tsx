@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CompanyFrame, CompanyIntro } from "@/components/company-site";
+import { CompanyFrame, CompanyIntro, modernLink } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "Who we are · Scanora Digital" },
@@ -15,12 +15,12 @@ export default function WhoWeArePage() {
           title="Scanora Digital"
           lede="Scanora Digital is the parent company. This website is the company, not a product."
         />
-        <div className="mt-10 space-y-6 text-base leading-7 text-[#5c3a32]">
+        <div className="mt-10 space-y-6 text-base leading-7 text-[#3d4d66]">
           <p>
             Products are listed on Our products. Each one has its own page. We do not describe a product on the company pages, and we do not announce one before people can use it.
           </p>
           <p>
-            <Link href="/products" className="font-semibold text-[#7a1530] underline decoration-[#ffd54a] underline-offset-4">Our products</Link>
+            <Link href="/products" className={modernLink}>Our products</Link>
           </p>
         </div>
       </article>
