@@ -102,7 +102,7 @@ export function MenuBoard({
                   className="flex shrink-0 snap-start flex-col items-center gap-1.5 bg-transparent"
                 >
                   <span
-                    className={`block h-11 w-11 overflow-hidden rounded-full border-2 ${on ? "border-[#2f6bff]" : "border-white"}`}
+                    className={`block h-14 w-14 overflow-hidden rounded-full border-2 ${on ? "border-[#2f6bff]" : "border-white"}`}
                   >
                     {photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
