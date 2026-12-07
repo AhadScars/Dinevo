@@ -70,8 +70,8 @@ export function HomeNav({ items, className }: { items: Item[]; className: string
 
 export function PhoneMenu({
   items,
-  startHref = "/register",
-  startLabel = "Start free",
+  startHref = "/talk-to-us",
+  startLabel = "Talk to us",
   until = "md",
 }: {
   items: Item[];

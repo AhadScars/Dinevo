@@ -21,7 +21,7 @@ export default function ForRestaurantsPage() {
         <CompanyIntro
           kicker="For restaurants"
           title="A menu your tables can open"
-          lede="Register, choose a plan, and we open the account. You get one QR to print. Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year."
+          lede="Scanora opens the account and gives you one QR to print. Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year."
         />
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
           {points.map(([title, text]) => (
@@ -32,8 +32,8 @@ export default function ForRestaurantsPage() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/register" className={primaryButton}>
-            Register
+          <Link href="/talk-to-us" className={primaryButton}>
+            Talk to us
           </Link>
           <Link href="/dinevo" className={quietButton}>
             See Dinevo

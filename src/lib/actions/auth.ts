@@ -1,12 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { hashPassword, safeEqual, verifyPassword } from "../crypto";
+import { hashPassword, safeEqual, sealSecret, verifyPassword } from "../crypto";
 import { createRestaurant, findLogin, usernameTaken } from "../db/repo";
 import { readEnv } from "../env";
 import { isUnique, type FormState } from "../form";
 import { loginBlocked, loginFailed, loginSucceeded } from "../login-limit";
-import { clearSession, setSession } from "../session";
+import { clearSession, getSession, setSession } from "../session";
 import { cleanGst, cleanUsername, clip, isGst, isPhone, isUsername, passwordOk } from "../validators";
 
 export async function loginAction(_state: FormState, formData: FormData): Promise<FormState> {
@@ -48,6 +48,8 @@ export async function loginAction(_state: FormState, formData: FormData): Promis
 export async function registerAction(_state: FormState, formData: FormData): Promise<FormState> {
   const env = readEnv();
   if (!env.ok) redirect("/setup");
+  const session = await getSession();
+  if (session?.role !== "admin") return { error: "Only Scanora can open a restaurant account." };
 
   const name = clip(formData.get("name"), 80);
   const city = clip(formData.get("city"), 60);
@@ -72,6 +74,7 @@ export async function registerAction(_state: FormState, formData: FormData): Pro
 
   if (await usernameTaken(username)) return { fields: { username: "That username is already taken." } };
 
+  let restaurantId = "";
   try {
     const restaurant = await createRestaurant({
       name,
@@ -82,13 +85,14 @@ export async function registerAction(_state: FormState, formData: FormData): Pro
       gstNumber: gstNumber || null,
       username,
       passwordHash: hashPassword(password),
+      passwordNote: sealSecret(password, env.sessionSecret),
     });
-    await setSession({ role: "owner", restaurantId: restaurant.id });
+    restaurantId = restaurant.id;
   } catch (error) {
     if (isUnique(error)) return { fields: { username: "That username is already taken." } };
     throw error;
   }
-  redirect("/owner");
+  redirect(`/admin/restaurants/${restaurantId}`);
 }
 
 export async function logoutAction(): Promise<void> {

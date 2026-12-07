@@ -44,6 +44,32 @@ export function encryptId(id: string, secret: string): string {
   return Buffer.concat([iv, ciphertext, tag]).toString("base64url");
 }
 
+/** Reversible copy for the super admin screen. Login still checks the scrypt hash. */
+export function sealSecret(value: string, secret: string): string {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", menuKey(secret), iv);
+  const ciphertext = Buffer.concat([cipher.update(value, "utf8"), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `pw1.${Buffer.concat([iv, ciphertext, tag]).toString("base64url")}`;
+}
+
+export function openSecret(stored: string, secret: string): string | null {
+  if (!stored.startsWith("pw1.")) return null;
+  try {
+    const buf = Buffer.from(stored.slice(4), "base64url");
+    if (buf.length < 12 + 16) return null;
+    const iv = buf.subarray(0, 12);
+    const tag = buf.subarray(buf.length - 16);
+    const data = buf.subarray(12, buf.length - 16);
+    const decipher = createDecipheriv("aes-256-gcm", menuKey(secret), iv);
+    decipher.setAuthTag(tag);
+    const plain = Buffer.concat([decipher.update(data), decipher.final()]).toString("utf8");
+    return plain || null;
+  } catch {
+    return null;
+  }
+}
+
 export function decryptId(token: string, secret: string): string | null {
   try {
     const buf = Buffer.from(token, "base64url");

@@ -8,12 +8,12 @@ export const companyPages: CompanyPage[] = [
   { href: "/who-we-are", label: "Who we are", blurb: "Scanora Digital, and the product it ships." },
   { href: "/vision", label: "Our vision", blurb: "A scan should open something useful, right away." },
   { href: "/what-we-do", label: "What we do", blurb: "Dinevo is the product we ship today." },
-  { href: "/how-we-work", label: "How we work", blurb: "From register to the QR on the table." },
+  { href: "/how-we-work", label: "How we work", blurb: "From the account Scanora opens to the QR on the table." },
   { href: "/products", label: "Products", blurb: "Dinevo is live. More products will be listed here." },
   { href: "/for-restaurants", label: "For restaurants", blurb: "One QR, your prices, and a free move of your menu." },
   { href: "/for-guests", label: "For guests", blurb: "You scanned a restaurant's menu. Ask the waiter." },
   { href: "/faq", label: "FAQ", blurb: "Company questions. Product questions stay on the Dinevo page." },
-  { href: "/talk-to-us", label: "Talk to us", blurb: "Restaurants register or log in. Guests talk to the restaurant." },
+  { href: "/talk-to-us", label: "Talk to us", blurb: "Scanora opens new accounts. Guests talk to the restaurant." },
 ];
 
 const headerHrefs = ["/who-we-are", "/vision", "/products", "/faq", "/talk-to-us"];
@@ -53,7 +53,7 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
             <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
               <Link href="/dinevo">Dinevo</Link>
               <Link href="/login">Log in</Link>
-              <Link href="/register">Register</Link>
+              <Link href="/talk-to-us">Talk to us</Link>
             </div>
           </div>
           <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#f0d7a8] pt-5 text-sm font-medium text-[#7a1530]">

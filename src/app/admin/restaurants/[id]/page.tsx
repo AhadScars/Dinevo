@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/copy-button";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { ValidityFields } from "@/components/validity-fields";
-import { Card, Notice, PosterBanner, StatusPill, quietButton } from "@/components/ui";
-import { accessAction } from "@/lib/actions/admin";
-import { getMenuQr, getPlan, getRestaurant, listPlans } from "@/lib/db/repo";
+import { Card, Field, Notice, PosterBanner, StatusPill, quietButton } from "@/components/ui";
+import { accessAction, ownerPasswordAction } from "@/lib/actions/admin";
+import { getMenuQr, getPlan, getRestaurant, listPlans, readSavedPassword } from "@/lib/db/repo";
 import { formatDay, formatStamp } from "@/lib/dates";
 import { readEnv } from "@/lib/env";
 
@@ -19,6 +19,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
   const current = restaurant.planId ? await getPlan(restaurant.planId) : null;
   const choices = plans.filter((plan) => plan.active || plan.id === restaurant.planId);
   const env = readEnv();
+  const savedPassword = await readSavedPassword(restaurant.id);
   const code = await getMenuQr(restaurant.id);
   const menuUrl = env.ok && code ? `${env.appUrl}/m/${code.token}` : "";
 
@@ -53,6 +54,21 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
             <dt className="text-muted">Username</dt>
             <dd>{restaurant.username}</dd>
           </div>
+          <div className="sm:col-span-2">
+            <dt className="text-muted">Password</dt>
+            <dd className="mt-1 break-all font-mono text-base">
+              {savedPassword ? (
+                <span className="inline-flex flex-wrap items-center gap-2">
+                  <span>{savedPassword}</span>
+                  <CopyButton value={savedPassword} label="Copy password" />
+                </span>
+              ) : (
+                <span className="font-sans text-sm text-muted">
+                  Not saved yet. It shows here after you set a password, or after the owner changes it.
+                </span>
+              )}
+            </dd>
+          </div>
           <div>
             <dt className="text-muted">Registered</dt>
             <dd>{formatStamp(restaurant.createdAt)}</dd>
@@ -70,6 +86,16 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
             </dd>
           </div>
         </dl>
+      </Card>
+
+      <Card tone="menu">
+        <h2 className="font-sans text-xl font-semibold text-[#7a1530]">Set a new password</h2>
+        <p className="mt-1 text-sm text-muted">Use this if the owner forgets the login. The password above updates to what you save.</p>
+        <ActionForm action={ownerPasswordAction} className="mt-4 grid max-w-sm gap-3">
+          <input type="hidden" name="restaurantId" value={restaurant.id} />
+          <Field label="New password" name="password" type="password" autoComplete="new-password" required hint="8 to 72 characters." />
+          <SubmitButton>Save password</SubmitButton>
+        </ActionForm>
       </Card>
 
       <Card tone="menu" className="text-center">

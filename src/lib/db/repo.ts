@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { randomUUID } from "node:crypto";
 import { connection } from "next/server";
 import { cache } from "react";
-import { decryptId, encryptId, safeEqual } from "../crypto";
+import { decryptId, encryptId, openSecret, safeEqual } from "../crypto";
 import { todayIST } from "../dates";
 import { readEnv } from "../env";
 import { canManageMenu, statusOnDay, type RestaurantStatus } from "../status";
@@ -220,6 +220,7 @@ export async function createRestaurant(input: {
   gstNumber: string | null;
   username: string;
   passwordHash: string;
+  passwordNote: string;
 }) {
   await gate();
   const row: RestaurantRow = {
@@ -232,6 +233,7 @@ export async function createRestaurant(input: {
     gstNumber: input.gstNumber,
     username: input.username,
     passwordHash: input.passwordHash,
+    passwordNote: input.passwordNote,
     welcome: null,
     status: "pending",
     planId: null,
@@ -271,9 +273,23 @@ export async function updateRestaurantProfile(
   await db().update(restaurants).set(input).where(eq(restaurants.id, id)).run();
 }
 
-export async function updatePassword(id: string, passwordHash: string) {
+export async function updatePassword(id: string, passwordHash: string, passwordNote: string) {
   await gate();
-  await db().update(restaurants).set({ passwordHash }).where(eq(restaurants.id, id)).run();
+  await db().update(restaurants).set({ passwordHash, passwordNote }).where(eq(restaurants.id, id)).run();
+}
+
+/** The password the super admin can read. Null until an account is created or the password changes. */
+export async function readSavedPassword(id: string): Promise<string | null> {
+  await gate();
+  const env = readEnv();
+  if (!env.ok) return null;
+  const row = await db()
+    .select({ passwordNote: restaurants.passwordNote })
+    .from(restaurants)
+    .where(eq(restaurants.id, id))
+    .get();
+  if (!row?.passwordNote) return null;
+  return openSecret(row.passwordNote, env.sessionSecret);
 }
 
 export async function listPlans() {

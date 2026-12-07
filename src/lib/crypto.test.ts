@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { decryptId, encryptId, hashPassword, openSession, safeEqual, sealSession, verifyPassword } from "./crypto.ts";
+import { decryptId, encryptId, hashPassword, openSecret, openSession, safeEqual, sealSecret, sealSession, verifyPassword } from "./crypto.ts";
 
 const secret = "menu-token-secret-test";
 
@@ -9,6 +9,15 @@ test("password round trip", () => {
   assert.equal(verifyPassword("correct horse", stored), true);
   assert.equal(verifyPassword("wrong horse", stored), false);
   assert.equal(verifyPassword("correct horse", "nope"), false);
+});
+
+test("saved password opens only with the same secret", () => {
+  const sealed = sealSecret("table-pass-1", secret);
+  assert.equal(sealed.includes("table-pass-1"), false);
+  assert.equal(openSecret(sealed, secret), "table-pass-1");
+  assert.equal(openSecret(sealed, "other-secret-value-here"), null);
+  assert.equal(openSecret("pw1.not-really", secret), null);
+  assert.notEqual(sealSecret("table-pass-1", secret), sealed);
 });
 
 test("safeEqual ignores length leaks", () => {

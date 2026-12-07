@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { quietButton } from "./ui";
 
-export function CopyButton({ value }: { value: string }) {
+export function CopyButton({ value, label = "Copy link" }: { value: string; label?: string }) {
   const [done, setDone] = useState(false);
 
   return (
@@ -16,7 +16,7 @@ export function CopyButton({ value }: { value: string }) {
         window.setTimeout(() => setDone(false), 1500);
       }}
     >
-      {done ? "Copied" : "Copy link"}
+      {done ? "Copied" : label}
     </button>
   );
 }

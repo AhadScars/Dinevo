@@ -68,7 +68,7 @@ const prices = [
 
 const questions = [
   ["Who is Dinevo for?", "Restaurants that want one menu on every table. Your team updates the dishes. Guests only read and order with the waiter."],
-  ["What does it cost?", "Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year. Register, and we start the plan you choose."],
+  ["What does it cost?", "Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year. Scanora opens the account and starts the plan you choose."],
   ["Can you move my current menu?", "Yes. Send a photo, a PDF, or a list of your dishes. We add the categories, names, and prices into your account for free. You can edit them any time after that."],
   ["What do guests see?", "Your name, address, phone, and GSTIN, then the categories and prices. They tell the waiter what they would like."],
   ["How many QR codes do I get?", "One. Print as many copies as you need. The code stays the same when you renew."],
@@ -103,8 +103,8 @@ export default async function DinevoPage() {
             <Link href="/login" className={quietButton}>
               Log in
             </Link>
-            <Link href="/register" className={primaryButton}>
-              Register
+            <Link href="/talk-to-us" className={primaryButton}>
+              Talk to us
             </Link>
           </div>
           <PhoneMenu items={nav} />
@@ -121,8 +121,8 @@ export default async function DinevoPage() {
             Guests scan, see today’s dishes, and order with the waiter. You change prices from your phone. Try it free for 3 days.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/register" className={primaryButton}>
-              Start free for 3 days
+            <Link href="/talk-to-us" className={primaryButton}>
+              Talk to us
             </Link>
             <Link href="/login" className={quietButton}>
               Log in
@@ -228,8 +228,8 @@ export default async function DinevoPage() {
                 <p className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">{plan.price}</p>
                 <p className={`mt-1 text-sm ${plan.featured ? "text-[#f6d7c8]" : "text-[#8a6a62]"}`}>{plan.unit}</p>
                 <p className={`mt-4 flex-1 text-sm leading-6 ${plan.featured ? "text-[#f6d7c8]" : "text-[#5c3a32]"}`}>{plan.detail}</p>
-                <Link href="/register" className={`${primaryButton} mt-6`}>
-                  Register
+                <Link href="/talk-to-us" className={`${primaryButton} mt-6`}>
+                  Talk to us
                 </Link>
               </article>
             ))}
@@ -266,7 +266,7 @@ export default async function DinevoPage() {
           </div>
           <ul className="grid gap-3">
             {[
-              ["Ready when you are", "Register today. We activate the account and your QR is ready to print."],
+              ["Ready when you are", "Scanora opens the account, and your QR is ready to print."],
               ["One code for the floor", "Every table shows the same menu. Change a price once and every scan sees it."],
               ["Renew without a new print", "Your QR stays the same from the free trial through the year."],
             ].map(([title, text]) => (
@@ -308,8 +308,8 @@ export default async function DinevoPage() {
             Start with 3 free days. We activate your account, you print the QR, and your guests order with the waiter.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/register" className={primaryButton}>
-              Start free for 3 days
+            <Link href="/talk-to-us" className={primaryButton}>
+              Talk to us
             </Link>
             <Link href="/login" className="inline-flex items-center justify-center rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white">
               Log in
@@ -329,7 +329,7 @@ export default async function DinevoPage() {
           </div>
           <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
             <Link href="/login">Log in</Link>
-            <Link href="/register">Register</Link>
+            <Link href="/talk-to-us">Talk to us</Link>
           </div>
         </div>
       </footer>

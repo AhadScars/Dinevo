@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageHeader, StatusPill } from "@/components/ui";
+import { PageHeader, StatusPill, primaryButton } from "@/components/ui";
 import { listRestaurants } from "@/lib/db/repo";
 import { formatDay } from "@/lib/dates";
 import { isStatus, type RestaurantStatus } from "@/lib/status";
@@ -22,7 +22,12 @@ export default async function RestaurantsPage(props: { searchParams: Promise<{ s
 
   return (
     <div>
-      <PageHeader title="Restaurants" text="The username is the login the owner chose at registration." />
+      <PageHeader title="Restaurants" text="The username is the login you gave this restaurant." />
+      <div className="mt-4">
+        <Link href="/admin/restaurants/new" className={primaryButton}>
+          Add restaurant
+        </Link>
+      </div>
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
         {filters.map((item) => {
           const href = item.status ? `/admin/restaurants?status=${item.status}` : "/admin/restaurants";

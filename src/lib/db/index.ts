@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS restaurants (
   gst_number TEXT,
   username TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
+  password_note TEXT,
   welcome TEXT,
   status TEXT NOT NULL CHECK (status IN ('pending','active','suspended','rejected','expired')),
   plan_id TEXT,
@@ -147,6 +148,13 @@ function migrateCategoryImage(sqlite: DatabaseSync) {
   const columns = columnNames(sqlite, "categories");
   if (columns.length === 0 || columns.includes("image")) return;
   sqlite.exec("ALTER TABLE categories ADD COLUMN image TEXT");
+}
+
+/** A recoverable copy of the owner password, so the super admin can read it later. */
+function migratePasswordNote(sqlite: DatabaseSync) {
+  const columns = columnNames(sqlite, "restaurants");
+  if (columns.length === 0 || columns.includes("password_note")) return;
+  sqlite.exec("ALTER TABLE restaurants ADD COLUMN password_note TEXT");
 }
 
 /** Address and GSTIN were added after the first restaurants. One live QR per restaurant. */
@@ -294,6 +302,7 @@ async function openStore() {
       // CREATE TABLE on every cold start locks the tables and makes login time out.
       const tables = await sql.get("SELECT to_regclass('public.qr_codes')");
       if (!tables?.[0]) await sql.exec(SCHEMA);
+      await sql.exec("ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS password_note TEXT");
       // A deleted demo must stay deleted. Seed only a brand-new empty database.
       const anyRestaurant = await sql.get("SELECT id FROM restaurants LIMIT 1");
       if (!anyRestaurant) {
@@ -315,6 +324,7 @@ async function openStore() {
   migrateUsername(sqlite);
   migrateRestaurantDetails(sqlite);
   migrateCategoryImage(sqlite);
+  migratePasswordNote(sqlite);
   await seedDemo(sqliteApi(sqlite));
   store = { kind: "sqlite", sqlite };
 }

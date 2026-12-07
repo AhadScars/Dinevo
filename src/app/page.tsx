@@ -64,8 +64,8 @@ export default async function HomePage() {
                 <Link href="/dinevo" className={primaryButton}>
                   Open Dinevo
                 </Link>
-                <Link href="/register" className="inline-flex items-center justify-center rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white">
-                  Start free
+                <Link href="/talk-to-us" className="inline-flex items-center justify-center rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white">
+                  Talk to us
                 </Link>
               </div>
             </article>

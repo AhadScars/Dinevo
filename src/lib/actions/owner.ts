@@ -2,7 +2,7 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { hashPassword, verifyPassword } from "../crypto";
+import { hashPassword, sealSecret, verifyPassword } from "../crypto";
 import {
   createCategory,
   createItem,
@@ -174,7 +174,9 @@ export async function settingsAction(_state: FormState, formData: FormData): Pro
       return { error: "The current password is incorrect." };
     }
     if (!passwordOk(next)) return { error: "Use a new password of 8 to 72 characters." };
-    await updatePassword(restaurant.id, hashPassword(next));
+    const env = readEnv();
+    if (!env.ok) redirect("/setup");
+    await updatePassword(restaurant.id, hashPassword(next), sealSecret(next, env.sessionSecret));
     return { ok: "Password changed." };
   }
 

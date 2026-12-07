@@ -9,7 +9,7 @@ import { getSession } from "@/lib/session";
 export const metadata = { title: "Login" };
 
 const steps = [
-  ["01", "Register", "The owner creates the restaurant and waits for approval."],
+  ["01", "Account", "Scanora opens the restaurant and gives the owner a username."],
   ["02", "Approve", "A super admin sets the plan. One QR is created for that restaurant."],
   ["03", "Print", "The same code goes on every table. Guests tell the waiter."],
 ];
@@ -53,7 +53,7 @@ export default async function LoginPage() {
           <p className="text-[11px] tracking-[0.18em] text-muted uppercase">Restaurant and super admin</p>
           <h1 className="mt-3 font-display text-5xl tracking-tight">Log in</h1>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Use the username chosen at registration. The super admin username is set in the environment file.
+            Use the username Scanora gave you. The super admin username is set in the environment file.
           </p>
 
           <div className="mt-8 rounded-lg border border-line bg-card p-6 shadow-[0_8px_24px_rgba(28,27,25,0.06)]">
@@ -66,8 +66,8 @@ export default async function LoginPage() {
 
           <p className="mt-6 text-sm text-muted">
             New restaurant?{" "}
-            <Link href="/register" className="font-medium text-ink underline decoration-line underline-offset-4 hover:text-olive">
-              Register
+            <Link href="/talk-to-us" className="font-medium text-ink underline decoration-line underline-offset-4 hover:text-olive">
+              Talk to Scanora
             </Link>
           </p>
         </div>

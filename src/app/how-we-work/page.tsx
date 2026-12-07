@@ -7,7 +7,7 @@ export const metadata = {
 };
 
 const steps = [
-  ["Register", "The restaurant shares its name, address, phone, and a username, and chooses a plan."],
+  ["Scanora opens it", "The restaurant shares its name, address, phone, and a username. Scanora chooses the plan and creates the login."],
   ["We open the account", "Until the account is open, the menu stays off. Guests do not see a half-ready page."],
   ["The menu goes in", "The restaurant adds categories and dishes, or asks for the free move of a menu it already has."],
   ["One QR is printed", "The same code goes on every table. Renewing the plan keeps that code."],
@@ -21,8 +21,8 @@ export default function HowWeWorkPage() {
       <article className="mx-auto max-w-3xl px-5 py-14 md:py-20">
         <CompanyIntro
           kicker="How we work"
-          title="From the register form to the table"
-          lede="This site does not list a public phone number or a public email. A restaurant reaches Scanora by registering or by logging in."
+          title="From the account to the table"
+          lede="This site does not list a public phone number or a public email. Scanora opens a new restaurant account. An owner who already has one logs in."
         />
         <ol className="mt-10 space-y-3">
           {steps.map(([title, text], index) => (

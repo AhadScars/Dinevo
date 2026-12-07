@@ -19,6 +19,7 @@ export const restaurants = sqliteTable("restaurants", {
   gstNumber: text("gst_number"),
   username: text("username").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
+  passwordNote: text("password_note"),
   welcome: text("welcome"),
   status: text("status").notNull(),
   planId: text("plan_id"),
