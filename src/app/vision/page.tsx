@@ -2,13 +2,13 @@ import { CompanyFrame, CompanyIntro } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "Our vision · Scanora Digital" },
-  description: "A guest scans a code and should see the restaurant menu. No app, and no account.",
+  description: "A scan should open the thing a person came for. Each Scanora product stays on its own page.",
 };
 
 const aims = [
-  ["The menu", "Dinevo shows one restaurant's dishes and prices. That is the whole product."],
-  ["No extra step", "The guest does not download an app or make an account. The phone they already have is enough."],
-  ["Other products later", "When we have another product, it will have its own page. It will not be added to Dinevo."],
+  ["The scan", "A person points a phone at a code and should see the thing they came for."],
+  ["No extra step", "They should not have to make an account just to see it."],
+  ["Its own page", "A product is not folded into this company site. It is listed when people can use it."],
 ];
 
 export default function VisionPage() {
@@ -17,8 +17,8 @@ export default function VisionPage() {
       <article className="mx-auto max-w-3xl px-5 py-14 md:py-20">
         <CompanyIntro
           kicker="Our vision"
-          title="The scan should open the menu"
-          lede="A guest points their phone at the code and should see the restaurant name, the dishes, and the prices. Not a signup, and not an app to install."
+          title="A scan should open the right thing"
+          lede="Someone scans a code and should land on what they came for. The company site stays separate from the product."
         />
         <div className="mt-10 space-y-4">
           {aims.map(([title, text]) => (

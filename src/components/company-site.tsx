@@ -5,15 +5,11 @@ import { Wordmark, primaryButton } from "@/components/ui";
 export type CompanyPage = { href: string; label: string; blurb: string };
 
 export const companyPages: CompanyPage[] = [
-  { href: "/who-we-are", label: "Who we are", blurb: "The company behind Dinevo." },
-  { href: "/vision", label: "Our vision", blurb: "A scan should open the menu, not another signup." },
-  { href: "/what-we-do", label: "What we do", blurb: "Dinevo, the QR menu we run today." },
-  { href: "/how-we-work", label: "How we work", blurb: "We open the account. You print one QR." },
-  { href: "/products", label: "Products", blurb: "Dinevo is live. More products come later." },
-  { href: "/for-restaurants", label: "For restaurants", blurb: "One QR, your prices, and a free menu move." },
-  { href: "/for-guests", label: "For guests", blurb: "You scanned a restaurant menu. Ask the waiter." },
-  { href: "/faq", label: "FAQ", blurb: "About Scanora. Menu questions are on the Dinevo page." },
-  { href: "/contact", label: "Contact us", blurb: "New accounts, or a question about one you already have." },
+  { href: "/who-we-are", label: "Who we are", blurb: "Scanora Digital, the parent company." },
+  { href: "/vision", label: "Our vision", blurb: "A scan should open the thing someone came for." },
+  { href: "/products", label: "Our products", blurb: "What Scanora makes, each on its own page." },
+  { href: "/faq", label: "FAQ", blurb: "Questions about the company." },
+  { href: "/contact", label: "Contact us", blurb: "How to reach Scanora Digital." },
 ];
 
 const headerHrefs = ["/who-we-are", "/vision", "/products", "/faq"];
@@ -48,7 +44,7 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
               <p className="mt-1 text-sm text-[#5c3a32]">Scanora Digital. Where Scanner Meets Technology.</p>
             </div>
             <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
-              <Link href="/dinevo">Dinevo</Link>
+              <Link href="/products">Our products</Link>
               <Link href="/contact">Contact us</Link>
             </div>
           </div>
