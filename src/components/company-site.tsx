@@ -29,7 +29,7 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
     <div className="min-h-full bg-[#fff1d2] text-[#2c2118]">
       <header className="sticky top-0 z-20 border-b border-[#f0d7a8] bg-[#fff1d2]/95 backdrop-blur">
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 lg:px-5">
-          <Wordmark compact name="Scanora" mark="Digital" />
+          <Wordmark inline name="Scanora" mark="Digital" />
           <HomeNav items={companyNav} className="hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-[#7a1530] lg:flex" />
           <div className="hidden gap-2 lg:flex">
             <Link href="/login" className={quietButton}>
@@ -79,21 +79,4 @@ export function CompanyIntro({ kicker, title, lede }: { kicker: string; title: s
   );
 }
 
-export function CompanyMore({ except }: { except: string }) {
-  const rest = companyPages.filter((page) => page.href !== except);
-  return (
-    <section className="border-t border-[#f0d7a8] bg-[#fff6e8]">
-      <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
-        <h2 className="font-display text-3xl tracking-tight text-[#7a1530]">More about Scanora</h2>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((page) => (
-            <Link key={page.href} href={page.href} className="rounded-2xl border border-[#f3e0b8] bg-white p-5 hover:border-[#7a1530]">
-              <h3 className="font-display text-2xl text-[#7a1530]">{page.label}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{page.blurb}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+

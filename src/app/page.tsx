@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CompanyFrame, companyPages } from "@/components/company-site";
+import { CompanyFrame } from "@/components/company-site";
 import { primaryButton, quietButton } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 import { getSession } from "@/lib/session";
@@ -96,20 +96,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#f0d7a8]">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">The company</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Read more about Scanora</h2>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {companyPages.map((page) => (
-              <Link key={page.href} href={page.href} className="rounded-2xl border border-[#f3e0b8] bg-white p-5 hover:border-[#7a1530]">
-                <h3 className="font-display text-2xl text-[#7a1530]">{page.label}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{page.blurb}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </CompanyFrame>
   );
 }

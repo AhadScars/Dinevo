@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { HomeNav, PhoneMenu } from "@/components/home-nav";
+import { FaqList } from "@/components/faq-list";
+import { PaperMenuScenes } from "@/components/paper-menu-scenes";
 import { Wordmark, primaryButton, quietButton } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 import { getSession } from "@/lib/session";
@@ -67,13 +69,24 @@ const prices = [
 ];
 
 const questions = [
-  ["Who is Dinevo for?", "Restaurants that want one menu on every table. Your team updates the dishes. Guests only read and order with the waiter."],
-  ["What does it cost?", "Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year. Scanora opens the account and starts the plan you choose."],
-  ["Can you move my current menu?", "Yes. Send a photo, a PDF, or a list of your dishes. We add the categories, names, and prices into your account for free. You can edit them any time after that."],
-  ["What do guests see?", "Your name, address, phone, and GSTIN, then the categories and prices. They tell the waiter what they would like."],
-  ["How many QR codes do I get?", "One. Print as many copies as you need. The code stays the same when you renew."],
-  ["When can I change the menu?", "Any day your plan is active. Outside those dates, guests see a short notice instead of the menu."],
-  ["Are there dish photos?", "Each category has a photo. A dish shows its name, price, a veg or non-veg mark, and a short note if you add one."],
+  {
+    question: "What happens to the paper menu?",
+    answer: (
+      <>
+        <p>
+          Paper tears, picks up stains, and gets a new price written over the old one. Guests all handle the same card, and the waiter has to find it and carry it to the next table. Dinevo keeps one menu on every phone. A price change updates every table, and nobody has to pass a card around.
+        </p>
+        <PaperMenuScenes />
+      </>
+    ),
+  },
+  { question: "Who is Dinevo for?", answer: "Restaurants that want one menu on every table. Your team updates the dishes. Guests only read and order with the waiter." },
+  { question: "What does it cost?", answer: "Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year. Scanora opens the account and starts the plan you choose." },
+  { question: "Can you move my current menu?", answer: "Yes. Send a photo, a PDF, or a list of your dishes. We add the categories, names, and prices into your account for free. You can edit them any time after that." },
+  { question: "What do guests see?", answer: "Your name, address, phone, and GSTIN, then the categories and prices. They tell the waiter what they would like." },
+  { question: "How many QR codes do I get?", answer: "One. Print as many copies as you need. The code stays the same when you renew." },
+  { question: "When can I change the menu?", answer: "Any day your plan is active. Outside those dates, guests see a short notice instead of the menu." },
+  { question: "Are there dish photos?", answer: "Each category has a photo. A dish shows its name, price, a veg or non-veg mark, and a short note if you add one." },
 ];
 
 const sampleChips = [
@@ -283,20 +296,8 @@ export default async function DinevoPage() {
         <div className="mx-auto max-w-3xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">FAQ</p>
           <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Questions, answered.</h2>
-          <div className="mt-8 divide-y divide-[#f0d7a8] border-y border-[#f0d7a8]">
-            {questions.map(([title, text]) => (
-              <details key={title} className="group py-4">
-                <summary className="cursor-pointer list-none text-base font-semibold text-[#7a1530] [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-center justify-between gap-4">
-                    {title}
-                    <span className="inline-block text-[#7a1530] transition-transform group-open:rotate-45" aria-hidden>
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5c3a32]">{text}</p>
-              </details>
-            ))}
+          <div className="mt-8">
+            <FaqList items={questions} />
           </div>
         </div>
       </section>

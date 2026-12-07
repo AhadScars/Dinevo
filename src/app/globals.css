@@ -44,6 +44,161 @@ textarea {
   accent-color: var(--color-olive);
 }
 
+@keyframes paper-tear {
+  0%,
+  18% {
+    clip-path: inset(0 round 4px);
+    transform: rotate(0deg);
+  }
+  42%,
+  68% {
+    clip-path: polygon(0 0, 100% 0, 100% 58%, 70% 66%, 58% 100%, 0 100%);
+    transform: rotate(-3deg);
+  }
+  100% {
+    clip-path: inset(0 round 4px);
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes paper-stain {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  55%,
+  80% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes paper-price-old {
+  0%,
+  28% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  48%,
+  78% {
+    opacity: 0.25;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes paper-price-new {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  52%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes paper-hand {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes paper-pass {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  38%,
+  52% {
+    transform: translateX(22px);
+  }
+  78%,
+  100% {
+    transform: translateX(40px);
+  }
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms ease-out;
+}
+
+.faq-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+details[open] .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel {
+    transition: none;
+  }
+}
+
+.paper-tear {
+  animation: paper-tear 3.8s ease-in-out infinite;
+}
+
+.paper-stain {
+  animation: paper-stain 3.8s ease-in-out infinite;
+}
+
+.paper-price-old {
+  animation: paper-price-old 3.8s ease-in-out infinite;
+}
+
+.paper-price-new {
+  animation: paper-price-new 3.8s ease-in-out infinite;
+}
+
+.paper-hand {
+  animation: paper-hand 1.6s ease-in-out infinite;
+}
+
+.paper-pass {
+  animation: paper-pass 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-tear,
+  .paper-stain,
+  .paper-price-old,
+  .paper-price-new,
+  .paper-hand,
+  .paper-pass {
+    animation: none;
+  }
+
+  .paper-price-new,
+  .paper-stain {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes dinevo-load {
   0% {
     transform: translateX(-120%);

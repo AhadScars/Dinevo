@@ -7,6 +7,7 @@ export function Wordmark({
   light = false,
   plain = false,
   compact = false,
+  inline = false,
   name = "Dinevo",
   mark = "Scanora Digital",
 }: {
@@ -14,9 +15,24 @@ export function Wordmark({
   light?: boolean;
   plain?: boolean;
   compact?: boolean;
+  inline?: boolean;
   name?: string;
   mark?: string;
 }) {
+  const tone = light ? "text-white" : "text-[#7a1530]";
+  const markTone = light ? "text-[#ffd54a]" : "text-[#8a6a62]";
+  if (inline) {
+    return (
+      <Link href={href} className="inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
+        <span className={`font-[family-name:var(--font-menu)] text-[1.45rem] leading-none min-[380px]:text-[1.7rem] lg:text-4xl ${tone}`}>
+          {name}
+        </span>
+        <span className={`text-[13px] leading-none font-semibold tracking-tight min-[380px]:text-base lg:text-lg ${markTone}`}>
+          {mark}
+        </span>
+      </Link>
+    );
+  }
   const nameClass = plain
     ? "font-sans text-2xl font-semibold tracking-tight"
     : compact
@@ -24,12 +40,8 @@ export function Wordmark({
       : "font-[family-name:var(--font-menu)] text-4xl leading-none";
   return (
     <Link href={href} className="block min-w-0 leading-tight">
-      <span className={`${nameClass} ${light ? "text-white" : "text-[#7a1530]"}`}>{name}</span>
-      <span
-        className={`mt-1 block text-[11px] tracking-[0.14em] uppercase ${compact ? "max-[359px]:hidden" : ""} ${light ? "text-[#ffd54a]" : "text-[#8a6a62]"}`}
-      >
-        {mark}
-      </span>
+      <span className={`${nameClass} ${tone}`}>{name}</span>
+      <span className={`mt-1 block text-[11px] tracking-[0.14em] uppercase ${markTone}`}>{mark}</span>
     </Link>
   );
 }

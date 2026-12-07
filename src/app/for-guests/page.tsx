@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CompanyFrame, CompanyIntro, CompanyMore } from "@/components/company-site";
+import { CompanyFrame, CompanyIntro } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "For guests · Scanora Digital" },
@@ -31,7 +31,6 @@ export default function ForGuestsPage() {
           If you run the restaurant, start on <Link href="/for-restaurants" className="font-semibold text-[#7a1530] underline decoration-[#ffd54a] underline-offset-4">For restaurants</Link>.
         </p>
       </article>
-      <CompanyMore except="/for-guests" />
     </CompanyFrame>
   );
 }

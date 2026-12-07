@@ -1,4 +1,4 @@
-import { CompanyFrame, CompanyIntro, CompanyMore } from "@/components/company-site";
+import { CompanyFrame, CompanyIntro } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "Our vision · Scanora Digital" },
@@ -29,7 +29,6 @@ export default function VisionPage() {
           ))}
         </div>
       </article>
-      <CompanyMore except="/vision" />
     </CompanyFrame>
   );
 }

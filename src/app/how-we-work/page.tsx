@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CompanyFrame, CompanyIntro, CompanyMore } from "@/components/company-site";
+import { CompanyFrame, CompanyIntro } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "How we work · Scanora Digital" },
@@ -39,7 +39,6 @@ export default function HowWeWorkPage() {
           The full product, the prices, and the free menu move are on the <Link href="/dinevo" className="font-semibold text-[#7a1530] underline decoration-[#ffd54a] underline-offset-4">Dinevo page</Link>.
         </p>
       </article>
-      <CompanyMore except="/how-we-work" />
     </CompanyFrame>
   );
 }

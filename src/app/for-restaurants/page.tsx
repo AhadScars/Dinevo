@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CompanyFrame, CompanyIntro, CompanyMore } from "@/components/company-site";
+import { CompanyFrame, CompanyIntro } from "@/components/company-site";
 import { primaryButton, quietButton } from "@/components/ui";
 
 export const metadata = {
@@ -43,7 +43,6 @@ export default function ForRestaurantsPage() {
           </Link>
         </div>
       </article>
-      <CompanyMore except="/for-restaurants" />
     </CompanyFrame>
   );
 }
