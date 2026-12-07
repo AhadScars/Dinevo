@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { BowlIcon, Spark } from "@/components/menu-icons";
-import { formatRupee } from "@/lib/money";
+import { PortionPrice } from "@/components/portion-price";
 
 type Portion = { label: string; pricePaise: number };
 
@@ -21,32 +21,6 @@ type Category = {
   image: string | null;
   items: Dish[];
 };
-
-function PricePill({ paise }: { paise: number }) {
-  return (
-    <p className="shrink-0 rounded-md bg-[#ffe56a] px-1.5 py-0.5 font-display text-sm font-bold text-[#7a1530] tabular-nums">
-      {formatRupee(paise)}
-    </p>
-  );
-}
-
-function PortionPills({ portions, font }: { portions: Portion[]; font: "display" | "sans" }) {
-  if (portions.length === 0) return null;
-  const priceFont = font === "display" ? "font-display" : "font-sans";
-  return (
-    <ul className="mt-1.5 flex max-w-full flex-wrap gap-1.5">
-      {portions.map((portion) => (
-        <li
-          key={portion.label}
-          className="inline-flex max-w-full items-center gap-1 rounded-md bg-[#ffe56a] px-1.5 py-0.5 text-[#7a1530]"
-        >
-          <span className="text-[11px] font-semibold break-words">{portion.label}</span>
-          <span className={`shrink-0 text-sm font-bold tabular-nums ${priceFont}`}>{formatRupee(portion.pricePaise)}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function categorySrc(image: string | null) {
   if (!image || !image.startsWith("/categories/")) return null;
@@ -167,12 +141,11 @@ export function MenuBoard({
                 <li key={item.id} className="flex items-start gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
                   <MenuDiet diet={item.diet} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                       <h3 className="text-sm font-bold text-[#2c2118]">{item.name}</h3>
-                      {(item.portions ?? []).length === 0 ? <PricePill paise={item.pricePaise} /> : null}
+                      <PortionPrice name={item.name} pricePaise={item.pricePaise} portions={item.portions} />
                     </div>
                     {item.description ? <p className="mt-0.5 text-xs leading-4 text-[#7a675c]">{item.description}</p> : null}
-                    <PortionPills portions={item.portions ?? []} font="display" />
                   </div>
                 </li>
               ))}
