@@ -107,12 +107,9 @@ export default async function DinevoPage() {
     <div className="min-h-full bg-[#fff1d2] text-[#2c2118]">
       <header className="sticky top-0 z-20 border-b border-[#f0d7a8] bg-[#fff1d2]/95 backdrop-blur">
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-5">
-          <Wordmark compact href="/dinevo" />
+          <Wordmark compact href="/dinevo" mark="" />
           <HomeNav items={nav} className="hidden items-center gap-6 text-sm font-medium text-[#7a1530] md:flex" />
           <div className="hidden items-center gap-4 md:flex">
-            <Link href="/" className="text-sm font-medium text-[#7a1530]">
-              Scanora
-            </Link>
             <Link href="/login" className={quietButton}>
               Log in
             </Link>

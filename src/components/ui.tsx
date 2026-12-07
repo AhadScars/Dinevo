@@ -27,9 +27,11 @@ export function Wordmark({
         <span className={`font-[family-name:var(--font-menu)] text-[1.45rem] leading-none min-[380px]:text-[1.7rem] lg:text-4xl ${tone}`}>
           {name}
         </span>
-        <span className={`text-[13px] leading-none font-semibold tracking-tight min-[380px]:text-base lg:text-lg ${markTone}`}>
-          {mark}
-        </span>
+        {mark ? (
+          <span className={`text-[13px] leading-none font-semibold tracking-tight min-[380px]:text-base lg:text-lg ${markTone}`}>
+            {mark}
+          </span>
+        ) : null}
       </Link>
     );
   }
@@ -41,7 +43,7 @@ export function Wordmark({
   return (
     <Link href={href} className="block min-w-0 leading-tight">
       <span className={`${nameClass} ${tone}`}>{name}</span>
-      <span className={`mt-1 block text-[11px] tracking-[0.14em] uppercase ${markTone}`}>{mark}</span>
+      {mark ? <span className={`mt-1 block text-[11px] tracking-[0.14em] uppercase ${markTone}`}>{mark}</span> : null}
     </Link>
   );
 }
