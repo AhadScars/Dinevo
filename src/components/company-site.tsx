@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HomeNav, PhoneMenu } from "@/components/home-nav";
-import { Wordmark, primaryButton, quietButton } from "@/components/ui";
+import { Wordmark, primaryButton } from "@/components/ui";
 
 export type CompanyPage = { href: string; label: string; blurb: string };
 
@@ -32,14 +32,11 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
           <Wordmark inline name="Scanora" mark="Digital" />
           <HomeNav items={companyNav} className="hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-[#7a1530] lg:flex" />
           <div className="hidden gap-2 lg:flex">
-            <Link href="/login" className={quietButton}>
-              Log in
-            </Link>
             <Link href="/dinevo" className={primaryButton}>
               Dinevo
             </Link>
           </div>
-          <PhoneMenu items={companyPages} startHref="/dinevo" startLabel="Dinevo" until="lg" />
+          <PhoneMenu items={companyPages} startHref="/dinevo" startLabel="Dinevo" until="lg" login={false} />
         </div>
       </header>
       {children}
@@ -52,7 +49,6 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
             </div>
             <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
               <Link href="/dinevo">Dinevo</Link>
-              <Link href="/login">Log in</Link>
               <Link href="/talk-to-us">Talk to us</Link>
             </div>
           </div>

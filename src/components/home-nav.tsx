@@ -73,11 +73,13 @@ export function PhoneMenu({
   startHref = "/talk-to-us",
   startLabel = "Talk to us",
   until = "md",
+  login = true,
 }: {
   items: Item[];
   startHref?: string;
   startLabel?: string;
   until?: "md" | "lg";
+  login?: boolean;
 }) {
   const frame = useRef(0);
   const path = usePathname();
@@ -122,9 +124,11 @@ export function PhoneMenu({
           </a>
         ))}
         <div className="flex gap-2 py-3">
-          <Link href="/login" className={`${quietButton} flex-1`} onClick={() => setOpen(false)}>
-            Log in
-          </Link>
+          {login ? (
+            <Link href="/login" className={`${quietButton} flex-1`} onClick={() => setOpen(false)}>
+              Log in
+            </Link>
+          ) : null}
           <Link href={startHref} className={`${primaryButton} flex-1`} onClick={() => setOpen(false)}>
             {startLabel}
           </Link>
