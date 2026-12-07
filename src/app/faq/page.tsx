@@ -12,7 +12,7 @@ const questions = [
   { question: "Is a product the same as the company?", answer: "No. A product has its own page, its own price, and its own account. The company pages do not describe it." },
   { question: "Where are the products?", answer: "On Our products. That is the only page on this site that names them. Open a product from there." },
   { question: "Will you add more products?", answer: "Yes, when people can use them. They will be added to Our products, each with its own page." },
-  { question: "How do I reach you?", answer: "This site does not list a public phone number or a public email. For a product, start from Our products. Scanora opens the account from there." },
+  { question: "How do I reach you?", answer: "Call the numbers on the Contact us page. For a product, open Our products and go to that product's page." },
 ];
 
 export default function FaqPage() {

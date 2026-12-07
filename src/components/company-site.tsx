@@ -9,7 +9,7 @@ export const companyPages: CompanyPage[] = [
   { href: "/vision", label: "Our vision", blurb: "A scan should open the thing someone came for." },
   { href: "/products", label: "Our products", blurb: "What Scanora makes, each on its own page." },
   { href: "/faq", label: "FAQ", blurb: "Questions about the company." },
-  { href: "/contact", label: "Contact us", blurb: "How to reach Scanora Digital." },
+  { href: "/contact", label: "Contact us", blurb: "Call Scanora Digital." },
 ];
 
 const headerHrefs = ["/who-we-are", "/vision", "/products", "/faq"];
