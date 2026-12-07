@@ -18,6 +18,7 @@ import {
   updatePassword,
   updateRestaurantProfile,
   type Diet,
+  type Portion,
 } from "../db/repo";
 import { todayIST } from "../dates";
 import { readEnv } from "../env";
@@ -54,6 +55,30 @@ function dietOf(value: FormDataEntryValue | null): Diet | null {
   const diet = String(value ?? "");
   if (diet === "veg" || diet === "nonveg") return diet;
   return null;
+}
+
+const PORTION_ROWS = 3;
+
+function portionsFrom(formData: FormData): { portions: Portion[] } | { error: string } {
+  const portions: Portion[] = [];
+  const seen = new Set<string>();
+  for (let index = 0; index < PORTION_ROWS; index += 1) {
+    const label = clip(formData.get(`portionLabel${index}`), 20);
+    const priceRaw = String(formData.get(`portionPrice${index}`) ?? "").trim();
+    if (!label && !priceRaw) continue;
+    if (!label || !priceRaw) {
+      return { error: "Enter both a name and a price for each portion, or leave the row blank." };
+    }
+    const key = label.toLowerCase();
+    if (seen.has(key)) return { error: "Each portion needs a different name." };
+    seen.add(key);
+    const pricePaise = rupeeToPaise(priceRaw);
+    if (pricePaise === null) {
+      return { error: "Enter the portion price in rupees, for example 120 or 99.50." };
+    }
+    portions.push({ label, pricePaise });
+  }
+  return { portions };
 }
 
 export async function menuAction(_state: FormState, formData: FormData): Promise<FormState> {
@@ -107,6 +132,8 @@ export async function menuAction(_state: FormState, formData: FormData): Promise
     const pricePaise = rupeeToPaise(String(formData.get("price") ?? ""));
     const diet = dietOf(formData.get("diet"));
     const categoryId = clip(formData.get("categoryId"), 80);
+    const parsedPortions = portionsFrom(formData);
+    if ("error" in parsedPortions) return { error: parsedPortions.error };
     if (name.length < 2) return { error: "Enter a dish name." };
     if (pricePaise === null) return { error: "Enter the price in rupees, for example 120 or 99.50." };
     if (!diet) return { error: "Choose veg or non-veg." };
@@ -118,6 +145,7 @@ export async function menuAction(_state: FormState, formData: FormData): Promise
         description,
         pricePaise,
         diet,
+        portions: parsedPortions.portions,
       });
       if (!created) return { error: "Category not found." };
     } else {
@@ -128,6 +156,7 @@ export async function menuAction(_state: FormState, formData: FormData): Promise
         pricePaise,
         diet,
         available: formData.get("available") === "1",
+        portions: parsedPortions.portions,
       });
       if (!ok) return { error: "Dish not found." };
     }

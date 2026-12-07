@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { randomUUID } from "node:crypto";
 import { connection } from "next/server";
@@ -8,7 +8,7 @@ import { todayIST } from "../dates";
 import { readEnv } from "../env";
 import { canManageMenu, statusOnDay, type RestaurantStatus } from "../status";
 import { db, execRaw } from "./index";
-import { categories, menuItems, plans, qrCodes, restaurants } from "./schema";
+import { categories, menuItemVariants, menuItems, plans, qrCodes, restaurants } from "./schema";
 
 export type Diet = "veg" | "nonveg";
 
@@ -46,6 +46,11 @@ export type Category = {
   sortOrder: number;
 };
 
+export type Portion = {
+  label: string;
+  pricePaise: number;
+};
+
 export type MenuItem = {
   id: string;
   restaurantId: string;
@@ -56,6 +61,7 @@ export type MenuItem = {
   diet: Diet;
   available: boolean;
   sortOrder: number;
+  portions: Portion[];
 };
 
 export type QrCode = {
@@ -100,8 +106,8 @@ function toCategory(row: typeof categories.$inferSelect): Category {
   return { ...row };
 }
 
-function toItem(row: typeof menuItems.$inferSelect): MenuItem {
-  return { ...row, diet: row.diet as Diet };
+function toItem(row: typeof menuItems.$inferSelect, portions: Portion[] = []): MenuItem {
+  return { ...row, diet: row.diet as Diet, portions };
 }
 
 function toQr(row: typeof qrCodes.$inferSelect): QrCode {
@@ -429,6 +435,40 @@ export async function moveCategory(restaurantId: string, id: string, direction: 
   });
 }
 
+async function portionsFor(itemIds: string[]) {
+  const grouped = new Map<string, Portion[]>();
+  if (itemIds.length === 0) return grouped;
+  const rows = await db()
+    .select()
+    .from(menuItemVariants)
+    .where(inArray(menuItemVariants.itemId, itemIds))
+    .orderBy(asc(menuItemVariants.sortOrder), asc(menuItemVariants.label))
+    .all();
+  for (const row of rows) {
+    const list = grouped.get(row.itemId) ?? [];
+    list.push({ label: row.label, pricePaise: row.pricePaise });
+    grouped.set(row.itemId, list);
+  }
+  return grouped;
+}
+
+async function replacePortions(itemId: string, portions: Portion[]) {
+  await db().delete(menuItemVariants).where(eq(menuItemVariants.itemId, itemId)).run();
+  for (let sortOrder = 0; sortOrder < portions.length; sortOrder += 1) {
+    const portion = portions[sortOrder];
+    await db()
+      .insert(menuItemVariants)
+      .values({
+        id: randomUUID(),
+        itemId,
+        label: portion.label,
+        pricePaise: portion.pricePaise,
+        sortOrder,
+      })
+      .run();
+  }
+}
+
 async function itemsFor(restaurantId: string) {
   const rows = await db()
     .select()
@@ -436,7 +476,8 @@ async function itemsFor(restaurantId: string) {
     .where(eq(menuItems.restaurantId, restaurantId))
     .orderBy(asc(menuItems.sortOrder), asc(menuItems.name))
     .all();
-  return rows.map(toItem);
+  const portions = await portionsFor(rows.map((row) => row.id));
+  return rows.map((row) => toItem(row, portions.get(row.id) ?? []));
 }
 
 export async function listItems(restaurantId: string) {
@@ -451,6 +492,7 @@ export async function createItem(input: {
   description: string | null;
   pricePaise: number;
   diet: Diet;
+  portions: Portion[];
 }) {
   await gate();
   const category = await db()
@@ -471,7 +513,8 @@ export async function createItem(input: {
     sortOrder: await nextItemSort(input.categoryId),
   };
   await db().insert(menuItems).values(row).run();
-  return toItem(row);
+  await replacePortions(row.id, input.portions);
+  return toItem(row, input.portions);
 }
 
 export async function updateItem(
@@ -484,6 +527,7 @@ export async function updateItem(
     pricePaise: number;
     diet: Diet;
     available: boolean;
+    portions: Portion[];
   },
 ) {
   await gate();
@@ -493,16 +537,26 @@ export async function updateItem(
     .where(and(eq(categories.id, input.categoryId), eq(categories.restaurantId, restaurantId)))
     .get();
   if (!category) return false;
+  const { portions, ...fields } = input;
   const result = await db()
     .update(menuItems)
-    .set(input)
+    .set(fields)
     .where(and(eq(menuItems.id, id), eq(menuItems.restaurantId, restaurantId)))
     .run();
-  return wrote(result);
+  if (!wrote(result)) return false;
+  await replacePortions(id, portions);
+  return true;
 }
 
 export async function deleteItem(restaurantId: string, id: string) {
   await gate();
+  const owned = await db()
+    .select({ id: menuItems.id })
+    .from(menuItems)
+    .where(and(eq(menuItems.id, id), eq(menuItems.restaurantId, restaurantId)))
+    .get();
+  if (!owned) return;
+  await db().delete(menuItemVariants).where(eq(menuItemVariants.itemId, id)).run();
   await db()
     .delete(menuItems)
     .where(and(eq(menuItems.id, id), eq(menuItems.restaurantId, restaurantId)))
@@ -523,7 +577,7 @@ export async function moveItem(restaurantId: string, id: string, direction: -1 |
     .where(eq(menuItems.categoryId, item.categoryId))
     .orderBy(asc(menuItems.sortOrder), asc(menuItems.name))
     .all();
-  await swapSort(rows.map(toItem), id, direction, async (rowId, sortOrder) => {
+  await swapSort(rows.map((row) => toItem(row)), id, direction, async (rowId, sortOrder) => {
     await db().update(menuItems).set({ sortOrder }).where(eq(menuItems.id, rowId)).run();
   });
 }
@@ -604,6 +658,7 @@ export type PublicMenu = {
       description: string | null;
       pricePaise: number;
       diet: Diet;
+      portions: Portion[];
     }[];
   }[];
 };
@@ -658,6 +713,7 @@ async function readPublicMenu(restaurantId: string, today: string): Promise<Publ
             description: item.description,
             pricePaise: item.pricePaise,
             diet: item.diet,
+            portions: item.portions,
           })),
       }))
       .filter((category) => category.items.length > 0),

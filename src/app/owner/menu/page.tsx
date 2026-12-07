@@ -24,7 +24,7 @@ export default async function MenuPage() {
 
   return (
     <div className="grid w-full min-w-0 gap-4">
-      <PageHeader center title="Menu" text="Name and price are required. A description is optional." />
+      <PageHeader center title="Menu" text="Name and price are required. Portions and a description are optional." />
       {message ? <Notice tone="warn">{message}</Notice> : null}
       {categories.length === 0 ? (
         <p className="text-center text-sm text-muted">

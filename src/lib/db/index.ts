@@ -55,6 +55,14 @@ CREATE TABLE IF NOT EXISTS menu_items (
   FOREIGN KEY (restaurant_id) REFERENCES restaurants(id),
   FOREIGN KEY (category_id) REFERENCES categories(id)
 );
+CREATE TABLE IF NOT EXISTS menu_item_variants (
+  id TEXT PRIMARY KEY,
+  item_id TEXT NOT NULL,
+  label TEXT NOT NULL,
+  price_paise INTEGER NOT NULL,
+  sort_order INTEGER NOT NULL,
+  FOREIGN KEY (item_id) REFERENCES menu_items(id)
+);
 CREATE TABLE IF NOT EXISTS qr_codes (
   id TEXT PRIMARY KEY,
   restaurant_id TEXT NOT NULL,
@@ -67,6 +75,7 @@ CREATE TABLE IF NOT EXISTS qr_codes (
 CREATE INDEX IF NOT EXISTS idx_restaurants_status ON restaurants(status);
 CREATE INDEX IF NOT EXISTS idx_categories_restaurant ON categories(restaurant_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_items_category ON menu_items(category_id, sort_order);
+CREATE INDEX IF NOT EXISTS idx_variants_item ON menu_item_variants(item_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_qr_restaurant ON qr_codes(restaurant_id);
 `;
 
@@ -303,6 +312,17 @@ async function openStore() {
       const tables = await sql.get("SELECT to_regclass('public.qr_codes')");
       if (!tables?.[0]) await sql.exec(SCHEMA);
       await sql.exec("ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS password_note TEXT");
+      // Existing databases skip the full schema. This table still has to appear.
+      await sql.exec(`
+        CREATE TABLE IF NOT EXISTS menu_item_variants (
+          id TEXT PRIMARY KEY,
+          item_id TEXT NOT NULL,
+          label TEXT NOT NULL,
+          price_paise INTEGER NOT NULL,
+          sort_order INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_variants_item ON menu_item_variants(item_id, sort_order);
+      `);
       // A deleted demo must stay deleted. Seed only a brand-new empty database.
       const anyRestaurant = await sql.get("SELECT id FROM restaurants LIMIT 1");
       if (!anyRestaurant) {

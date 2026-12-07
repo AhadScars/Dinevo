@@ -48,6 +48,15 @@ export const menuItems = sqliteTable("menu_items", {
   sortOrder: integer("sort_order").notNull(),
 });
 
+/** Optional size rows. The label is whatever the restaurant types. */
+export const menuItemVariants = sqliteTable("menu_item_variants", {
+  id: text("id").primaryKey(),
+  itemId: text("item_id").notNull(),
+  label: text("label").notNull(),
+  pricePaise: integer("price_paise").notNull(),
+  sortOrder: integer("sort_order").notNull(),
+});
+
 export const qrCodes = sqliteTable("qr_codes", {
   id: text("id").primaryKey(),
   restaurantId: text("restaurant_id").notNull(),

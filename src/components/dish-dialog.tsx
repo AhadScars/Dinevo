@@ -8,6 +8,8 @@ import { paiseToInput } from "@/lib/money";
 
 type CategoryOption = { id: string; name: string };
 
+type Portion = { label: string; pricePaise: number };
+
 type Dish = {
   id: string;
   categoryId: string;
@@ -16,6 +18,7 @@ type Dish = {
   pricePaise: number;
   diet: "veg" | "nonveg";
   available: boolean;
+  portions?: Portion[];
 };
 
 export function EditDishButton({ item, categories }: { item: Dish; categories: CategoryOption[] }) {
@@ -124,7 +127,7 @@ function DishDialogPanel({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto max-h-[min(90vh,40rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-[28px] border border-[#f3e0b8] bg-[#fff6e8] p-5 shadow-[0_16px_40px_rgba(122,21,48,0.18)]"
+      className="m-auto max-h-[min(92vh,46rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-[28px] border border-[#f3e0b8] bg-[#fff6e8] p-5 shadow-[0_16px_40px_rgba(122,21,48,0.18)]"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -147,8 +150,9 @@ function DishDialogPanel({
           name="price"
           defaultValue={item ? paiseToInput(item.pricePaise) : ""}
           required
-          hint="For example 120 or 99.50"
+          hint="Shown when every portion row is blank. For example 120 or 99.50."
         />
+        <PortionRows portions={item?.portions ?? []} />
         <TextArea
           label="Description"
           name="description"
@@ -181,6 +185,43 @@ function DishDialogPanel({
         <SubmitButton>{submitLabel}</SubmitButton>
       </ActionForm>
     </dialog>
+  );
+}
+
+const portionControl =
+  "w-full rounded-lg border border-line bg-card px-3 py-2.5 text-[15px] text-ink outline-none focus:border-olive";
+
+function PortionRows({ portions }: { portions: Portion[] }) {
+  const examples = ["Full", "Half", "Quarter"];
+  return (
+    <fieldset className="grid gap-2">
+      <legend className="text-sm">Portions</legend>
+      <p className="text-xs text-muted">
+        Optional. Type your own names. Full, Half, and Quarter are only examples. Leave a row blank to skip it.
+      </p>
+      {examples.map((example, index) => (
+        <div key={example} className="grid grid-cols-[minmax(0,1fr)_7.5rem] gap-2">
+          <input
+            className={portionControl}
+            name={`portionLabel${index}`}
+            placeholder={example}
+            defaultValue={portions[index]?.label ?? ""}
+            maxLength={20}
+            autoComplete="off"
+            aria-label={`Portion ${index + 1} name`}
+          />
+          <input
+            className={portionControl}
+            name={`portionPrice${index}`}
+            placeholder="Price"
+            inputMode="decimal"
+            defaultValue={portions[index] ? paiseToInput(portions[index].pricePaise) : ""}
+            autoComplete="off"
+            aria-label={`Portion ${index + 1} price`}
+          />
+        </div>
+      ))}
+    </fieldset>
   );
 }
 

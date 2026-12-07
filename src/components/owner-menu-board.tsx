@@ -7,6 +7,8 @@ import { Card, DietTag } from "@/components/ui";
 import { menuAction } from "@/lib/actions/owner";
 import { formatRupee } from "@/lib/money";
 
+type Portion = { label: string; pricePaise: number };
+
 type Dish = {
   id: string;
   categoryId: string;
@@ -15,6 +17,7 @@ type Dish = {
   pricePaise: number;
   diet: "veg" | "nonveg";
   available: boolean;
+  portions?: Portion[];
 };
 
 type CategoryOption = { id: string; name: string; image: string | null };
@@ -73,11 +76,26 @@ export function OwnerMenuBoard({
                   <DietTag diet={item.diet} />
                   <p className={`text-sm font-semibold ${item.available ? "text-[#2c2118]" : "text-muted line-through"}`}>{item.name}</p>
                 </div>
-                <p className="shrink-0 rounded-md bg-[#ffe56a] px-1.5 py-0.5 font-sans text-sm font-bold text-[#7a1530] tabular-nums">
-                  {formatRupee(item.pricePaise)}
-                </p>
+                {(item.portions ?? []).length === 0 ? (
+                  <p className="shrink-0 rounded-md bg-[#ffe56a] px-1.5 py-0.5 font-sans text-sm font-bold text-[#7a1530] tabular-nums">
+                    {formatRupee(item.pricePaise)}
+                  </p>
+                ) : null}
               </div>
               {item.description ? <p className="mt-1 text-sm text-muted">{item.description}</p> : null}
+              {(item.portions ?? []).length > 0 ? (
+                <ul className="mt-1.5 flex max-w-full flex-wrap gap-1.5">
+                  {(item.portions ?? []).map((portion) => (
+                    <li
+                      key={portion.label}
+                      className="inline-flex max-w-full items-center gap-1 rounded-md bg-[#ffe56a] px-1.5 py-0.5 text-[#7a1530]"
+                    >
+                      <span className="text-[11px] font-semibold break-words">{portion.label}</span>
+                      <span className="shrink-0 font-sans text-sm font-bold tabular-nums">{formatRupee(portion.pricePaise)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {open ? (
                 <div className="mt-2 flex flex-nowrap items-center gap-1 [&_button]:!px-2 [&_button]:!py-1 [&_button]:!text-xs [&_button]:whitespace-nowrap [&_form]:shrink-0 sm:gap-2 sm:[&_button]:!px-3 sm:[&_button]:!py-1.5 sm:[&_button]:!text-sm">
                   <EditDishButton item={item} categories={categories} />
