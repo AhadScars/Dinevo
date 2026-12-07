@@ -46,7 +46,7 @@ export function ownerBlockMessage(
   formatDay: (iso: string) => string,
 ): string | null {
   if (status === "pending") {
-    return "This registration is pending. The menu opens after a super admin approves it.";
+    return "This account is not active yet. The menu opens after Scanora approves it.";
   }
   if (status === "rejected") {
     return "This registration was rejected. Contact Scanora Digital.";
@@ -55,7 +55,7 @@ export function ownerBlockMessage(
     return "This account is suspended. The menu and QR code are closed.";
   }
   if (status === "expired") {
-    return "The plan has ended. The menu opens again when a super admin extends it.";
+    return "The plan has ended. The menu opens again when Scanora extends it.";
   }
   if (status === "active" && planStartsAt && planStartsAt > today) {
     return `The plan starts on ${formatDay(planStartsAt)}. The menu stays closed until then.`;
@@ -63,5 +63,5 @@ export function ownerBlockMessage(
   if (status === "active" && planEndsAt) {
     return null;
   }
-  return "No plan is assigned yet. A super admin will set the validity.";
+  return "No plan is set yet. The menu opens when Scanora sets the dates.";
 }

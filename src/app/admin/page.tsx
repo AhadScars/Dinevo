@@ -145,7 +145,7 @@ export default async function AdminHomePage() {
           </Link>
         </div>
         {recent.length === 0 ? (
-          <p className="mt-4 text-sm text-muted">No restaurants yet. New registrations appear here.</p>
+          <p className="mt-4 text-sm text-muted">No restaurants yet.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">

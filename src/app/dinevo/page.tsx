@@ -23,10 +23,10 @@ const nav = [
 ];
 
 const facts = [
-  ["01", "One QR", "Print it once and place the same code on every table."],
-  ["02", "Easy for guests", "They scan, browse the dishes, and order with your waiter."],
-  ["03", "Your plan", "The menu stays open for the days you choose, from a 3-day trial to a full year."],
-  ["04", "Clear prices", "Every dish shows its price in rupees, easy to read at the table."],
+  ["01", "One QR", "Print it once. Put the same code on every table."],
+  ["02", "Guests", "They scan, look through the dishes, and tell your waiter."],
+  ["03", "Your plan", "3 days free, then 30 days or a year. The menu is open on those days."],
+  ["04", "Prices", "Every dish shows its price in rupees. Change it once and every table sees it."],
 ];
 
 const steps = [
@@ -49,7 +49,7 @@ const prices = [
     name: "Demo",
     price: "Free",
     unit: "for 3 days",
-    detail: "Use the full menu and your QR on a real table before you decide.",
+    detail: "Use the full menu, and the QR, on a real table before you decide.",
     featured: false,
   },
   {
@@ -63,7 +63,7 @@ const prices = [
     name: "Yearly",
     price: "₹999",
     unit: "for 365 days",
-    detail: "A full year, for a little more than three months on the monthly plan.",
+    detail: "A full year. That is a little more than three months at the monthly price.",
     featured: true,
   },
 ];
@@ -157,7 +157,7 @@ export default async function DinevoPage() {
       <section id="how" className="scroll-mt-24">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">How it works</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">From sign-up to a code on the table.</h2>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">From the account to the table.</h2>
           <ol className="mt-10 grid gap-4">
             {steps.map(([title, text], index) => (
               <li key={title} className="grid gap-3 rounded-2xl border border-[#f3e0b8] bg-[#fff6e8] p-5 sm:grid-cols-[4rem_1fr] sm:items-center">
@@ -202,14 +202,14 @@ export default async function DinevoPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
           <div>
             <p className="text-xs tracking-[0.18em] text-[#ffd54a] uppercase">For your guests</p>
-            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">A beautiful menu. The order stays with the waiter.</h2>
+            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Guests read the menu. The waiter takes the order.</h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-[#f6d7c8]">
-              Your name, address, phone, and GSTIN welcome the guest. They browse one category at a time, with a photo and a price that is easy to see. Veg and non-veg are marked in colour.
+              The page shows your name, address, phone, and GSTIN. Guests open one category at a time. Each category has a photo, and each dish has a price. Veg and non-veg are marked in colour.
             </p>
             <ul className="mt-6 grid gap-3 text-sm leading-6">
-              <li>“Fresh. Tasty. Served hot.” sits under the menu title.</li>
+              <li>The menu title is followed by “Fresh. Tasty. Served hot.”</li>
               <li>Guests tell the waiter what they would like.</li>
-              <li>When a plan is paused, the page shows a short, polite notice.</li>
+              <li>If the plan is not active, they see a short notice instead of the menu.</li>
             </ul>
           </div>
           <SampleMenu />
@@ -219,7 +219,7 @@ export default async function DinevoPage() {
       <section id="pricing" className="scroll-mt-24">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Pricing</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Three days on us.</h2>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Start with 3 free days.</h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5c3a32]">
             Demo, monthly, and yearly all include the same menu and the same QR. Moving your current menu into Dinevo is free. Pay Scanora Digital when your account is ready. This page does not charge a card.
           </p>
@@ -250,9 +250,9 @@ export default async function DinevoPage() {
       <section id="owners" className="scroll-mt-24 border-t border-[#f0d7a8]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">For restaurants</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Update the menu between services.</h2>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Change the menu from your phone.</h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5c3a32]">
-            Sign in with your username. Categories, dishes, your QR, and your restaurant details are together in one place.
+            Sign in with your username. Categories, dishes, the QR, and the restaurant details are on the same account.
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {ownerTools.map(([title, text]) => (
@@ -269,16 +269,16 @@ export default async function DinevoPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:py-20">
           <div>
             <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Why Dinevo</p>
-            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Built for a busy service.</h2>
+            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">No app. No cart.</h2>
             <p className="mt-4 text-sm leading-7 text-[#5c3a32]">
-              No app for the guest to download. No order basket. Just your menu, on the table, ready before the lunch rush.
+              Guests do not download anything. They do not build an order on the page. The menu is on the table, and the waiter writes it down.
             </p>
           </div>
           <ul className="grid gap-3">
             {[
-              ["Ready when you are", "Scanora opens the account, and your QR is ready to print."],
-              ["One code for the floor", "Every table shows the same menu. Change a price once and every scan sees it."],
-              ["Renew without a new print", "Your QR stays the same from the free trial through the year."],
+              ["We open the account", "Then the QR is ready to print."],
+              ["Same menu on every table", "Change a price once. The next scan shows the new one."],
+              ["Renew without a new print", "The QR stays the same from the free days through the year."],
             ].map(([title, text]) => (
               <li key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-5">
                 <h3 className="font-semibold text-[#7a1530]">{title}</h3>
@@ -292,7 +292,7 @@ export default async function DinevoPage() {
       <section id="questions" className="scroll-mt-24">
         <div className="mx-auto max-w-3xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">FAQ</p>
-          <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Questions, answered.</h2>
+          <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Common questions</h2>
           <div className="mt-8">
             <FaqList items={questions} />
           </div>
@@ -301,9 +301,9 @@ export default async function DinevoPage() {
 
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-6xl rounded-[28px] bg-[#7a1530] px-6 py-12 text-center text-white md:px-12">
-          <h2 className="font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Put your menu on every table.</h2>
+          <h2 className="font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Put one QR on your tables.</h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#f6d7c8]">
-            Start with 3 free days. We activate your account, you print the QR, and your guests order with the waiter.
+            The first 3 days are free. We open the account, you print the QR, and guests order with the waiter.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/talk-to-us" className={primaryButton}>

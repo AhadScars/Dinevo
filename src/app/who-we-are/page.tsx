@@ -2,7 +2,7 @@ import { CompanyFrame, CompanyIntro } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "Who we are · Scanora Digital" },
-  description: "Scanora Digital builds products that start with a scan. Dinevo, a QR menu for restaurants, is the first.",
+  description: "Scanora Digital is the company behind Dinevo, a QR menu for restaurants.",
 };
 
 export default function WhoWeArePage() {
@@ -12,27 +12,15 @@ export default function WhoWeArePage() {
         <CompanyIntro
           kicker="Who we are"
           title="Scanora Digital"
-          lede="Scanora Digital builds products that start with a scan. The line we use is Where Scanner Meets Technology."
+          lede="Scanora Digital is the company. Dinevo is the QR menu we make for restaurants."
         />
         <div className="mt-10 space-y-6 text-base leading-7 text-[#5c3a32]">
           <p>
-            Dinevo is the first product on this site. It is a QR menu for restaurants. The company page is the home for Scanora. Each product keeps its own page, the way Dinevo does.
+            This site is the company home. Dinevo has its own page, with the prices and the setup. If we add another product, it will have its own page too. We will not announce it here before it is ready to use.
           </p>
           <p>
-            A restaurant keeps its own menu. Guests open that menu on their phone, read the dishes, and order with the waiter. Scanora does not take the order, and the menu page does not take a payment.
+            A restaurant keeps its own menu. Guests open it on their phone, read the dishes, and order with the waiter. We do not take the order, and the page does not take a payment.
           </p>
-        </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-3">
-          {[
-            ["The company", "Scanora Digital is the name on this site."],
-            ["The product", "Dinevo is the QR menu restaurants use today."],
-            ["The guest", "A scanned code opens that restaurant's menu."],
-          ].map(([title, text]) => (
-            <article key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-5">
-              <h2 className="font-display text-2xl text-[#7a1530]">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{text}</p>
-            </article>
-          ))}
         </div>
       </article>
     </CompanyFrame>

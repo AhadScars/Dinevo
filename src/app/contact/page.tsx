@@ -35,7 +35,7 @@ export default function ContactPage() {
             <p className="text-xs tracking-[0.16em] text-[#8a6a62] uppercase">Already with us</p>
             <h2 className="mt-3 font-display text-3xl text-[#7a1530]">Log in</h2>
             <p className="mt-3 flex-1 text-sm leading-7 text-[#5c3a32]">
-              Owners who already have a username sign in and edit the menu from there. Profile details, dishes, and the QR all sit behind that login.
+              If you already have a username, sign in. From there you can change dishes, print the QR, and update the restaurant details.
             </p>
             <Link href="/login" className={`${quietButton} mt-6 self-start`}>
               Log in

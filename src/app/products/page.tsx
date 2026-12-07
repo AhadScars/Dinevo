@@ -36,9 +36,9 @@ export default function ProductsPage() {
             <p className="text-xs tracking-[0.16em] text-[#8a6a62] uppercase">Coming next</p>
             <h2 className="mt-3 font-display text-4xl text-[#7a1530]">More from Scanora</h2>
             <p className="mt-3 flex-1 text-sm leading-7 text-[#5c3a32]">
-              Nothing else is for sale here yet. When a product is ready, it gets its own page, its own price, and a card on this page. Until then, this space stays empty on purpose.
+              Nothing else is for sale yet. When the next product is ready, it will be listed here with its own page and its own price.
             </p>
-            <p className="mt-6 text-sm font-semibold text-[#7a1530]">Dinevo is the product you can use today.</p>
+            <p className="mt-6 text-sm font-semibold text-[#7a1530]">You can use Dinevo today.</p>
           </section>
         </div>
       </article>

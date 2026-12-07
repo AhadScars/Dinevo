@@ -49,7 +49,7 @@ export default async function OwnerHomePage() {
                 : "Validity is not set"}
             </p>
             <p className="mt-1 text-sm text-muted">
-              {days === null ? "Access follows the plan dates" : days < 0 ? "Plan ended" : days === 0 ? "Ends today" : `${days} days left`}
+              {days === null ? "The menu follows the plan dates" : days < 0 ? "Plan ended" : days === 0 ? "Ends today" : `${days} days left`}
             </p>
           </div>
         </Card>
@@ -108,7 +108,7 @@ export default async function OwnerHomePage() {
         <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted">
           {menuQr
             ? "Print this code and put it on every table. The menu is the same everywhere."
-            : "The QR is created when a super admin approves the restaurant."}
+            : "The QR is created when Scanora approves the restaurant."}
         </p>
         {menuQr ? (
           <Link href="/owner/qr/print" className={`${quietButton} mt-4`}>

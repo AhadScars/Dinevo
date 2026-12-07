@@ -20,8 +20,8 @@ export default function ForRestaurantsPage() {
       <article className="mx-auto max-w-3xl px-5 py-14 md:py-20">
         <CompanyIntro
           kicker="For restaurants"
-          title="A menu your tables can open"
-          lede="Scanora opens the account and gives you one QR to print. Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year."
+          title="One menu for every table"
+          lede="We open the account and give you one QR to print. The first 3 days are free. After that it is ₹299 for 30 days, or ₹999 for a year."
         />
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
           {points.map(([title, text]) => (

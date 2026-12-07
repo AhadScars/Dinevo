@@ -54,7 +54,7 @@ export default async function QrPage() {
       ) : (
         <Card tone="menu" className="w-full text-center">
           <p className="text-sm leading-6 text-muted">
-            The QR is created when a super admin approves the restaurant. After that, print the same code as many times as you need.
+            The QR is created when Scanora approves the restaurant. After that, print the same code as many times as you need.
           </p>
         </Card>
       )}

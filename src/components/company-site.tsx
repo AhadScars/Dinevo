@@ -5,15 +5,15 @@ import { Wordmark, primaryButton } from "@/components/ui";
 export type CompanyPage = { href: string; label: string; blurb: string };
 
 export const companyPages: CompanyPage[] = [
-  { href: "/who-we-are", label: "Who we are", blurb: "Scanora Digital, and the product it ships." },
-  { href: "/vision", label: "Our vision", blurb: "A scan should open something useful, right away." },
-  { href: "/what-we-do", label: "What we do", blurb: "Dinevo is the product we ship today." },
-  { href: "/how-we-work", label: "How we work", blurb: "From the account Scanora opens to the QR on the table." },
-  { href: "/products", label: "Products", blurb: "Dinevo is live. More products will be listed here." },
-  { href: "/for-restaurants", label: "For restaurants", blurb: "One QR, your prices, and a free move of your menu." },
-  { href: "/for-guests", label: "For guests", blurb: "You scanned a restaurant's menu. Ask the waiter." },
-  { href: "/faq", label: "FAQ", blurb: "Company questions. Product questions stay on the Dinevo page." },
-  { href: "/contact", label: "Contact us", blurb: "Scanora opens new accounts. Guests talk to the restaurant." },
+  { href: "/who-we-are", label: "Who we are", blurb: "The company behind Dinevo." },
+  { href: "/vision", label: "Our vision", blurb: "A scan should open the menu, not another signup." },
+  { href: "/what-we-do", label: "What we do", blurb: "Dinevo, the QR menu we run today." },
+  { href: "/how-we-work", label: "How we work", blurb: "We open the account. You print one QR." },
+  { href: "/products", label: "Products", blurb: "Dinevo is live. More products come later." },
+  { href: "/for-restaurants", label: "For restaurants", blurb: "One QR, your prices, and a free menu move." },
+  { href: "/for-guests", label: "For guests", blurb: "You scanned a restaurant menu. Ask the waiter." },
+  { href: "/faq", label: "FAQ", blurb: "About Scanora. Menu questions are on the Dinevo page." },
+  { href: "/contact", label: "Contact us", blurb: "New accounts, or a question about one you already have." },
 ];
 
 const headerHrefs = ["/who-we-are", "/vision", "/products", "/faq"];

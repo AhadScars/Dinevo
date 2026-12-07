@@ -14,7 +14,7 @@ export default function WhatWeDoPage() {
         <CompanyIntro
           kicker="What we do"
           title="We make Dinevo"
-          lede="Today, Scanora Digital makes one product. Dinevo is a QR menu for restaurants. More products will be added when they are ready to use."
+          lede="Right now Scanora Digital makes one product. Dinevo is a QR menu for restaurants. We will add another product only when people can actually use it."
         />
         <div className="mt-10 space-y-8 text-base leading-7 text-[#5c3a32]">
           <section>
@@ -24,7 +24,7 @@ export default function WhatWeDoPage() {
             </p>
           </section>
           <section>
-            <h2 className="font-display text-3xl text-[#7a1530]">Guests read. The waiter takes the order.</h2>
+            <h2 className="font-display text-3xl text-[#7a1530]">The waiter still takes the order</h2>
             <p className="mt-3">
               A guest scans, reads one category at a time, and tells the waiter what they would like. Orders are not placed from the menu page, and the page does not take a payment.
             </p>

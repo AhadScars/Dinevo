@@ -16,7 +16,7 @@ export function AuthLayout({
         <p className="mt-1 text-sm text-[#a39e96]">Scanora Digital</p>
         <p className="mt-10 max-w-xs text-xl leading-snug">A QR on the table. The menu on the phone. The order with the waiter.</p>
         <ul className="mt-6 space-y-2 text-sm text-[#c8c4bc] lg:mt-auto">
-          <li>A super admin approves every new restaurant.</li>
+          <li>Scanora opens every new restaurant account.</li>
           <li>One QR for the restaurant. Print it on every table.</li>
           <li>Guests do not place orders from the menu.</li>
         </ul>

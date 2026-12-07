@@ -26,7 +26,7 @@ export default async function HomePage() {
             Where Scanner Meets Technology
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[#5c3a32]">
-            Scanora Digital builds products that start with a scan. Dinevo is the first: a QR menu for restaurants. More products will join it here.
+            Scanora Digital makes Dinevo, a QR menu for restaurants. A guest scans the code on the table, reads the dishes, and orders with the waiter. Other products will be listed here when they are ready to use.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/dinevo" className={primaryButton}>
@@ -41,7 +41,7 @@ export default async function HomePage() {
           <p className="text-xs tracking-[0.18em] text-[#ffd54a] uppercase">Now available</p>
           <p className="mt-3 font-[family-name:var(--font-menu)] text-5xl leading-none">Dinevo</p>
           <p className="mt-4 text-sm leading-7 text-[#f6d7c8]">
-            One QR for every table. Guests read the menu and order with the waiter. Try it free for 3 days.
+            One printed code for every table. You change the prices. Guests read the menu and tell the waiter. The first 3 days are free.
           </p>
           <Link href="/dinevo" className={`${primaryButton} mt-8`}>
             See the product
@@ -58,7 +58,7 @@ export default async function HomePage() {
               <p className="text-xs tracking-[0.16em] text-[#ffd54a] uppercase">Live</p>
               <h3 className="mt-3 font-display text-4xl">Dinevo</h3>
               <p className="mt-3 flex-1 text-sm leading-7 text-[#f6d7c8]">
-                A QR menu for restaurants. One code on every table, prices you can change from your phone, and a free move of your current menu. Three days free, then ₹299 for 30 days or ₹999 for a year.
+                A QR menu for restaurants. One code on every table, prices you can change from your phone, and we will type in the menu you already have. Three days free, then ₹299 for 30 days or ₹999 for a year.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/dinevo" className={primaryButton}>
@@ -73,26 +73,20 @@ export default async function HomePage() {
               <p className="text-xs tracking-[0.16em] text-[#8a6a62] uppercase">Coming next</p>
               <h3 className="mt-3 font-display text-4xl text-[#7a1530]">More from Scanora</h3>
               <p className="mt-3 flex-1 text-sm leading-7 text-[#5c3a32]">
-                Dinevo is the first product. The next ones will be listed on this page as they are ready. Each product keeps its own page, the way Dinevo does.
+                Dinevo is the only product on this site right now. The next one will get its own page, the same way Dinevo does, once it is ready to use.
               </p>
-              <p className="mt-6 text-sm font-semibold text-[#7a1530]">This space stays open for them.</p>
+              <p className="mt-6 text-sm font-semibold text-[#7a1530]">Nothing else is listed yet.</p>
             </article>
           </div>
         </div>
       </section>
 
       <section className="border-t border-[#f0d7a8]">
-        <div className="mx-auto grid max-w-6xl gap-4 px-5 py-16 sm:grid-cols-3 md:py-20">
-          {[
-            ["Scan", "A code, a card, or a document is the start of the product."],
-            ["Build", "Each product is a full tool, with its own page, price, and account."],
-            ["Stay", "Dinevo is here now. The company page is where the next products will appear."],
-          ].map(([title, text]) => (
-            <article key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-6">
-              <h2 className="font-display text-3xl text-[#7a1530]">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{text}</p>
-            </article>
-          ))}
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <h2 className="max-w-xl font-display text-3xl tracking-tight sm:text-4xl">For a restaurant</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5c3a32]">
+            Tell us the name, address, phone, and a username. We open the account and give you one QR to print. Guests scan it and order with your waiter. The page does not take the order or a payment.
+          </p>
         </div>
       </section>
 

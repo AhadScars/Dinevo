@@ -10,7 +10,7 @@ export const metadata = {
 
 const questions = [
   {
-    question: "What real problem does a scan solve?",
+    question: "Why replace the paper menu?",
     answer: (
       <>
         <p>
@@ -20,7 +20,7 @@ const questions = [
       </>
     ),
   },
-  { question: "What is Scanora Digital?", answer: "Scanora Digital builds products that start with a scan. The line we use is Where Scanner Meets Technology. Dinevo is the first product on this site." },
+  { question: "What is Scanora Digital?", answer: "Scanora Digital is the company. Dinevo, a QR menu for restaurants, is the first product on this site." },
   { question: "Is Dinevo the company?", answer: "No. Dinevo is a product. Scanora Digital is the company. Dinevo has its own page, with the menu, the prices, and the free setup." },
   { question: "What can I use today?", answer: "Dinevo, a QR menu for restaurants. One code for every table. The owner updates the dishes. Guests read the menu and order with the waiter." },
   { question: "What does it cost?", answer: "Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year. The full pricing sits on the Dinevo page." },
@@ -39,7 +39,7 @@ export default function FaqPage() {
         <CompanyIntro
           kicker="FAQ"
           title="Questions about the company"
-          lede="These answers are about Scanora Digital. Prices, the QR, and how a guest uses the menu are on the Dinevo page."
+          lede="These answers are about Scanora Digital. Prices, the QR, and what a guest sees are on the Dinevo page."
         />
         <div className="mt-10">
           <FaqList tone="cards" items={questions} />

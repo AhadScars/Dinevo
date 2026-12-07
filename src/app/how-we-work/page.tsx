@@ -7,12 +7,12 @@ export const metadata = {
 };
 
 const steps = [
-  ["Scanora opens it", "The restaurant shares its name, address, phone, and a username. Scanora chooses the plan and creates the login."],
-  ["We open the account", "Until the account is open, the menu stays off. Guests do not see a half-ready page."],
-  ["The menu goes in", "The restaurant adds categories and dishes, or asks for the free move of a menu it already has."],
-  ["One QR is printed", "The same code goes on every table. Renewing the plan keeps that code."],
-  ["Prices stay current", "The restaurant updates dishes on any day the plan is active."],
-  ["Guests talk to the restaurant", "A question about a dish, a price, or an order goes to the waiter, not to Scanora."],
+  ["You tell us about the place", "Name, address, phone, and a username. GSTIN too, if you have one."],
+  ["We create the login", "We set the plan. Until the account is on, guests do not see a half-finished menu."],
+  ["The menu goes in", "You add the dishes, or send a photo, a PDF, or a list. Typing that menu in is free."],
+  ["You print one QR", "The same code goes on every table. Renewing the plan does not change it."],
+  ["You keep the prices current", "Change a dish on any day the plan is active. Hide it when it runs out."],
+  ["Guests talk to the restaurant", "A question about a dish, a price, or an order goes to the waiter, not to us."],
 ];
 
 export default function HowWeWorkPage() {

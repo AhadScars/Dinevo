@@ -9,9 +9,9 @@ import { getSession } from "@/lib/session";
 export const metadata = { title: "Login" };
 
 const steps = [
-  ["01", "Account", "We open the restaurant and give the owner a username."],
-  ["02", "Approve", "A super admin sets the plan. One QR is created for that restaurant."],
-  ["03", "Print", "The same code goes on every table. Guests tell the waiter."],
+  ["01", "Account", "We open the restaurant and give you a username."],
+  ["02", "Plan", "We set the dates. One QR is created for the restaurant."],
+  ["03", "Print", "Put that same code on every table. Guests tell the waiter."],
 ];
 
 export default async function LoginPage() {
@@ -28,10 +28,10 @@ export default async function LoginPage() {
           <Wordmark href="/" light mark="" />
           <div className="mt-14 hidden lg:block">
             <h2 className="max-w-md font-display text-5xl leading-[1.05] tracking-tight">
-              The menu for every table, behind one QR.
+              Your menu, on one QR.
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-6 text-[#a39e96]">
-              Owners keep the dishes current. Guests scan once and tell the waiter. Orders stay off this page.
+              You keep the dishes up to date. Guests scan and tell the waiter. They do not order on this page.
             </p>
           </div>
           <ol className="mt-auto hidden max-w-sm divide-y divide-[#2e2d2a] border-t border-[#2e2d2a] lg:block">
@@ -50,10 +50,10 @@ export default async function LoginPage() {
 
       <main className="flex items-center justify-center px-5 py-10">
         <div className="w-full max-w-md">
-          <p className="text-[11px] tracking-[0.18em] text-muted uppercase">Restaurant and super admin</p>
+          <p className="text-[11px] tracking-[0.18em] text-muted uppercase">Restaurant login</p>
           <h1 className="mt-3 font-display text-5xl tracking-tight">Log in</h1>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Use the username you were given. The super admin username is set in the environment file.
+            Use the username and password Scanora gave you.
           </p>
 
           <div className="mt-8 rounded-lg border border-line bg-card p-6 shadow-[0_8px_24px_rgba(28,27,25,0.06)]">
