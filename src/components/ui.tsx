@@ -10,6 +10,7 @@ export function Wordmark({
   inline = false,
   name = "Dinevo",
   mark = "Scanora Digital",
+  colors,
 }: {
   href?: string;
   light?: boolean;
@@ -18,9 +19,10 @@ export function Wordmark({
   inline?: boolean;
   name?: string;
   mark?: string;
+  colors?: { name: string; mark: string };
 }) {
-  const tone = light ? "text-white" : "text-[#7a1530]";
-  const markTone = light ? "text-[#ffd54a]" : "text-[#8a6a62]";
+  const tone = colors?.name ?? (light ? "text-white" : "text-[#7a1530]");
+  const markTone = colors?.mark ?? (light ? "text-[#ffd54a]" : "text-[#8a6a62]");
   if (inline) {
     return (
       <Link href={href} className="inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">

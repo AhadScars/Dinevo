@@ -38,7 +38,7 @@ function scrollToSection(href: string, frame: { current: number }) {
   history.pushState(null, "", href);
 }
 
-export function HomeNav({ items, className }: { items: Item[]; className: string }) {
+export function HomeNav({ items, className, tone = "paper" }: { items: Item[]; className: string; tone?: "paper" | "home" }) {
   const frame = useRef(0);
   const path = usePathname();
 
@@ -57,7 +57,7 @@ export function HomeNav({ items, className }: { items: Item[]; className: string
             key={item.href}
             href={item.href}
             aria-current={current ? "page" : undefined}
-            className={`shrink-0 hover:text-[#6e1228] ${current ? "underline decoration-[#ffd54a] decoration-2 underline-offset-8" : ""}`}
+            className={`shrink-0 ${tone === "home" ? "hover:text-[#2f6bff]" : "hover:text-[#6e1228]"} ${current ? (tone === "home" ? "underline decoration-[#2f6bff] decoration-2 underline-offset-8" : "underline decoration-[#ffd54a] decoration-2 underline-offset-8") : ""}`}
             onClick={(event) => go(event, item.href)}
           >
             {item.label}
@@ -74,17 +74,31 @@ export function PhoneMenu({
   startLabel = "Talk to us",
   until = "md",
   login = true,
+  tone = "paper",
 }: {
   items: Item[];
   startHref?: string;
   startLabel?: string;
   until?: "md" | "lg";
   login?: boolean;
+  tone?: "paper" | "home";
 }) {
   const frame = useRef(0);
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const hiddenFrom = until === "lg" ? "lg:hidden" : "md:hidden";
+  const home = tone === "home";
+  const menuButton = home
+    ? "inline-flex items-center justify-center rounded-full border border-[#2f6bff] bg-white px-3 py-1.5 text-sm font-medium text-[#0b1f44]"
+    : quietButton;
+  const menuPanel = home
+    ? "border-[#e5e7eb] bg-white text-[#0b1f44] shadow-[0_16px_32px_rgba(11,31,68,0.08)]"
+    : "border-[#f0d7a8] bg-[#fff1d2] shadow-[0_16px_32px_rgba(122,21,48,0.08)]";
+  const menuLink = home ? "border-[#e5e7eb] text-[#0b1f44]" : "border-[#f0d7a8] text-[#7a1530]";
+  const menuCurrent = home ? "bg-[#f4f7ff]" : "bg-[#fff6e8]";
+  const menuPrimary = home
+    ? "inline-flex items-center justify-center rounded-full bg-[#2f6bff] px-4 py-2 text-sm font-semibold text-white"
+    : primaryButton;
 
   function go(event: MouseEvent<HTMLAnchorElement>, href: string) {
     if (!isPageHash(href)) {
@@ -100,7 +114,7 @@ export function PhoneMenu({
     <>
       <button
         type="button"
-        className={`${quietButton} ${hiddenFrom}`}
+        className={`${menuButton} ${hiddenFrom}`}
         aria-expanded={open}
         aria-controls="home-phone-menu"
         onClick={() => setOpen((value) => !value)}
@@ -110,14 +124,14 @@ export function PhoneMenu({
       <nav
         id="home-phone-menu"
         aria-hidden={!open}
-        className={`absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-[#f0d7a8] bg-[#fff1d2] px-4 py-2 shadow-[0_16px_32px_rgba(122,21,48,0.08)] transition duration-200 ${hiddenFrom} ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}
+        className={`absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b px-4 py-2 transition duration-200 ${menuPanel} ${hiddenFrom} ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}
       >
         {items.map((item) => (
           <a
             key={item.href}
             href={item.href}
             aria-current={path === item.href ? "page" : undefined}
-            className={`-mx-4 block border-b border-[#f0d7a8] px-4 py-3 text-base font-medium text-[#7a1530] ${path === item.href ? "bg-[#fff6e8]" : ""}`}
+            className={`-mx-4 block border-b px-4 py-3 text-base font-medium ${menuLink} ${path === item.href ? menuCurrent : ""}`}
             onClick={(event) => go(event, item.href)}
           >
             {item.label}
@@ -129,7 +143,7 @@ export function PhoneMenu({
               Log in
             </Link>
           ) : null}
-          <Link href={startHref} className={`${primaryButton} flex-1`} onClick={() => setOpen(false)}>
+          <Link href={startHref} className={`${menuPrimary} flex-1`} onClick={() => setOpen(false)}>
             {startLabel}
           </Link>
         </div>

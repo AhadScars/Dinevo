@@ -20,43 +20,80 @@ export const companyNav = headerHrefs.map((href) => {
   return { href: page.href, label: page.label === "Our vision" ? "Vision" : page.label };
 });
 
-export function CompanyFrame({ children }: { children: React.ReactNode }) {
+const homePrimary =
+  "inline-flex items-center justify-center rounded-full bg-[#2f6bff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f5bef]";
+
+export function CompanyFrame({ children, tone = "paper" }: { children: React.ReactNode; tone?: "paper" | "home" }) {
+  const home = tone === "home";
   return (
-    <div className="min-h-full bg-[#fff1d2] text-[#2c2118]">
-      <header className="sticky top-0 z-20 border-b border-[#f0d7a8] bg-[#fff1d2]/95 backdrop-blur">
+    <div className={home ? "min-h-dvh bg-white text-[#0b1f44]" : "min-h-full bg-[#fff1d2] text-[#2c2118]"}>
+      <header className={home ? "sticky top-0 z-20 border-b border-[#e5e7eb] bg-white" : "sticky top-0 z-20 border-b border-[#f0d7a8] bg-[#fff1d2]/95 backdrop-blur"}>
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 lg:px-5">
-          <Wordmark inline name="Scanora" mark="Digital" />
-          <HomeNav items={companyNav} className="hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-[#7a1530] lg:flex" />
+          <Wordmark
+            inline
+            name="Scanora"
+            mark="Digital"
+            colors={home ? { name: "text-[#0b1f44]", mark: "text-[#5b6b80]" } : undefined}
+          />
+          <HomeNav
+            items={companyNav}
+            tone={home ? "home" : "paper"}
+            className={home ? "hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-[#0b1f44] lg:flex" : "hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-[#7a1530] lg:flex"}
+          />
           <div className="hidden gap-2 lg:flex">
-            <Link href="/contact" className={primaryButton}>
+            <Link href="/contact" className={home ? homePrimary : primaryButton}>
               Contact us
             </Link>
           </div>
-          <PhoneMenu items={companyPages} startHref="/contact" startLabel="Contact us" until="lg" login={false} />
+          <PhoneMenu items={companyPages} startHref="/contact" startLabel="Contact us" until="lg" login={false} tone={home ? "home" : "paper"} />
         </div>
       </header>
       {children}
-      <footer className="border-t border-[#f0d7a8]">
-        <div className="mx-auto max-w-6xl px-5 py-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-[family-name:var(--font-menu)] text-3xl text-[#7a1530]">Scanora</p>
-              <p className="mt-1 text-sm text-[#5c3a32]">Scanora Digital. Where Scanner Meets Technology.</p>
+      {home ? (
+        <footer className="bg-[#0b1f44] text-white">
+          <div className="mx-auto max-w-6xl px-5 py-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-[family-name:var(--font-menu)] text-3xl">Scanora</p>
+                <p className="mt-1 text-sm text-[#c9d4e8]">Scanora Digital. Where Scanner Meets Technology.</p>
+              </div>
+              <div className="flex gap-4 text-sm font-medium text-white">
+                <Link href="/products">Our products</Link>
+                <Link href="/contact">Contact us</Link>
+              </div>
             </div>
-            <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
-              <Link href="/products">Our products</Link>
-              <Link href="/contact">Contact us</Link>
-            </div>
+            <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/15 pt-5 text-sm font-medium text-[#d5e2f5]">
+              {companyPages.map((page) => (
+                <Link key={page.href} href={page.href}>
+                  {page.label}
+                </Link>
+              ))}
+            </nav>
           </div>
-          <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#f0d7a8] pt-5 text-sm font-medium text-[#7a1530]">
-            {companyPages.map((page) => (
-              <Link key={page.href} href={page.href}>
-                {page.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </footer>
+        </footer>
+      ) : (
+        <footer className="border-t border-[#f0d7a8]">
+          <div className="mx-auto max-w-6xl px-5 py-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-[family-name:var(--font-menu)] text-3xl text-[#7a1530]">Scanora</p>
+                <p className="mt-1 text-sm text-[#5c3a32]">Scanora Digital. Where Scanner Meets Technology.</p>
+              </div>
+              <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
+                <Link href="/products">Our products</Link>
+                <Link href="/contact">Contact us</Link>
+              </div>
+            </div>
+            <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#f0d7a8] pt-5 text-sm font-medium text-[#7a1530]">
+              {companyPages.map((page) => (
+                <Link key={page.href} href={page.href}>
+                  {page.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }
