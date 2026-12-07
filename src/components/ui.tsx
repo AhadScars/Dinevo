@@ -263,7 +263,7 @@ export function DietTag({ diet }: { diet: "veg" | "nonveg" }) {
   const veg = diet === "veg";
   return (
     <span
-      className={`inline-flex items-center gap-1 text-[10px] font-semibold tracking-wide uppercase ${veg ? "text-veg" : "text-nonveg"}`}
+      className={`inline-flex w-[4.75rem] shrink-0 items-center gap-1 text-[10px] font-semibold tracking-wide uppercase ${veg ? "text-veg" : "text-nonveg"}`}
     >
       <span
         className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-[2px] border ${veg ? "border-veg" : "border-nonveg"}`}

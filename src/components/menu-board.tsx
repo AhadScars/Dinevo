@@ -32,7 +32,7 @@ function MenuDiet({ diet }: { diet: "veg" | "nonveg" }) {
   const color = veg ? "#1b7a3a" : "#c62828";
   return (
     <span
-      className="mt-0.5 inline-grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[3px] border bg-white"
+      className="inline-grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[3px] border bg-white"
       style={{ borderColor: color }}
       aria-label={veg ? "Veg" : "Non-veg"}
     >
@@ -138,15 +138,13 @@ export function MenuBoard({
             </div>
             <ul className="mt-2 grid gap-2">
               {category.items.map((item) => (
-                <li key={item.id} className="flex items-start gap-2.5 rounded-2xl bg-white px-3 py-2 shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+                <li key={item.id} className="grid grid-cols-[0.875rem_minmax(0,1fr)] items-center gap-x-2 gap-y-0.5 rounded-2xl bg-white px-3 py-2 shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
                   <MenuDiet diet={item.diet} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-nowrap items-center gap-2">
-                      <h3 className="min-w-0 flex-1 text-sm font-bold leading-tight text-[#0b1f44]">{item.name}</h3>
-                      <PortionPrice name={item.name} pricePaise={item.pricePaise} portions={item.portions} />
-                    </div>
-                    {item.description ? <p className="mt-0.5 text-xs leading-4 text-[#5b6b80]">{item.description}</p> : null}
+                  <div className="flex min-w-0 items-center gap-2">
+                    <h3 className="min-w-0 flex-1 text-sm font-bold leading-tight text-[#0b1f44]">{item.name}</h3>
+                    <PortionPrice name={item.name} pricePaise={item.pricePaise} portions={item.portions} />
                   </div>
+                  {item.description ? <p className="col-start-2 text-xs leading-4 text-[#5b6b80]">{item.description}</p> : null}
                 </li>
               ))}
             </ul>
