@@ -14,8 +14,8 @@ export default async function SettingsPage() {
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-2">
       <header className="flex items-baseline justify-between gap-2">
-        <h1 className="font-sans text-lg font-semibold text-[#7a1530]">Settings</h1>
-        <p className="min-w-0 truncate text-xs text-[#5c3a32]">@{restaurant.username}</p>
+        <h1 className="font-sans text-lg font-semibold text-[#0b1f44]">Settings</h1>
+        <p className="min-w-0 truncate text-xs text-[#3d4d66]">@{restaurant.username}</p>
       </header>
       <Card tone="menu" className="!p-2.5 sm:!p-4">
         <ActionForm action={settingsAction} className={tight}>
@@ -41,7 +41,7 @@ export default async function SettingsPage() {
       </Card>
       <Card tone="menu" className="!p-2.5 sm:!p-4">
         <details className="group">
-          <summary className="cursor-pointer text-sm font-semibold text-[#7a1530]">Change password</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-[#0b1f44]">Change password</summary>
           <ActionForm action={settingsAction} className={`mt-3 ${tight}`}>
             <input type="hidden" name="intent" value="password" />
             <div className="col-span-2">

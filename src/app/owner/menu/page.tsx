@@ -29,7 +29,7 @@ export default async function MenuPage() {
       {categories.length === 0 ? (
         <p className="text-center text-sm text-muted">
           No categories yet.{" "}
-          <Link href="/owner/categories" className="font-semibold text-[#7a1530]">
+          <Link href="/owner/categories" className="font-semibold text-[#0b1f44]">
             Add a category
           </Link>{" "}
           first.

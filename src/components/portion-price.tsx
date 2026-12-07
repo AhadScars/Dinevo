@@ -27,7 +27,7 @@ export function PortionPrice({
       {list.length > 0 && selected ? (
         <ServingSizeMenu name={name} list={list} index={list[index] ? index : 0} onPick={setIndex} />
       ) : null}
-      <p className={`shrink-0 rounded-lg bg-[#ffe56a] px-2 py-1 text-sm font-bold text-[#7a1530] tabular-nums ${priceClassName}`}>
+      <p className={`shrink-0 rounded-lg bg-[#2f6bff] px-2 py-1 text-sm font-bold text-white tabular-nums ${priceClassName}`}>
         {formatRupee(shown)}
       </p>
     </div>
@@ -100,10 +100,10 @@ function ServingSizeMenu({
       ? createPortal(
           <div
             ref={menuRef}
-            className="fixed z-50 w-max min-w-[11rem] max-w-[14rem] overflow-hidden rounded-xl border border-[#f0d7a8] bg-white shadow-[0_10px_24px_rgba(44,33,24,0.16)]"
+            className="fixed z-50 w-max min-w-[11rem] max-w-[14rem] overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-[0_10px_24px_rgba(11,31,68,0.16)]"
             style={{ top: place.top, bottom: place.bottom, right: place.right, maxHeight: place.maxHeight }}
           >
-            <p className="px-2.5 pt-2 pb-1 text-xs font-semibold text-[#7a1530]">Choose Serving Size</p>
+            <p className="px-2.5 pt-2 pb-1 text-xs font-semibold text-[#0b1f44]">Choose Serving Size</p>
             <ul role="listbox" aria-label="Choose Serving Size" className="overflow-y-auto" style={{ maxHeight: place.maxHeight - 28 }}>
               {list.map((choice, choiceIndex) => {
                 const on = choiceIndex === index;
@@ -117,10 +117,10 @@ function ServingSizeMenu({
                         onPick(choiceIndex);
                         setOpen(false);
                       }}
-                      className={`flex w-full items-center justify-between gap-3 px-2.5 py-2.5 text-left text-sm ${on ? "bg-[#fff1d2] font-semibold" : "font-medium"}`}
+                      className={`flex w-full items-center justify-between gap-3 px-2.5 py-2.5 text-left text-sm ${on ? "bg-[#ffffff] font-semibold" : "font-medium"}`}
                     >
-                      <span className="min-w-0 truncate text-[#2c2118]">{choice.label}</span>
-                      <span className="shrink-0 text-[#7a1530] tabular-nums">{formatRupee(choice.pricePaise)}</span>
+                      <span className="min-w-0 truncate text-[#0b1f44]">{choice.label}</span>
+                      <span className="shrink-0 text-[#0b1f44] tabular-nums">{formatRupee(choice.pricePaise)}</span>
                     </button>
                   </li>
                 );
@@ -139,10 +139,10 @@ function ServingSizeMenu({
         aria-expanded={open}
         aria-label={`Choose serving size for ${name}`}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex max-w-[6.75rem] items-center gap-1 rounded-lg bg-[#efe6d4] py-1 pr-1.5 pl-2 text-[11px] font-semibold text-[#2c2118]"
+        className="inline-flex max-w-[6.75rem] items-center gap-1 rounded-lg bg-[#e8efff] py-1 pr-1.5 pl-2 text-[11px] font-semibold text-[#0b1f44]"
       >
         <span className="truncate">{selected?.label}</span>
-        <svg viewBox="0 0 12 8" aria-hidden className="h-2 w-2.5 shrink-0 text-[#5c463c]">
+        <svg viewBox="0 0 12 8" aria-hidden className="h-2 w-2.5 shrink-0 text-[#5b6b80]">
           <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       </button>

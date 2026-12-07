@@ -8,11 +8,11 @@ function Photo({ category }: { category: CategoryRow }) {
   if (category.image?.startsWith("/categories/")) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={category.image} alt="" className="h-14 w-14 shrink-0 rounded-full border-2 border-[#ffd54a] object-cover" />
+      <img src={category.image} alt="" className="h-14 w-14 shrink-0 rounded-full border-2 border-[#2f6bff] object-cover" />
     );
   }
   return (
-    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#fff1d2] text-sm font-semibold text-[#7a1530]">
+    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#ffffff] text-sm font-semibold text-[#0b1f44]">
       {category.name.slice(0, 1)}
     </span>
   );
@@ -26,10 +26,10 @@ export function CategoryBoard({ categories, open }: { categories: CategoryRow[];
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {categories.map((category) => (
-        <li key={category.id} className="rounded-2xl border border-[#f3e0b8] bg-white p-3">
+        <li key={category.id} className="rounded-2xl border border-[#e5e7eb] bg-white p-3">
           <div className="flex items-center gap-3">
             <Photo category={category} />
-            <p className="min-w-0 truncate text-base font-semibold text-[#7a1530]">{category.name}</p>
+            <p className="min-w-0 truncate text-base font-semibold text-[#0b1f44]">{category.name}</p>
           </div>
           {open ? (
             <div className="mt-3 grid gap-2">

@@ -42,7 +42,7 @@ export default async function OwnerHomePage() {
         <Card tone="menu" className="flex h-full flex-col text-center">
           <PosterCardHead title="Plan" />
           <div className="flex flex-1 flex-col justify-center">
-            <p className="text-2xl font-semibold text-[#7a1530]">{plan ? plan.name : "Not assigned"}</p>
+            <p className="text-2xl font-semibold text-[#0b1f44]">{plan ? plan.name : "Not assigned"}</p>
             <p className="mt-2 text-sm text-muted">
               {restaurant.planStartsAt && restaurant.planEndsAt
                 ? `${formatDay(restaurant.planStartsAt)} – ${formatDay(restaurant.planEndsAt)}`
@@ -56,7 +56,7 @@ export default async function OwnerHomePage() {
         <Card tone="menu" className="flex h-full flex-col text-center">
           <PosterCardHead title="Menu" />
           <div className="flex flex-1 flex-col justify-center">
-            <p className="text-2xl font-semibold text-[#7a1530] tabular-nums">{shown}</p>
+            <p className="text-2xl font-semibold text-[#0b1f44] tabular-nums">{shown}</p>
             <p className="mt-2 text-sm text-muted">
               {categories.length} categories · {hidden === 0 ? "nothing hidden" : `${hidden} hidden`}
             </p>
@@ -65,7 +65,7 @@ export default async function OwnerHomePage() {
         <Card tone="menu" className="flex h-full flex-col text-center">
           <PosterCardHead title="Menu QR" />
           <div className="flex flex-1 flex-col justify-center">
-            <p className="text-2xl font-semibold text-[#7a1530]">{menuQr ? "Ready" : "Not created"}</p>
+            <p className="text-2xl font-semibold text-[#0b1f44]">{menuQr ? "Ready" : "Not created"}</p>
             <p className="mt-2 text-sm text-muted">{menuQr ? "One code for every table" : "Created when the restaurant is approved"}</p>
           </div>
         </Card>
@@ -73,7 +73,7 @@ export default async function OwnerHomePage() {
 
       <Card tone="menu" className="w-full text-center">
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <h2 className="text-lg font-semibold text-[#7a1530]">Menu</h2>
+          <h2 className="text-lg font-semibold text-[#0b1f44]">Menu</h2>
           <Link href="/owner/categories" className="text-sm text-olive">
             Categories
           </Link>
@@ -100,7 +100,7 @@ export default async function OwnerHomePage() {
 
       <Card tone="menu" className="w-full text-center">
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <h2 className="text-lg font-semibold text-[#7a1530]">Menu QR</h2>
+          <h2 className="text-lg font-semibold text-[#0b1f44]">Menu QR</h2>
           <Link href="/owner/qr" className="text-sm text-olive">
             Open QR
           </Link>
@@ -118,20 +118,20 @@ export default async function OwnerHomePage() {
       </Card>
 
       <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Link href="/owner/categories" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#f3e0b8] bg-[#fff6e8] p-5 text-center shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
-          <p className="text-lg font-semibold text-[#7a1530]">Categories</p>
+        <Link href="/owner/categories" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+          <p className="text-lg font-semibold text-[#0b1f44]">Categories</p>
           <p className="mt-2 text-sm leading-6 text-muted">Choose a photo and save a category.</p>
         </Link>
-        <Link href="/owner/menu" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#f3e0b8] bg-[#fff6e8] p-5 text-center shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
-          <p className="text-lg font-semibold text-[#7a1530]">Update the menu</p>
+        <Link href="/owner/menu" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+          <p className="text-lg font-semibold text-[#0b1f44]">Update the menu</p>
           <p className="mt-2 text-sm leading-6 text-muted">Change a price or hide a dish.</p>
         </Link>
-        <Link href="/owner/qr" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#f3e0b8] bg-[#fff6e8] p-5 text-center shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
-          <p className="text-lg font-semibold text-[#7a1530]">Print the QR</p>
+        <Link href="/owner/qr" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+          <p className="text-lg font-semibold text-[#0b1f44]">Print the QR</p>
           <p className="mt-2 text-sm leading-6 text-muted">One code for the restaurant. Print it as many times as you need.</p>
         </Link>
-        <Link href="/owner/settings" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#f3e0b8] bg-[#fff6e8] p-5 text-center shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
-          <p className="text-lg font-semibold text-[#7a1530]">Restaurant profile</p>
+        <Link href="/owner/settings" className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+          <p className="text-lg font-semibold text-[#0b1f44]">Restaurant profile</p>
           <p className="mt-2 text-sm leading-6 text-muted">Name, address, GSTIN, phone, and password.</p>
         </Link>
       </div>

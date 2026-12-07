@@ -26,11 +26,11 @@ export function SideNav({ links, light = false }: { links: LinkItem[]; light?: b
             className={`rounded-full px-3 py-1.5 text-sm ${
               light
                 ? on
-                  ? "bg-[#ffd54a] font-semibold text-[#6e1228]"
-                  : "text-[#ffe7c2] hover:bg-white/10 hover:text-white"
+                  ? "bg-[#2f6bff] font-semibold text-white"
+                  : "text-[#c9d4e8] hover:bg-white/10 hover:text-white"
                 : on
-                  ? "bg-[#ffd54a] font-semibold text-[#6e1228]"
-                  : "text-[#5c3a32] hover:bg-[#fff6e8]"
+                  ? "bg-[#2f6bff] font-semibold text-white"
+                  : "text-[#3d4d66] hover:bg-[#f4f7ff]"
             }`}
           >
             {link.label}
@@ -60,11 +60,11 @@ export function MobileConsoleMenu({
       <div className="flex items-center justify-between gap-3 px-4 py-3">
         <div className="min-w-0">
           <Wordmark href={area === "Restaurant" ? "/owner" : "/admin"} light plain />
-          <p className="mt-1 text-[11px] tracking-[0.16em] text-[#ffd54a] uppercase">{area}</p>
+          <p className="mt-1 text-[11px] tracking-[0.16em] text-[#9eb6ff] uppercase">{area}</p>
         </div>
         <button
           type="button"
-          className="shrink-0 rounded-full border border-[#ffd54a]/50 px-3 py-1.5 text-sm font-medium text-[#ffd54a]"
+          className="shrink-0 rounded-full border border-[#2f6bff]/50 px-3 py-1.5 text-sm font-medium text-[#9eb6ff]"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
@@ -81,7 +81,7 @@ export function MobileConsoleMenu({
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-2xl px-3 py-3 text-base ${on ? "bg-[#ffd54a] font-semibold text-[#6e1228]" : "text-[#ffe7c2]"}`}
+                  className={`rounded-2xl px-3 py-3 text-base ${on ? "bg-[#2f6bff] font-semibold text-white" : "text-[#c9d4e8]"}`}
                 >
                   {link.label}
                 </Link>
@@ -91,15 +91,15 @@ export function MobileConsoleMenu({
           {account ? (
             <div className="mt-3 rounded-2xl bg-black/15 px-3 py-3">
               <p className="truncate text-sm font-semibold text-white">{account.name}</p>
-              <p className="truncate text-sm text-[#ffe7c2]">{account.owner}</p>
-              <p className="mt-2 truncate text-xs text-[#ffd54a]">@{account.username}</p>
-              <p className="truncate text-xs text-[#ffe7c2]">
+              <p className="truncate text-sm text-[#c9d4e8]">{account.owner}</p>
+              <p className="mt-2 truncate text-xs text-[#9eb6ff]">@{account.username}</p>
+              <p className="truncate text-xs text-[#c9d4e8]">
                 {account.phone} · {account.city}
               </p>
             </div>
           ) : null}
           <form action={logoutAction} className="mt-3">
-            <button className="w-full rounded-full border border-[#ffd54a]/40 px-3 py-2 text-left text-sm text-[#ffe7a3]">Logout</button>
+            <button className="w-full rounded-full border border-[#2f6bff]/40 px-3 py-2 text-left text-sm text-[#d5e2f5]">Logout</button>
           </form>
         </div>
       ) : null}

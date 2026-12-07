@@ -21,8 +21,8 @@ export function Wordmark({
   mark?: string;
   colors?: { name: string; mark: string };
 }) {
-  const tone = colors?.name ?? (light ? "text-white" : "text-[#7a1530]");
-  const markTone = colors?.mark ?? (light ? "text-[#ffd54a]" : "text-[#8a6a62]");
+  const tone = colors?.name ?? (light ? "text-white" : "text-[#0b1f44]");
+  const markTone = colors?.mark ?? (light ? "text-[#9eb6ff]" : "text-[#5b6b80]");
   if (inline) {
     return (
       <Link href={href} className="inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
@@ -53,9 +53,9 @@ export function Wordmark({
 export function PosterCurve({ className = "h-10" }: { className?: string }) {
   return (
     <svg viewBox="0 0 360 56" preserveAspectRatio="none" className={`-mt-px block w-full ${className}`} aria-hidden>
-      <path fill="#7a1530" d="M0 0H360V28C270 6 90 6 0 28Z" />
-      <path fill="#ffd54a" d="M0 28C90 6 270 6 360 28V46C270 24 90 24 0 46Z" />
-      <path fill="#fff6e8" d="M0 46C90 24 270 24 360 46V56H0Z" />
+      <path fill="#0b1f44" d="M0 0H360V28C270 6 90 6 0 28Z" />
+      <path fill="#2f6bff" d="M0 28C90 6 270 6 360 28V46C270 24 90 24 0 46Z" />
+      <path fill="#f4f7ff" d="M0 46C90 24 270 24 360 46V56H0Z" />
     </svg>
   );
 }
@@ -74,16 +74,16 @@ export function PosterBanner({
   center?: boolean;
 }) {
   return (
-    <div className="w-full overflow-hidden rounded-[28px] bg-[#fff6e8] shadow-[0_12px_32px_rgba(122,21,48,0.12)]">
-      <div className={`flex flex-wrap gap-3 bg-[#7a1530] px-6 pt-5 text-white ${center ? "flex-col items-center text-center" : "items-start justify-between"}`}>
+    <div className="w-full overflow-hidden rounded-[28px] bg-[#f4f7ff] shadow-[0_12px_32px_rgba(11,31,68,0.12)]">
+      <div className={`flex flex-wrap gap-3 bg-[#0b1f44] px-6 pt-5 text-white ${center ? "flex-col items-center text-center" : "items-start justify-between"}`}>
         <div className="min-w-0">
-          {kicker ? <div className="text-[11px] tracking-[0.18em] text-[#ffd54a] uppercase">{kicker}</div> : null}
+          {kicker ? <div className="text-[11px] tracking-[0.18em] text-[#9eb6ff] uppercase">{kicker}</div> : null}
           <h1 className="mt-1 font-sans text-3xl font-semibold tracking-tight">{title}</h1>
         </div>
         {extra}
       </div>
       <PosterCurve className="h-9" />
-      {text ? <p className={`px-6 pt-1 pb-5 text-sm leading-6 text-[#5c3a32] ${center ? "text-center" : ""}`}>{text}</p> : <div className="h-3" />}
+      {text ? <p className={`px-6 pt-1 pb-5 text-sm leading-6 text-[#3d4d66] ${center ? "text-center" : ""}`}>{text}</p> : <div className="h-3" />}
     </div>
   );
 }
@@ -91,14 +91,14 @@ export function PosterBanner({
 export function PosterCardHead({ title, count }: { title: string; count?: number }) {
   return (
     <div className="-mx-5 -mt-5 mb-4">
-      <div className="flex items-center justify-between bg-[#7a1530] px-5 py-2.5 text-white">
+      <div className="flex items-center justify-between bg-[#0b1f44] px-5 py-2.5 text-white">
         <h2 className="text-xs font-semibold tracking-[0.14em] uppercase">{title}</h2>
         {count !== undefined ? <p className="font-sans text-2xl leading-none font-semibold tabular-nums">{count}</p> : null}
       </div>
       <svg viewBox="0 0 360 32" preserveAspectRatio="none" className="block h-6 w-full" aria-hidden>
-        <path fill="#7a1530" d="M0 0H360V14C270 2 90 2 0 14Z" />
-        <path fill="#ffd54a" d="M0 14C90 2 270 2 360 14V24C270 12 90 12 0 24Z" />
-        <path fill="#fff6e8" d="M0 24C90 12 270 12 360 24V32H0Z" />
+        <path fill="#0b1f44" d="M0 0H360V14C270 2 90 2 0 14Z" />
+        <path fill="#2f6bff" d="M0 14C90 2 270 2 360 14V24C270 12 90 12 0 24Z" />
+        <path fill="#f4f7ff" d="M0 24C90 12 270 12 360 24V32H0Z" />
       </svg>
     </div>
   );
@@ -113,7 +113,7 @@ const cardTone = {
   slate: "border-[#d9d9de] bg-[#f4f4f6]",
   clay: "border-[#efd0c2] bg-[#fbf3ee]",
   teal: "border-[#b9d5d8] bg-[#eef5f6]",
-  menu: "border-[#f3e0b8] bg-[#fff6e8]",
+  menu: "border-[#e5e7eb] bg-[#f4f7ff]",
 } as const;
 
 export type CardTone = keyof typeof cardTone;
@@ -128,7 +128,7 @@ export function Card({
   tone?: CardTone;
 }) {
   return (
-    <section className={`overflow-hidden rounded-2xl border p-5 shadow-[0_8px_18px_rgba(122,21,48,0.06)] ${cardTone[tone]} ${className}`}>
+    <section className={`overflow-hidden rounded-2xl border p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)] ${cardTone[tone]} ${className}`}>
       {children}
     </section>
   );
@@ -227,20 +227,20 @@ export function TextArea({
 }
 
 export const primaryButton =
-  "inline-flex items-center justify-center rounded-full bg-[#ffd54a] px-4 py-2 text-sm font-semibold text-[#6e1228] hover:bg-[#ffca28] disabled:opacity-60";
+  "inline-flex items-center justify-center rounded-full bg-[#2f6bff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f5bef] disabled:opacity-60";
 
 export const quietButton =
-  "inline-flex items-center justify-center rounded-full border border-[#f0d7a8] bg-white px-3 py-1.5 text-sm font-medium text-[#7a1530] hover:bg-[#fff6e8] disabled:opacity-60";
+  "inline-flex items-center justify-center rounded-full border border-[#2f6bff] bg-white px-3 py-1.5 text-sm font-medium text-[#0b1f44] hover:bg-[#f4f7ff] disabled:opacity-60";
 
 export const dangerButton =
   "inline-flex items-center justify-center rounded-full border border-[#f0d0cc] bg-white px-3 py-1.5 text-sm font-medium text-nonveg disabled:opacity-60";
 
 const statusStyle: Record<RestaurantStatus, string> = {
-  pending: "bg-[#fff1c9] text-[#7a1530]",
-  active: "bg-[#ffd54a] text-[#6e1228]",
-  suspended: "bg-[#f8ecea] text-[#8a2e24]",
-  expired: "bg-[#f3ece4] text-[#5c5148]",
-  rejected: "bg-[#f8e4e8] text-[#7a1530]",
+  pending: "bg-[#e8efff] text-[#0b1f44]",
+  active: "bg-[#2f6bff] text-white",
+  suspended: "bg-[#eef1f6] text-[#3d4d66]",
+  expired: "bg-[#eef1f6] text-[#5b6b80]",
+  rejected: "bg-[#fde8ec] text-[#9f1239]",
 };
 
 const statusLabel: Record<RestaurantStatus, string> = {

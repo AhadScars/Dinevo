@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #fff1d2;
+  --color-paper: #ffffff;
   --color-card: #ffffff;
-  --color-line: #f0dcc0;
-  --color-ink: #2c2118;
-  --color-muted: #8a6a62;
-  --color-olive: #7a1530;
-  --color-olive-dark: #162e26;
+  --color-line: #e5e7eb;
+  --color-ink: #0b1f44;
+  --color-muted: #5b6b80;
+  --color-olive: #2f6bff;
+  --color-olive-dark: #1f5bef;
   --color-veg: #1b7a3a;
   --color-nonveg: #b42318;
   --font-sans: var(--font-libre), "Segoe UI", sans-serif;
@@ -27,7 +27,7 @@ body {
 }
 
 ::selection {
-  background: #ffe56a;
+  background: #dbe6ff;
 }
 
 dialog {

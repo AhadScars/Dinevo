@@ -67,7 +67,7 @@ export function NewCategoryForm() {
       <input type="hidden" name="intent" value="add-category" />
       <input type="hidden" name="image" value={image} />
       <div className="min-w-0">
-        <p className="text-center text-sm font-semibold text-[#7a1530]">Choose a photo</p>
+        <p className="text-center text-sm font-semibold text-[#0b1f44]">Choose a photo</p>
         <nav
           ref={scroller}
           className="mt-3 flex min-w-0 snap-x snap-proximity gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -83,11 +83,11 @@ export function NewCategoryForm() {
                 onClick={() => pick(photo)}
                 className="flex shrink-0 snap-start flex-col items-center gap-1 bg-transparent"
               >
-                <span className={`block h-14 w-14 overflow-hidden rounded-full border-2 ${on ? "border-[#ffd54a]" : "border-white"}`}>
+                <span className={`block h-14 w-14 overflow-hidden rounded-full border-2 ${on ? "border-[#2f6bff]" : "border-white"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photo.image} alt="" className="h-full w-full object-cover" />
                 </span>
-                <span className={`whitespace-nowrap text-center text-[12px] font-semibold leading-tight ${on ? "text-[#7a1530]" : "text-[#4a3428]"}`}>
+                <span className={`whitespace-nowrap text-center text-[12px] font-semibold leading-tight ${on ? "text-[#0b1f44]" : "text-[#3d4d66]"}`}>
                   {photo.name}
                 </span>
               </button>

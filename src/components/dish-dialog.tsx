@@ -127,13 +127,13 @@ function DishDialogPanel({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto max-h-[min(92vh,46rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-[28px] border border-[#f3e0b8] bg-[#fff6e8] p-5 shadow-[0_16px_40px_rgba(122,21,48,0.18)]"
+      className="m-auto max-h-[min(92vh,46rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] p-5 shadow-[0_16px_40px_rgba(11,31,68,0.18)]"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 id={titleId} className="font-sans text-2xl font-semibold text-[#7a1530]">
+        <h2 id={titleId} className="font-sans text-2xl font-semibold text-[#0b1f44]">
           {title}
         </h2>
         <button type="button" className={quietButton} onClick={onClose}>

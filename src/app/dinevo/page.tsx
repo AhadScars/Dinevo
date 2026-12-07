@@ -104,11 +104,11 @@ export default async function DinevoPage() {
   if (session?.role === "owner") redirect("/owner");
 
   return (
-    <div className="min-h-full bg-[#fff1d2] text-[#2c2118]">
-      <header className="sticky top-0 z-20 border-b border-[#f0d7a8] bg-[#fff1d2]/95 backdrop-blur">
+    <div className="flex min-h-dvh flex-col bg-white text-[#0b1f44]">
+      <header className="sticky top-0 z-20 border-b border-[#e5e7eb] bg-[#ffffff]/95 backdrop-blur">
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-5">
           <Wordmark compact href="/dinevo" mark="" />
-          <HomeNav items={nav} className="hidden items-center gap-6 text-sm font-medium text-[#7a1530] md:flex" />
+          <HomeNav items={nav} className="hidden items-center gap-6 text-sm font-medium text-[#0b1f44] md:flex" />
           <div className="hidden items-center gap-4 md:flex">
             <Link href="/login" className={quietButton}>
               Log in
@@ -123,11 +123,11 @@ export default async function DinevoPage() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:grid-cols-[1.1fr_0.9fr] md:py-20">
         <div>
-          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">A product of Scanora Digital</p>
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">A product of Scanora Digital</p>
           <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
             One QR. Every table. Your menu.
           </h1>
-          <p className="mt-5 max-w-lg text-base leading-7 text-[#5c3a32]">
+          <p className="mt-5 max-w-lg text-base leading-7 text-[#3d4d66]">
             Guests scan, see today’s dishes, and order with the waiter. You change prices from your phone. Try it free for 3 days.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -142,13 +142,13 @@ export default async function DinevoPage() {
         <SampleMenu />
       </section>
 
-      <section id="product" className="scroll-mt-24 border-y border-[#f0d7a8] bg-[#fff6e8]">
+      <section id="product" className="scroll-mt-24 border-y border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto grid max-w-6xl gap-4 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(([number, title, text]) => (
-            <article key={number} className="rounded-2xl border border-[#f3e0b8] bg-white p-5">
-              <p className="text-xs tracking-[0.16em] text-[#8a6a62]">{number}</p>
+            <article key={number} className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+              <p className="text-xs tracking-[0.16em] text-[#5b6b80]">{number}</p>
               <h2 className="mt-2 font-display text-2xl">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{text}</p>
+              <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
             </article>
           ))}
         </div>
@@ -156,17 +156,17 @@ export default async function DinevoPage() {
 
       <section id="how" className="scroll-mt-24">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">How it works</p>
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">How it works</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">From the account to the table.</h2>
           <ol className="mt-10 grid gap-4">
             {steps.map(([title, text], index) => (
-              <li key={title} className="grid gap-3 rounded-2xl border border-[#f3e0b8] bg-[#fff6e8] p-5 sm:grid-cols-[4rem_1fr] sm:items-center">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#7a1530] font-display text-xl text-[#ffd54a]">
+              <li key={title} className="grid gap-3 rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 sm:grid-cols-[4rem_1fr] sm:items-center">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#0b1f44] font-display text-xl text-[#9eb6ff]">
                   {index + 1}
                 </span>
                 <span>
-                  <span className="block text-lg font-semibold text-[#7a1530]">{title}</span>
-                  <span className="mt-1 block max-w-3xl text-sm leading-6 text-[#5c3a32]">{text}</span>
+                  <span className="block text-lg font-semibold text-[#0b1f44]">{title}</span>
+                  <span className="mt-1 block max-w-3xl text-sm leading-6 text-[#3d4d66]">{text}</span>
                 </span>
               </li>
             ))}
@@ -174,12 +174,12 @@ export default async function DinevoPage() {
         </div>
       </section>
 
-      <section id="migration" className="scroll-mt-24 border-t border-[#f0d7a8] bg-[#fff6e8]">
+      <section id="migration" className="scroll-mt-24 border-t border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-20">
           <div>
-            <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Free menu move</p>
+            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Free menu move</p>
             <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">We add your menu for you.</h2>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-[#5c3a32]">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#3d4d66]">
               Already have a menu on paper, in a PDF, or on your phone? Send it to us. We enter your categories, dish names, and prices into Dinevo. This move is free.
             </p>
           </div>
@@ -189,21 +189,21 @@ export default async function DinevoPage() {
               ["We type it in", "Categories, prices, and veg or non-veg marks go into your account."],
               ["You stay in charge", "After that, change a price or hide a dish yourself, any day your plan is active."],
             ].map(([title, text]) => (
-              <li key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-5">
-                <h3 className="font-semibold text-[#7a1530]">{title}</h3>
-                <p className="mt-1 text-sm leading-6 text-[#5c3a32]">{text}</p>
+              <li key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+                <h3 className="font-semibold text-[#0b1f44]">{title}</h3>
+                <p className="mt-1 text-sm leading-6 text-[#3d4d66]">{text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="bg-[#7a1530] text-white">
+      <section className="bg-[#0b1f44] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
           <div>
-            <p className="text-xs tracking-[0.18em] text-[#ffd54a] uppercase">For your guests</p>
+            <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">For your guests</p>
             <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Guests read the menu. The waiter takes the order.</h2>
-            <p className="mt-4 max-w-md text-sm leading-7 text-[#f6d7c8]">
+            <p className="mt-4 max-w-md text-sm leading-7 text-[#c9d4e8]">
               The page shows your name, address, phone, and GSTIN. Guests open one category at a time. Each category has a photo, and each dish has a price. Veg and non-veg are marked in colour.
             </p>
             <ul className="mt-6 grid gap-3 text-sm leading-6">
@@ -218,26 +218,26 @@ export default async function DinevoPage() {
 
       <section id="pricing" className="scroll-mt-24">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Pricing</p>
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Pricing</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Start with 3 free days.</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5c3a32]">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3d4d66]">
             Demo, monthly, and yearly all include the same menu and the same QR. Moving your current menu into Dinevo is free. Pay Scanora Digital when your account is ready. This page does not charge a card.
           </p>
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
             {prices.map((plan) => (
               <article
                 key={plan.name}
-                className={`flex flex-col rounded-[28px] border p-6 ${plan.featured ? "border-[#ffd54a] bg-[#7a1530] text-white" : "border-[#f3e0b8] bg-white"}`}
+                className={`flex flex-col rounded-[28px] border p-6 ${plan.featured ? "border-[#2f6bff] bg-[#0b1f44] text-white" : "border-[#e5e7eb] bg-white"}`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className={`text-lg font-semibold ${plan.featured ? "text-[#ffd54a]" : "text-[#7a1530]"}`}>{plan.name}</h3>
+                  <h3 className={`text-lg font-semibold ${plan.featured ? "text-[#9eb6ff]" : "text-[#0b1f44]"}`}>{plan.name}</h3>
                   {plan.featured ? (
-                    <span className="rounded-full bg-[#ffd54a] px-3 py-1 text-xs font-semibold text-[#6e1228]">Best value</span>
+                    <span className="rounded-full bg-[#2f6bff] px-3 py-1 text-xs font-semibold text-white">Best value</span>
                   ) : null}
                 </div>
                 <p className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">{plan.price}</p>
-                <p className={`mt-1 text-sm ${plan.featured ? "text-[#f6d7c8]" : "text-[#8a6a62]"}`}>{plan.unit}</p>
-                <p className={`mt-4 flex-1 text-sm leading-6 ${plan.featured ? "text-[#f6d7c8]" : "text-[#5c3a32]"}`}>{plan.detail}</p>
+                <p className={`mt-1 text-sm ${plan.featured ? "text-[#c9d4e8]" : "text-[#5b6b80]"}`}>{plan.unit}</p>
+                <p className={`mt-4 flex-1 text-sm leading-6 ${plan.featured ? "text-[#c9d4e8]" : "text-[#3d4d66]"}`}>{plan.detail}</p>
                 <Link href="/talk-to-us" className={`${primaryButton} mt-6`}>
                   Talk to us
                 </Link>
@@ -247,30 +247,30 @@ export default async function DinevoPage() {
         </div>
       </section>
 
-      <section id="owners" className="scroll-mt-24 border-t border-[#f0d7a8]">
+      <section id="owners" className="scroll-mt-24 border-t border-[#e5e7eb]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">For restaurants</p>
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">For restaurants</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Change the menu from your phone.</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5c3a32]">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3d4d66]">
             Sign in with your username. Categories, dishes, the QR, and the restaurant details are on the same account.
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {ownerTools.map(([title, text]) => (
-              <article key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-6">
-                <h3 className="text-lg font-semibold text-[#7a1530]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#5c3a32]">{text}</p>
+              <article key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-6">
+                <h3 className="text-lg font-semibold text-[#0b1f44]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-[#f0d7a8] bg-[#fff6e8]">
+      <section className="border-y border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:py-20">
           <div>
-            <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">Why Dinevo</p>
+            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Why Dinevo</p>
             <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">No app. No cart.</h2>
-            <p className="mt-4 text-sm leading-7 text-[#5c3a32]">
+            <p className="mt-4 text-sm leading-7 text-[#3d4d66]">
               Guests do not download anything. They do not build an order on the page. The menu is on the table, and the waiter writes it down.
             </p>
           </div>
@@ -280,9 +280,9 @@ export default async function DinevoPage() {
               ["Same menu on every table", "Change a price once. The next scan shows the new one."],
               ["Renew without a new print", "The QR stays the same from the free days through the year."],
             ].map(([title, text]) => (
-              <li key={title} className="rounded-2xl border border-[#f3e0b8] bg-white p-5">
-                <h3 className="font-semibold text-[#7a1530]">{title}</h3>
-                <p className="mt-1 text-sm leading-6 text-[#5c3a32]">{text}</p>
+              <li key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+                <h3 className="font-semibold text-[#0b1f44]">{title}</h3>
+                <p className="mt-1 text-sm leading-6 text-[#3d4d66]">{text}</p>
               </li>
             ))}
           </ul>
@@ -291,7 +291,7 @@ export default async function DinevoPage() {
 
       <section id="questions" className="scroll-mt-24">
         <div className="mx-auto max-w-3xl px-5 py-16 md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#8a6a62] uppercase">FAQ</p>
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">FAQ</p>
           <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Common questions</h2>
           <div className="mt-8">
             <FaqList items={questions} />
@@ -300,9 +300,9 @@ export default async function DinevoPage() {
       </section>
 
       <section className="px-5 pb-16">
-        <div className="mx-auto max-w-6xl rounded-[28px] bg-[#7a1530] px-6 py-12 text-center text-white md:px-12">
+        <div className="mx-auto max-w-6xl rounded-[28px] bg-[#0b1f44] px-6 py-12 text-center text-white md:px-12">
           <h2 className="font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Put one QR on your tables.</h2>
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#f6d7c8]">
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#c9d4e8]">
             The first 3 days are free. We open the account, you print the QR, and guests order with the waiter.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -316,16 +316,16 @@ export default async function DinevoPage() {
         </div>
       </section>
 
-      <footer className="border-t border-[#f0d7a8]">
+      <footer className="bg-[#0b1f44] text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-[family-name:var(--font-menu)] text-3xl text-[#7a1530]">Dinevo</p>
-            <p className="mt-1 text-sm text-[#5c3a32]">Dinevo by Scanora Digital</p>
-            <Link href="/" className="mt-2 inline-block text-sm font-medium text-[#7a1530]">
+            <p className="font-[family-name:var(--font-menu)] text-3xl">Dinevo</p>
+            <p className="mt-1 text-sm text-[#c9d4e8]">Dinevo by Scanora Digital</p>
+            <Link href="/" className="mt-2 inline-block text-sm font-medium text-white">
               Scanora Digital
             </Link>
           </div>
-          <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
+          <div className="flex gap-4 text-sm font-medium text-white">
             <Link href="/login">Log in</Link>
             <Link href="/talk-to-us">Talk to us</Link>
           </div>
@@ -337,20 +337,20 @@ export default async function DinevoPage() {
 
 function SampleMenu() {
   return (
-    <aside className="mx-auto w-full max-w-sm overflow-hidden rounded-[28px] border border-[#f3e0b8] bg-[#fff6e8] text-[#2c2118] shadow-[0_16px_40px_rgba(122,21,48,0.16)]">
-      <div className="bg-[#7a1530] px-6 pt-7 pb-6 text-center text-white">
-        <p className="text-[11px] tracking-[0.16em] text-[#ffd54a] uppercase">Preview</p>
+    <aside className="mx-auto w-full max-w-sm overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] text-[#0b1f44] shadow-[0_16px_40px_rgba(11,31,68,0.16)]">
+      <div className="bg-[#0b1f44] px-6 pt-7 pb-6 text-center text-white">
+        <p className="text-[11px] tracking-[0.16em] text-[#9eb6ff] uppercase">Preview</p>
         <p className="mt-2 font-[family-name:var(--font-menu)] text-4xl leading-none">The Tandoor Room</p>
         <p className="mt-3 text-sm">MG Road · 98765 00000</p>
       </div>
       <svg viewBox="0 0 360 40" preserveAspectRatio="none" className="block h-8 w-full" aria-hidden>
-        <path fill="#7a1530" d="M0 0H360V8C270 0 90 0 0 8Z" />
-        <path fill="#ffd54a" d="M0 8C90 0 270 0 360 8V22C270 10 90 10 0 22Z" />
-        <path fill="#fff6e8" d="M0 22C90 10 270 10 360 22V40H0Z" />
+        <path fill="#0b1f44" d="M0 0H360V8C270 0 90 0 0 8Z" />
+        <path fill="#2f6bff" d="M0 8C90 0 270 0 360 8V22C270 10 90 10 0 22Z" />
+        <path fill="#f4f7ff" d="M0 22C90 10 270 10 360 22V40H0Z" />
       </svg>
       <div className="px-5 pb-5">
-        <p className="text-center font-[family-name:var(--font-menu)] text-3xl text-[#7a1530]">Our Menu</p>
-        <p className="text-center text-sm text-[#8a6a62]">Fresh. Tasty. Served hot.</p>
+        <p className="text-center font-[family-name:var(--font-menu)] text-3xl text-[#0b1f44]">Our Menu</p>
+        <p className="text-center text-sm text-[#5b6b80]">Fresh. Tasty. Served hot.</p>
         <div className="mt-4 flex justify-between gap-2">
           {sampleChips.map(([src, name]) => (
             <div key={name} className="w-16 text-center">
@@ -364,7 +364,7 @@ function SampleMenu() {
           <SampleDish name="Paneer Tikka" price="₹220" veg />
           <SampleDish name="Butter Chicken" price="₹320" veg={false} />
         </ul>
-        <p className="mt-4 text-center text-xs leading-5 text-[#8a6a62]">
+        <p className="mt-4 text-center text-xs leading-5 text-[#5b6b80]">
           Please tell your waiter what you would like. Orders are not placed from this page.
         </p>
       </div>
@@ -386,7 +386,7 @@ function SampleDish({ name, price, veg }: { name: string; price: string; veg: bo
         </span>
         {name}
       </span>
-      <span className="rounded-full bg-[#ffd54a] px-3 py-1 font-display text-sm font-bold text-[#6e1228]">{price}</span>
+      <span className="rounded-full bg-[#2f6bff] px-3 py-1 font-display text-sm font-bold text-white">{price}</span>
     </li>
   );
 }

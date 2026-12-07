@@ -57,7 +57,7 @@ export function HomeNav({ items, className, tone = "paper" }: { items: Item[]; c
             key={item.href}
             href={item.href}
             aria-current={current ? "page" : undefined}
-            className={`shrink-0 ${tone === "home" ? "hover:text-[#2f6bff]" : "hover:text-[#6e1228]"} ${current ? (tone === "home" ? "underline decoration-[#2f6bff] decoration-2 underline-offset-8" : "underline decoration-[#ffd54a] decoration-2 underline-offset-8") : ""}`}
+            className={`shrink-0 ${tone === "home" ? "hover:text-[#2f6bff]" : "hover:text-[#2f6bff]"} ${current ? (tone === "home" ? "underline decoration-[#2f6bff] decoration-2 underline-offset-8" : "underline decoration-[#2f6bff] decoration-2 underline-offset-8") : ""}`}
             onClick={(event) => go(event, item.href)}
           >
             {item.label}
@@ -93,9 +93,9 @@ export function PhoneMenu({
     : quietButton;
   const menuPanel = home
     ? "border-[#e5e7eb] bg-white text-[#0b1f44] shadow-[0_16px_32px_rgba(11,31,68,0.08)]"
-    : "border-[#f0d7a8] bg-[#fff1d2] shadow-[0_16px_32px_rgba(122,21,48,0.08)]";
-  const menuLink = home ? "border-[#e5e7eb] text-[#0b1f44]" : "border-[#f0d7a8] text-[#7a1530]";
-  const menuCurrent = home ? "bg-[#f4f7ff]" : "bg-[#fff6e8]";
+    : "border-[#e5e7eb] bg-[#ffffff] shadow-[0_16px_32px_rgba(11,31,68,0.08)]";
+  const menuLink = home ? "border-[#e5e7eb] text-[#0b1f44]" : "border-[#e5e7eb] text-[#0b1f44]";
+  const menuCurrent = home ? "bg-[#f4f7ff]" : "bg-[#f4f7ff]";
   const menuPrimary = home
     ? "inline-flex items-center justify-center rounded-full bg-[#2f6bff] px-4 py-2 text-sm font-semibold text-white"
     : primaryButton;

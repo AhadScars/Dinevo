@@ -40,7 +40,7 @@ export function OwnerMenuBoard({
     <div className="grid gap-4">
       {categories.length > 1 ? (
         <nav
-          className="sticky top-0 z-10 flex flex-wrap justify-center gap-2 bg-[#fff1d2] py-2"
+          className="sticky top-0 z-10 flex flex-wrap justify-center gap-2 bg-[#ffffff] py-2"
           style={{ overflowX: "clip", overflowAnchor: "none" }}
         >
           {categories.map((category) => {
@@ -52,7 +52,7 @@ export function OwnerMenuBoard({
                 aria-pressed={on}
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => setActive(category.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap ${on ? "bg-[#ffd54a] text-[#6e1228]" : "bg-white text-[#4a3428]"}`}
+                className={`rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap ${on ? "bg-[#2f6bff] text-white" : "bg-white text-[#3d4d66]"}`}
               >
                 {category.name}
               </button>
@@ -64,9 +64,9 @@ export function OwnerMenuBoard({
         <div className="flex flex-col items-center gap-3 text-center">
           {current.image?.startsWith("/categories/") ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={current.image} alt="" className="h-16 w-16 rounded-full border-2 border-[#ffd54a] object-cover" />
+            <img src={current.image} alt="" className="h-16 w-16 rounded-full border-2 border-[#2f6bff] object-cover" />
           ) : null}
-          <h2 className="text-lg font-semibold text-[#7a1530]">{current.name}</h2>
+          <h2 className="text-lg font-semibold text-[#0b1f44]">{current.name}</h2>
         </div>
         <ul className="mt-4 grid gap-2">
           {dishes.map((item) => (
@@ -74,7 +74,7 @@ export function OwnerMenuBoard({
               <div className="flex flex-nowrap items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   <DietTag diet={item.diet} />
-                  <p className={`min-w-0 text-sm font-semibold leading-tight ${item.available ? "text-[#2c2118]" : "text-muted line-through"}`}>{item.name}</p>
+                  <p className={`min-w-0 text-sm font-semibold leading-tight ${item.available ? "text-[#0b1f44]" : "text-muted line-through"}`}>{item.name}</p>
                 </div>
                 <PortionPrice name={item.name} pricePaise={item.pricePaise} portions={item.portions} priceClassName="font-sans" />
               </div>

@@ -54,7 +54,7 @@ export function SubmitButton({
     variant === "danger"
       ? "inline-flex items-center justify-center rounded-full border border-[#f0d0cc] bg-white px-3 py-1.5 text-sm font-medium text-nonveg disabled:opacity-60"
       : variant === "quiet"
-        ? "inline-flex items-center justify-center rounded-full border border-[#f0d7a8] bg-white px-3 py-1.5 text-sm font-medium text-[#7a1530] disabled:opacity-60"
+        ? "inline-flex items-center justify-center rounded-full border border-[#2f6bff] bg-white px-3 py-1.5 text-sm font-medium text-[#0b1f44] hover:bg-[#f4f7ff] disabled:opacity-60"
         : primaryButton;
   return (
     <button type="submit" name={name} value={value} disabled={pending} className={`${variantClass} ${className}`}>

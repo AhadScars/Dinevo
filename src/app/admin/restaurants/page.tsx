@@ -36,7 +36,7 @@ export default async function RestaurantsPage(props: { searchParams: Promise<{ s
             <Link
               key={item.label}
               href={href}
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${on ? "bg-[#ffd54a] text-[#6e1228]" : "bg-white text-[#4a3428]"}`}
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${on ? "bg-[#2f6bff] text-white" : "bg-white text-[#3d4d66]"}`}
             >
               {item.label}
             </Link>
@@ -46,9 +46,9 @@ export default async function RestaurantsPage(props: { searchParams: Promise<{ s
       {rows.length === 0 ? (
         <p className="mt-8 text-sm text-muted">No restaurants in this list.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-[#f0dcc0] overflow-hidden rounded-2xl border border-[#f3e0b8] bg-[#fff6e8] shadow-[0_8px_18px_rgba(122,21,48,0.06)]">
+        <ul className="mt-6 divide-y divide-[#e5e7eb] overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
           {rows.map((restaurant) => (
-            <li key={restaurant.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#fff1d2]">
+            <li key={restaurant.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#ffffff]">
               <div>
                 <Link href={`/admin/restaurants/${restaurant.id}`} className="font-medium hover:text-olive">
                   {restaurant.name}

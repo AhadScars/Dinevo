@@ -8,7 +8,7 @@ export function FaqList({
   tone?: "list" | "cards";
 }) {
   return (
-    <div className={tone === "cards" ? "space-y-3" : "divide-y divide-[#f0d7a8] border-y border-[#f0d7a8]"}>
+    <div className={tone === "cards" ? "space-y-3" : "divide-y divide-[#e5e7eb] border-y border-[#e5e7eb]"}>
       {items.map((item) => (
         <details
           key={item.question}
@@ -18,7 +18,7 @@ export function FaqList({
               : "group py-4"
           }
         >
-          <summary className={`cursor-pointer list-none font-semibold [&::-webkit-details-marker]:hidden ${tone === "cards" ? "text-[#0b1f44]" : "text-[#7a1530]"}`}>
+          <summary className={`cursor-pointer list-none font-semibold [&::-webkit-details-marker]:hidden ${tone === "cards" ? "text-[#0b1f44]" : "text-[#0b1f44]"}`}>
             <span className="flex items-center justify-between gap-4">
               {item.question}
               <span className="inline-block text-xl leading-none transition-transform duration-300 ease-out group-open:rotate-45 motion-reduce:transition-none" aria-hidden>
@@ -28,7 +28,7 @@ export function FaqList({
           </summary>
           <div className="faq-panel">
             <div>
-              <div className={`pt-3 text-sm leading-6 ${tone === "cards" ? "text-[#3d4d66]" : "text-[#5c3a32]"}`}>{item.answer}</div>
+              <div className={`pt-3 text-sm leading-6 ${tone === "cards" ? "text-[#3d4d66]" : "text-[#3d4d66]"}`}>{item.answer}</div>
             </div>
           </div>
         </details>

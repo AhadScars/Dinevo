@@ -64,17 +64,17 @@ export default async function AdminHomePage() {
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {stats.map((stat) => (
           <Link key={stat.key} href={stat.href} className="group block h-full">
-            <Card tone="menu" className="h-full transition-shadow group-hover:shadow-[0_12px_28px_rgba(122,21,48,0.12)]">
+            <Card tone="menu" className="h-full transition-shadow group-hover:shadow-[0_12px_28px_rgba(11,31,68,0.12)]">
               <PosterCardHead title={stat.label} />
-              <p className="font-sans text-4xl font-semibold text-[#7a1530] tabular-nums">{counts[stat.key]}</p>
-              <p className="mt-2 text-xs text-[#8a6a62]">{stat.hint}</p>
+              <p className="font-sans text-4xl font-semibold text-[#0b1f44] tabular-nums">{counts[stat.key]}</p>
+              <p className="mt-2 text-xs text-[#5b6b80]">{stat.hint}</p>
             </Card>
           </Link>
         ))}
       </div>
 
       <div className="grid gap-3">
-        <h2 className="font-sans text-xl font-semibold text-[#7a1530]">Needs attention</h2>
+        <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Needs attention</h2>
         <div className="grid gap-4 lg:grid-cols-3">
           <AttentionList
             title="Pending"
@@ -108,7 +108,7 @@ export default async function AdminHomePage() {
 
       <Card tone="menu">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-sans text-xl font-semibold text-[#7a1530]">Plans</h2>
+          <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Plans</h2>
           <Link href="/admin/plans" className="text-sm text-olive">
             Edit
           </Link>
@@ -122,7 +122,7 @@ export default async function AdminHomePage() {
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="font-medium">{plan.name}</p>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${plan.active ? "bg-[#ffd54a] text-[#6e1228]" : "bg-[#fff1d2] text-[#8a6a62]"}`}
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${plan.active ? "bg-[#2f6bff] text-white" : "bg-[#ffffff] text-[#5b6b80]"}`}
                   >
                     {plan.active ? "On" : "Off"}
                   </span>
@@ -139,7 +139,7 @@ export default async function AdminHomePage() {
 
       <Card tone="menu">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-sans text-xl font-semibold text-[#7a1530]">Restaurants</h2>
+          <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Restaurants</h2>
           <Link href="/admin/restaurants" className="text-sm text-olive">
             View all
           </Link>
@@ -150,7 +150,7 @@ export default async function AdminHomePage() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="text-xs tracking-wide text-muted uppercase">
-                <tr className="border-b border-line bg-[#fff1d2] text-[#7a1530]">
+                <tr className="border-b border-line bg-[#ffffff] text-[#0b1f44]">
                   <th className="py-2 pr-3 font-medium">Restaurant</th>
                   <th className="py-2 pr-3 font-medium">Owner</th>
                   <th className="py-2 pr-3 font-medium">City</th>
@@ -160,7 +160,7 @@ export default async function AdminHomePage() {
               </thead>
               <tbody>
                 {recent.map((restaurant) => (
-                  <tr key={restaurant.id} className="border-b border-line transition-colors last:border-0 hover:bg-[#fff6e8]">
+                  <tr key={restaurant.id} className="border-b border-line transition-colors last:border-0 hover:bg-[#f4f7ff]">
                     <td className="py-3 pr-3">
                       <Link href={`/admin/restaurants/${restaurant.id}`} className="font-medium hover:text-olive">
                         {restaurant.name}

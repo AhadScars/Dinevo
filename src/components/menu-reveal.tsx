@@ -17,7 +17,7 @@ export function MenuReveal({ children }: { children: React.ReactNode }) {
         <p className="font-display text-5xl text-ink">Dinevo</p>
         <p className="mt-3 text-sm text-muted">Opening the menu</p>
         <div className="mt-6 h-px w-28 overflow-hidden bg-line">
-          <div className="h-px w-1/2 bg-[#1f6b4a]" style={{ animation: "dinevo-load 0.9s ease-in-out infinite" }} />
+          <div className="h-px w-1/2 bg-[#2f6bff]" style={{ animation: "dinevo-load 0.9s ease-in-out infinite" }} />
         </div>
       </div>
       <div className="sheet">{children}</div>

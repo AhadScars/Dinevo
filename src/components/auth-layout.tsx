@@ -11,11 +11,11 @@ export function AuthLayout({
 }) {
   return (
     <div className="min-h-full lg:grid lg:grid-cols-[minmax(300px,420px)_1fr]">
-      <aside className="flex flex-col bg-[#141413] px-8 py-10 text-[#f4f3f0]">
+      <aside className="flex flex-col bg-[#0b1f44] px-8 py-10 text-white">
         <p className="font-display text-4xl">Dinevo</p>
-        <p className="mt-1 text-sm text-[#a39e96]">Scanora Digital</p>
+        <p className="mt-1 text-sm text-[#c9d4e8]">Scanora Digital</p>
         <p className="mt-10 max-w-xs text-xl leading-snug">A QR on the table. The menu on the phone. The order with the waiter.</p>
-        <ul className="mt-6 space-y-2 text-sm text-[#c8c4bc] lg:mt-auto">
+        <ul className="mt-6 space-y-2 text-sm text-[#c9d4e8] lg:mt-auto">
           <li>Scanora opens every new restaurant account.</li>
           <li>One QR for the restaurant. Print it on every table.</li>
           <li>Guests do not place orders from the menu.</li>

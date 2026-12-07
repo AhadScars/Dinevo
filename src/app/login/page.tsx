@@ -23,24 +23,24 @@ export default async function LoginPage() {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)]">
-      <aside className="flex flex-col bg-[#141413] text-[#f4f3f0]">
+      <aside className="flex flex-col bg-[#0b1f44] text-white">
         <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 py-8 lg:px-14 lg:py-12">
           <Wordmark href="/" light mark="" />
           <div className="mt-14 hidden lg:block">
             <h2 className="max-w-md font-display text-5xl leading-[1.05] tracking-tight">
               Your menu, on one QR.
             </h2>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-[#a39e96]">
+            <p className="mt-5 max-w-sm text-sm leading-6 text-[#c9d4e8]">
               You keep the dishes up to date. Guests scan and tell the waiter. They do not order on this page.
             </p>
           </div>
-          <ol className="mt-auto hidden max-w-sm divide-y divide-[#2e2d2a] border-t border-[#2e2d2a] lg:block">
+          <ol className="mt-auto hidden max-w-sm divide-y divide-white/15 border-t border-white/15 lg:block">
             {steps.map(([number, title, text]) => (
               <li key={number} className="grid grid-cols-[2.5rem_1fr] gap-3 py-4">
-                <span className="text-xs tracking-[0.14em] text-[#a39e96]">{number}</span>
+                <span className="text-xs tracking-[0.14em] text-[#c9d4e8]">{number}</span>
                 <span>
                   <span className="block text-sm font-medium">{title}</span>
-                  <span className="mt-1 block text-sm leading-6 text-[#a39e96]">{text}</span>
+                  <span className="mt-1 block text-sm leading-6 text-[#c9d4e8]">{text}</span>
                 </span>
               </li>
             ))}
@@ -56,7 +56,7 @@ export default async function LoginPage() {
             Use the username and password Scanora gave you.
           </p>
 
-          <div className="mt-8 rounded-lg border border-line bg-card p-6 shadow-[0_8px_24px_rgba(28,27,25,0.06)]">
+          <div className="mt-8 rounded-lg border border-line bg-card p-6 shadow-[0_8px_24px_rgba(11,31,68,0.06)]">
             <ActionForm action={loginAction} className="grid gap-4">
               <Field label="Username" name="username" autoComplete="username" required autoFocus />
               <Field label="Password" name="password" type="password" autoComplete="current-password" required />

@@ -21,12 +21,12 @@ export default async function CategoriesPage() {
       {message ? <Notice tone="warn">{message}</Notice> : null}
       {open ? (
         <Card tone="menu" className="w-full min-w-0">
-          <h2 className="text-center text-lg font-semibold text-[#7a1530]">New category</h2>
+          <h2 className="text-center text-lg font-semibold text-[#0b1f44]">New category</h2>
           <NewCategoryForm />
         </Card>
       ) : null}
       <Card tone="menu" className="w-full min-w-0">
-        <h2 className="text-center text-lg font-semibold text-[#7a1530]">Saved categories</h2>
+        <h2 className="text-center text-lg font-semibold text-[#0b1f44]">Saved categories</h2>
         <div className="mt-4">
           <CategoryBoard
             open={open}
