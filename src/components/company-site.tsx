@@ -37,37 +37,25 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
       </header>
       {children}
       <footer className="border-t border-[#f0d7a8]">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <p className="font-[family-name:var(--font-menu)] text-3xl text-[#7a1530]">Scanora</p>
-            <p className="mt-2 text-sm leading-6 text-[#5c3a32]">Scanora Digital. Where Scanner Meets Technology.</p>
-          </div>
-          <div>
-            <p className="text-xs tracking-[0.16em] text-[#8a6a62] uppercase">Company</p>
-            <div className="mt-3 grid gap-2 text-sm font-medium text-[#7a1530]">
-              <Link href="/who-we-are">Who we are</Link>
-              <Link href="/vision">Vision</Link>
-              <Link href="/products">Our products</Link>
+        <div className="mx-auto max-w-6xl px-5 py-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-[family-name:var(--font-menu)] text-3xl text-[#7a1530]">Scanora</p>
+              <p className="mt-1 text-sm text-[#5c3a32]">Scanora Digital. Where Scanner Meets Technology.</p>
             </div>
-          </div>
-          <div>
-            <p className="text-xs tracking-[0.16em] text-[#8a6a62] uppercase">Support</p>
-            <div className="mt-3 grid gap-2 text-sm font-medium text-[#7a1530]">
-              <Link href="/faq">FAQ</Link>
+            <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
+              <Link href="/products">Our products</Link>
               <Link href="/contact">Contact us</Link>
             </div>
           </div>
-          <div>
-            <p className="text-xs tracking-[0.16em] text-[#8a6a62] uppercase">Call</p>
-            <div className="mt-3 grid gap-2 text-sm font-semibold text-[#7a1530]">
-              <a href="tel:+919140980834">+91 91409 80834</a>
-              <a href="tel:+919335536438">+91 93355 36438</a>
-            </div>
-          </div>
+          <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#f0d7a8] pt-5 text-sm font-medium text-[#7a1530]">
+            {companyPages.map((page) => (
+              <Link key={page.href} href={page.href}>
+                {page.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-        <p className="border-t border-[#f0d7a8] px-5 py-5 text-center text-sm text-[#5c3a32]">
-          Scanora Digital is an Indian company.
-        </p>
       </footer>
     </div>
   );
