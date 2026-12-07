@@ -57,24 +57,32 @@ function dietOf(value: FormDataEntryValue | null): Diet | null {
   return null;
 }
 
-const PORTION_ROWS = 3;
+const MAX_SERVING_SIZES = 20;
 
 function portionsFrom(formData: FormData): { portions: Portion[] } | { error: string } {
+  const indexes = new Set<number>();
+  for (const key of formData.keys()) {
+    const match = /^portionLabel(\d+)$/.exec(key);
+    if (match) indexes.add(Number(match[1]));
+  }
   const portions: Portion[] = [];
   const seen = new Set<string>();
-  for (let index = 0; index < PORTION_ROWS; index += 1) {
+  for (const index of [...indexes].sort((left, right) => left - right)) {
     const label = clip(formData.get(`portionLabel${index}`), 20);
     const priceRaw = String(formData.get(`portionPrice${index}`) ?? "").trim();
     if (!label && !priceRaw) continue;
+    if (portions.length >= MAX_SERVING_SIZES) {
+      return { error: "You can add up to 20 serving sizes." };
+    }
     if (!label || !priceRaw) {
-      return { error: "Enter both a name and a price for each portion, or leave the row blank." };
+      return { error: "Enter both a name and a price for each serving size, or leave the row blank." };
     }
     const key = label.toLowerCase();
-    if (seen.has(key)) return { error: "Each portion needs a different name." };
+    if (seen.has(key)) return { error: "Each serving size needs a different name." };
     seen.add(key);
     const pricePaise = rupeeToPaise(priceRaw);
     if (pricePaise === null) {
-      return { error: "Enter the portion price in rupees, for example 120 or 99.50." };
+      return { error: "Enter the serving size price in rupees, for example 120 or 99.50." };
     }
     portions.push({ label, pricePaise });
   }

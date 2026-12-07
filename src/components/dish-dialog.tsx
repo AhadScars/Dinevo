@@ -150,9 +150,9 @@ function DishDialogPanel({
           name="price"
           defaultValue={item ? paiseToInput(item.pricePaise) : ""}
           required
-          hint="Shown when every portion row is blank. For example 120 or 99.50."
+          hint="Shown when no serving size is added. For example 120 or 99.50."
         />
-        <PortionRows portions={item?.portions ?? []} />
+        <ServingSizeRows portions={item?.portions ?? []} />
         <TextArea
           label="Description"
           name="description"
@@ -188,39 +188,79 @@ function DishDialogPanel({
   );
 }
 
-const portionControl =
+const servingControl =
   "w-full rounded-lg border border-line bg-card px-3 py-2.5 text-[15px] text-ink outline-none focus:border-olive";
 
-function PortionRows({ portions }: { portions: Portion[] }) {
-  const examples = ["Full", "Half", "Quarter"];
+const MAX_SERVING_SIZES = 20;
+
+function ServingSizeRows({ portions }: { portions: Portion[] }) {
+  const nextKey = useRef(portions.length);
+  const [rows, setRows] = useState(() =>
+    portions.map((portion, index) => ({
+      key: `saved-${index}`,
+      label: portion.label,
+      price: paiseToInput(portion.pricePaise),
+    })),
+  );
+
+  function update(key: string, patch: { label?: string; price?: string }) {
+    setRows((current) => current.map((row) => (row.key === key ? { ...row, ...patch } : row)));
+  }
+
+  function add() {
+    if (rows.length >= MAX_SERVING_SIZES) return;
+    const key = `new-${nextKey.current}`;
+    nextKey.current += 1;
+    setRows((current) => [...current, { key, label: "", price: "" }]);
+  }
+
   return (
     <fieldset className="grid gap-2">
-      <legend className="text-sm">Portions</legend>
+      <legend className="text-sm font-semibold">Choose Serving Size</legend>
       <p className="text-xs text-muted">
-        Optional. Type your own names. Full, Half, and Quarter are only examples. Leave a row blank to skip it.
+        Optional. Add one only when this dish has more than one price. Each size needs a name and a price.
       </p>
-      {examples.map((example, index) => (
-        <div key={example} className="grid grid-cols-[minmax(0,1fr)_7.5rem] gap-2">
+      {rows.map((row, index) => (
+        <div key={row.key} className="grid gap-2 rounded-2xl bg-white p-2">
           <input
-            className={portionControl}
+            className={servingControl}
             name={`portionLabel${index}`}
-            placeholder={example}
-            defaultValue={portions[index]?.label ?? ""}
+            value={row.label}
+            placeholder="Name"
             maxLength={20}
             autoComplete="off"
-            aria-label={`Portion ${index + 1} name`}
+            aria-label={`Serving size ${index + 1} name`}
+            onChange={(event) => update(row.key, { label: event.target.value })}
           />
-          <input
-            className={portionControl}
-            name={`portionPrice${index}`}
-            placeholder="Price"
-            inputMode="decimal"
-            defaultValue={portions[index] ? paiseToInput(portions[index].pricePaise) : ""}
-            autoComplete="off"
-            aria-label={`Portion ${index + 1} price`}
-          />
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+            <input
+              className={servingControl}
+              name={`portionPrice${index}`}
+              value={row.price}
+              placeholder="Price"
+              inputMode="decimal"
+              autoComplete="off"
+              aria-label={`Serving size ${index + 1} price`}
+              onChange={(event) => update(row.key, { price: event.target.value })}
+            />
+            <button
+              type="button"
+              className={quietButton}
+              aria-label={`Remove serving size ${index + 1}`}
+              onClick={() => setRows((current) => current.filter((item) => item.key !== row.key))}
+            >
+              Remove
+            </button>
+          </div>
         </div>
       ))}
+      {rows.length < MAX_SERVING_SIZES ? (
+        <button type="button" className={`${quietButton} justify-self-start`} onClick={add}>
+          Add serving size
+        </button>
+      ) : (
+        <p className="text-xs text-muted">You can add up to 20 serving sizes.</p>
+      )}
     </fieldset>
   );
 }
