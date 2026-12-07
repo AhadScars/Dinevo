@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HomeNav, PhoneMenu } from "@/components/home-nav";
 import { Wordmark } from "@/components/ui";
+import { getSession } from "@/lib/session";
 
 export type CompanyPage = { href: string; label: string; blurb: string };
 
@@ -27,13 +28,15 @@ export const modernQuiet =
 export const modernLink =
   "font-semibold text-[#0b1f44] underline decoration-[#2f6bff] underline-offset-4";
 
-export function CompanyFrame({ children }: { children: React.ReactNode }) {
+export async function CompanyFrame({ children }: { children: React.ReactNode }) {
+  const session = await getSession();
+  const home = session?.role === "admin" ? "/admin" : session?.role === "owner" ? "/owner" : "/";
   return (
     <div className="flex min-h-dvh flex-col bg-white text-[#0b1f44]">
       <style>{`html{background:#ffffff}`}</style>
       <header className="sticky top-0 z-20 border-b border-[#e5e7eb] bg-white">
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 lg:px-5">
-          <Wordmark inline name="Scanora" mark="Digital" colors={{ name: "text-[#0b1f44]", mark: "text-[#5b6b80]" }} />
+          <Wordmark href={home} inline name="Scanora" mark="Digital" colors={{ name: "text-[#0b1f44]", mark: "text-[#5b6b80]" }} />
           <HomeNav
             items={companyNav}
             tone="home"

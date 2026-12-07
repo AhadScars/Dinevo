@@ -21,7 +21,7 @@ export function ConsoleShell({
         <MobileConsoleMenu area={area} links={links} account={account} logoutAction={logoutAction} />
         <div className="hidden md:flex md:h-full md:flex-col">
           <div className="px-5 pt-6">
-            <Wordmark light plain />
+            <Wordmark href={area === "Restaurant" ? "/owner" : "/admin"} light plain />
             <p className="mt-1 text-[11px] tracking-[0.16em] text-[#9eb6ff] uppercase">{area}</p>
           </div>
           <svg viewBox="0 0 360 36" preserveAspectRatio="none" className="mt-3 h-7 w-full" aria-hidden>
