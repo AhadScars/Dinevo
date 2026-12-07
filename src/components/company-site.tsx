@@ -13,10 +13,10 @@ export const companyPages: CompanyPage[] = [
   { href: "/for-restaurants", label: "For restaurants", blurb: "One QR, your prices, and a free move of your menu." },
   { href: "/for-guests", label: "For guests", blurb: "You scanned a restaurant's menu. Ask the waiter." },
   { href: "/faq", label: "FAQ", blurb: "Company questions. Product questions stay on the Dinevo page." },
-  { href: "/talk-to-us", label: "Talk to us", blurb: "Scanora opens new accounts. Guests talk to the restaurant." },
+  { href: "/contact", label: "Contact us", blurb: "Scanora opens new accounts. Guests talk to the restaurant." },
 ];
 
-const headerHrefs = ["/who-we-are", "/vision", "/products", "/faq", "/talk-to-us"];
+const headerHrefs = ["/who-we-are", "/vision", "/products", "/faq"];
 
 export const companyNav = headerHrefs.map((href) => {
   const page = companyPages.find((item) => item.href === href);
@@ -32,11 +32,11 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
           <Wordmark inline name="Scanora" mark="Digital" />
           <HomeNav items={companyNav} className="hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-[#7a1530] lg:flex" />
           <div className="hidden gap-2 lg:flex">
-            <Link href="/dinevo" className={primaryButton}>
-              Dinevo
+            <Link href="/contact" className={primaryButton}>
+              Contact us
             </Link>
           </div>
-          <PhoneMenu items={companyPages} startHref="/dinevo" startLabel="Dinevo" until="lg" login={false} />
+          <PhoneMenu items={companyPages} startHref="/contact" startLabel="Contact us" until="lg" login={false} />
         </div>
       </header>
       {children}
@@ -49,7 +49,7 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
             </div>
             <div className="flex gap-4 text-sm font-medium text-[#7a1530]">
               <Link href="/dinevo">Dinevo</Link>
-              <Link href="/talk-to-us">Talk to us</Link>
+              <Link href="/contact">Contact us</Link>
             </div>
           </div>
           <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#f0d7a8] pt-5 text-sm font-medium text-[#7a1530]">
