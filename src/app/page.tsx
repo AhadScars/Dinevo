@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CompanyFrame, modernPrimary, modernQuiet } from "@/components/company-site";
 import { readEnv } from "@/lib/env";
-import { getSession } from "@/lib/session";
 
 export const metadata = {
   title: { absolute: "Scanora Digital" },
@@ -12,9 +11,6 @@ export const metadata = {
 export default async function HomePage() {
   const env = readEnv();
   if (!env.ok) redirect("/setup");
-  const session = await getSession();
-  if (session?.role === "admin") redirect("/admin");
-  if (session?.role === "owner") redirect("/owner");
 
   return (
     <CompanyFrame>
