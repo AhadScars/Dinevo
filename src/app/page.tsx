@@ -40,7 +40,13 @@ export default async function HomePage() {
 
   return (
     <CompanyFrame>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
+      <section className="relative overflow-hidden">
+        <div className="hero-scan" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
         <div>
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Scanora Digital</p>
           <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-5xl md:text-6xl">
@@ -67,6 +73,7 @@ export default async function HomePage() {
             <li>This website stays the company.</li>
           </ul>
         </aside>
+        </div>
       </section>
 
       <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
