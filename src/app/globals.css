@@ -253,9 +253,36 @@ details[open] .faq-panel {
   }
 }
 
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  animation: hero-word-in 0.65s ease forwards;
+}
+
+.hero-word-late {
+  animation-delay: 0.55s;
+}
+
+@keyframes hero-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-scan {
     display: none;
+  }
+
+  .hero-word {
+    opacity: 1;
+    animation: none;
+    transform: none;
   }
 }
 

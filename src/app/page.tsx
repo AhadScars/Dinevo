@@ -50,7 +50,7 @@ export default async function HomePage() {
         <div>
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Scanora Digital</p>
           <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-5xl md:text-6xl">
-            Where Scanner Meets Technology
+            Where Scanner <span className="hero-word">Meets</span> <span className="hero-word hero-word-late">Technology</span>
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[#3d4d66]">
             Scanora Digital is the parent company. We make products that open when someone scans a code. Dinevo, a QR menu for restaurants, is the one you can use today.
