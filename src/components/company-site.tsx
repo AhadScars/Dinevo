@@ -54,6 +54,10 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
             <div>
               <p className="font-[family-name:var(--font-menu)] text-3xl">Scanora</p>
               <p className="mt-1 text-sm text-[#c9d4e8]">Scanora Digital. Where Scanner Meets Technology.</p>
+              <div className="mt-3 flex flex-col gap-1 text-sm font-medium text-[#d5e2f5]">
+                <a href="tel:+919140980834">+91 91409 80834</a>
+                <a href="tel:+919335536438">+91 93355 36438</a>
+              </div>
             </div>
             <div className="flex gap-4 text-sm font-medium text-white">
               <Link href="/products">Our products</Link>

@@ -13,11 +13,11 @@ export default function WhoWeArePage() {
         <CompanyIntro
           kicker="Who we are"
           title="Scanora Digital"
-          lede="Scanora Digital is the parent company. This website is the company, not a product."
+          lede="Scanora Digital is the parent company. This website is the company. The homepage introduces what you can use, and Our products lists it."
         />
         <div className="mt-10 space-y-6 text-base leading-7 text-[#3d4d66]">
           <p>
-            Products are listed on Our products. Each one has its own page. We do not describe a product on the company pages, and we do not announce one before people can use it.
+            Each product has its own page for the price, the login, and how it works. We do not announce one before people can use it.
           </p>
           <p>
             <Link href="/products" className={modernLink}>Our products</Link>

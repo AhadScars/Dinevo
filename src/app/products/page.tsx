@@ -13,7 +13,7 @@ export default function ProductsPage() {
         <CompanyIntro
           kicker="Scanora Digital"
           title="Our products"
-          lede="This is the only company page that lists a product. Open a product to see its price, its account, and how it works."
+          lede="Open a product to see its price, its account, and how it works. The homepage introduces Dinevo. The details stay here and on its own page."
         />
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
           <section className="flex flex-col rounded-[28px] border border-[#0b1f44] bg-[#0b1f44] p-6 text-white shadow-[0_12px_32px_rgba(11,31,68,0.12)]">

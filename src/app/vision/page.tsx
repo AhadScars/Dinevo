@@ -8,7 +8,7 @@ export const metadata = {
 const aims = [
   ["The scan", "A person points a phone at a code and should see the thing they came for."],
   ["No extra step", "They should not have to make an account just to see it."],
-  ["Its own page", "A product is not folded into this company site. It is listed when people can use it."],
+  ["Its own page", "The price and the account stay on the product page. The homepage only introduces it, and we list it when people can use it."],
 ];
 
 export default function VisionPage() {
