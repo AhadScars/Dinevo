@@ -2,12 +2,38 @@ import Link from "next/link";
 import type { RestaurantStatus } from "@/lib/status";
 import { SecretInput } from "./secret-input";
 
+export function QrMark({ className = "h-8 w-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <rect x="6" y="6" width="16" height="16" rx="2" fill="none" stroke="#0b1f44" strokeWidth="2.4" />
+      <rect x="10" y="10" width="8" height="8" fill="#0b1f44" />
+      <rect x="42" y="6" width="16" height="16" rx="2" fill="none" stroke="#0b1f44" strokeWidth="2.4" />
+      <rect x="46" y="10" width="8" height="8" fill="#0b1f44" />
+      <rect x="6" y="42" width="16" height="16" rx="2" fill="none" stroke="#0b1f44" strokeWidth="2.4" />
+      <rect x="10" y="46" width="8" height="8" fill="#0b1f44" />
+      <rect x="30" y="8" width="4" height="4" fill="#2f6bff" />
+      <rect x="30" y="16" width="4" height="4" fill="#0b1f44" />
+      <rect x="38" y="30" width="4" height="4" fill="#2f6bff" />
+      <rect x="46" y="30" width="4" height="4" fill="#0b1f44" />
+      <rect x="54" y="30" width="4" height="4" fill="#2f6bff" />
+      <rect x="30" y="38" width="4" height="4" fill="#0b1f44" />
+      <rect x="30" y="46" width="4" height="4" fill="#2f6bff" />
+      <rect x="38" y="46" width="4" height="4" fill="#0b1f44" />
+      <rect x="46" y="46" width="4" height="4" fill="#2f6bff" />
+      <rect x="54" y="46" width="4" height="4" fill="#0b1f44" />
+      <rect x="38" y="54" width="4" height="4" fill="#2f6bff" />
+      <rect x="46" y="54" width="4" height="4" fill="#0b1f44" />
+    </svg>
+  );
+}
+
 export function Wordmark({
   href = "/",
   light = false,
   plain = false,
   compact = false,
   inline = false,
+  logo = false,
   name = "Dinevo",
   mark = "Scanora Digital",
   colors,
@@ -17,6 +43,7 @@ export function Wordmark({
   plain?: boolean;
   compact?: boolean;
   inline?: boolean;
+  logo?: boolean;
   name?: string;
   mark?: string;
   colors?: { name: string; mark: string };
@@ -25,15 +52,22 @@ export function Wordmark({
   const markTone = colors?.mark ?? (light ? "text-[#9eb6ff]" : "text-[#5b6b80]");
   if (inline) {
     return (
-      <Link href={href} className="inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
-        <span className={`font-[family-name:var(--font-menu)] text-[1.45rem] leading-none min-[380px]:text-[1.7rem] lg:text-4xl ${tone}`}>
-          {name}
-        </span>
-        {mark ? (
-          <span className={`text-[13px] leading-none font-semibold tracking-tight min-[380px]:text-base lg:text-lg ${markTone}`}>
-            {mark}
+      <Link href={href} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap">
+        {logo ? (
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#e5e7eb] bg-white">
+            <QrMark className="h-9 w-9" />
           </span>
         ) : null}
+        <span className="inline-flex items-baseline gap-1.5">
+          <span className={`font-[family-name:var(--font-menu)] text-[1.45rem] leading-none min-[380px]:text-[1.7rem] lg:text-4xl ${tone}`}>
+            {name}
+          </span>
+          {mark ? (
+            <span className={`text-[13px] leading-none font-semibold tracking-tight min-[380px]:text-base lg:text-lg ${markTone}`}>
+              {mark}
+            </span>
+          ) : null}
+        </span>
       </Link>
     );
   }

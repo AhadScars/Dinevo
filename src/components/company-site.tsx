@@ -33,7 +33,7 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
       <style>{`html{background:#ffffff}`}</style>
       <header className="sticky top-0 z-20 border-b border-[#e5e7eb] bg-white">
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 lg:px-5">
-          <Wordmark href="/" inline name="Scanora" mark="Digital" colors={{ name: "text-[#0b1f44]", mark: "text-[#5b6b80]" }} />
+          <Wordmark href="/" inline logo name="Scanora" mark="Digital" colors={{ name: "text-[#0b1f44]", mark: "text-[#5b6b80]" }} />
           <HomeNav
             items={companyNav}
             tone="home"

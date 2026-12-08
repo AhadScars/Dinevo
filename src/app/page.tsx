@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CompanyFrame, modernPrimary, modernQuiet } from "@/components/company-site";
+import { QrMark } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 
 export const metadata = {
@@ -9,29 +10,18 @@ export const metadata = {
 };
 
 const services = [
-  ["A scan that opens the right thing", "A person points a phone at a code and sees what they came for. No app to install, and no account just to look."],
-  ["Each product has its own page", "The price, the login, and how it works stay on that product. We list it when people can use it."],
-  ["We open the account", "There is no public signup. Call us, tell us about the business, and we set up the account and the plan."],
+  ["Smart Scan-to-Access Solutions", "Turn a simple QR code scan into a seamless digital experience. Customers can instantly access the right information or service using their smartphone, with no app installation required."],
+  ["Dedicated Product Experiences", "Every product comes with its own dedicated page, pricing, login, and instructions. We keep everything organized so users can easily understand and access the service they need."],
+  ["Personalized Account Setup", "Getting started is simple. Contact our team, share your business requirements, and we'll help you choose the right plan and set up your account. No public signup required."],
 ];
 
 const reasons = [
-  ["The price is written down", "Dinevo is free for 3 days. Then it is ₹299 for 30 days, or ₹999 for a year."],
-  ["One code for every table", "Print as many copies as you need. The same QR stays when you renew."],
-  ["We move the menu in", "Send a photo, a PDF, or a list of dishes. We add them for free. You can edit them after that."],
-  ["A person answers the phone", "Call +91 91409 80834 or +91 93355 36438. There is no ticket form."],
-];
-
-const work = [
-  ["Dinevo", "Live", "A QR menu for restaurants. Guests scan, read the dishes, and order with the waiter.", "/dinevo", "Open Dinevo"],
-  ["This website", "The company", "Scanora Digital, kept separate from the product. Who we are, the vision, and how to call.", "/who-we-are", "Who we are"],
-  ["The next product", "Not for sale yet", "When it is ready, it gets its own page and its own price. Nothing else is listed until then.", "/products", "Our products"],
-];
-
-const sampleChips = [
-  ["/categories/library/starters.jpg", "Starters"],
-  ["/categories/library/main-course.jpg", "Main"],
-  ["/categories/library/breads.jpg", "Breads"],
-  ["/categories/library/drinks.jpg", "Drinks"],
+  ["Innovative Digital Products", "We build smart, scan-powered solutions that simplify everyday interactions and connect people with the information they need.", "M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"],
+  ["No App. No Hassle.", "Access digital experiences instantly with a simple QR scan. No app downloads, no complicated registration.", "M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM10 18h4"],
+  ["Solutions for Every Need", "From digital menus to future-ready business solutions, we create products designed to make everyday tasks easier.", "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"],
+  ["Dedicated Product Experiences", "Every product gets its own dedicated platform with features, pricing, account access, and everything users need in one place.", "M4 5h16v14H4zM4 9h16"],
+  ["Simple & Personalized Onboarding", "Getting started is easy. We help businesses set up their accounts and get their digital journey started smoothly.", "M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20a7 7 0 0 1 14 0"],
+  ["Built for Simplicity & Growth", "Our focus is on creating accessible, reliable, and scalable digital products that grow with changing business needs.", "M4 16l5-5 3 3 8-8M14 6h6v6"],
 ];
 
 export default async function HomePage() {
@@ -46,14 +36,19 @@ export default async function HomePage() {
           <span />
           <span />
         </div>
+        <div className="hero-scan hero-scan-corner" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
         <div>
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Scanora Digital</p>
           <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-5xl md:text-6xl">
-            Where Scanner <span className="hero-word">Meets</span> <span className="hero-word hero-word-late">Technology</span>
+            Where Scanner <span className="hero-word text-[#2f6bff]">Meets</span> <span className="hero-word hero-word-late text-[#2f6bff]">Technology</span>
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[#3d4d66]">
-            Scanora Digital is the parent company. We make products that open when someone scans a code. Dinevo, a QR menu for restaurants, is the one you can use today.
+            Scanora Digital is the company behind innovative scan-powered digital solutions. We create smart, simple, and accessible products that make everyday experiences seamless. Our first product, Dinevo, brings restaurant menus online through QR codes, making it easy for customers to browse menus with a quick scan.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className={modernPrimary}>
@@ -64,13 +59,15 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <aside className="rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] px-8 py-10 shadow-[0_12px_32px_rgba(11,31,68,0.08)]">
+        <aside className="self-start rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] px-6 py-5 shadow-[0_12px_32px_rgba(11,31,68,0.08)]">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The company</p>
-          <p className="mt-3 font-display text-4xl leading-tight text-[#0b1f44]">Scan. Then the right page.</p>
-          <ul className="mt-6 grid gap-4 text-sm leading-6 text-[#3d4d66]">
-            <li>A guest should not need an account just to see what they came for.</li>
-            <li>The product page holds the price and the login.</li>
-            <li>This website stays the company.</li>
+          <p className="mt-2 font-display text-2xl leading-tight text-[#0b1f44]">Scan. Connect. Experience.</p>
+          <CompanyBurst />
+          <ul className="mt-1 grid gap-2 text-[13px] leading-5 text-[#3d4d66]">
+            <li><span className="font-semibold text-[#0b1f44]">Smart Digital Products: </span>We build innovative, scan-powered products that make everyday experiences easier.</li>
+            <li><span className="font-semibold text-[#0b1f44]">Quick &amp; Easy Access: </span>Users can scan a QR code and access the right information without installing an app or creating an account.</li>
+            <li><span className="font-semibold text-[#0b1f44]">Dedicated Product Pages: </span>Every product has its own page with pricing, login, features, and details.</li>
+            <li><span className="font-semibold text-[#0b1f44]">Simple Account Setup: </span>We help businesses get started with personalized account creation.</li>
           </ul>
         </aside>
         </div>
@@ -79,9 +76,9 @@ export default async function HomePage() {
       <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our services</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What Scanora offers</h2>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What Scanora Offers</h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-[#3d4d66]">
-            We build the product, open the account, and keep this website for the company.
+            At Scanora Digital, we create practical digital products that make everyday tasks simpler. From building the technology to setting up accounts, we make sure everything is ready to use.
           </p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {services.map(([title, text], index) => (
@@ -96,110 +93,106 @@ export default async function HomePage() {
       </section>
 
       <section className="border-t border-[#e5e7eb]">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-20">
-          <div>
-            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Featured product</p>
-            <h2 className="mt-3 font-display text-4xl tracking-tight text-[#0b1f44] sm:text-5xl">Dinevo</h2>
-            <p className="mt-4 max-w-lg text-base leading-7 text-[#3d4d66]">
-              One QR on every table. Guests read today’s dishes and tell the waiter. You change a price once, and every table sees it.
-            </p>
-            <dl className="mt-6 grid gap-3 text-sm leading-6 text-[#3d4d66]">
-              <div className="rounded-2xl border border-[#e5e7eb] bg-white px-4 py-3">
-                <dt className="font-semibold text-[#0b1f44]">Try it</dt>
-                <dd>3 days free, then ₹299 for 30 days or ₹999 for a year.</dd>
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <article className="rounded-[28px] border border-[#e5e7eb] bg-white p-5 shadow-[0_16px_40px_rgba(11,31,68,0.08)] sm:p-8">
+            <div className="grid items-center gap-8 lg:grid-cols-2">
+              <div className="order-2 grid gap-3 lg:order-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/featured/paper-menu.jpg" alt="A paper menu open on a restaurant table" className="aspect-[3/2] w-full rounded-2xl object-cover" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/featured/table-qr.jpg" alt="A phone menu beside a QR stand on a restaurant table" className="aspect-[3/2] w-full rounded-2xl object-cover" />
               </div>
-              <div className="rounded-2xl border border-[#e5e7eb] bg-white px-4 py-3">
-                <dt className="font-semibold text-[#0b1f44]">Your menu</dt>
-                <dd>We move the categories, names, and prices in for free.</dd>
+              <div className="order-1 lg:order-2">
+                <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Featured product</p>
+                <h2 className="mt-3 font-display text-4xl tracking-tight text-[#0b1f44] sm:text-5xl">Dinevo</h2>
+                <p className="mt-3 font-display text-2xl leading-tight text-[#0b1f44] sm:text-3xl">Turn your paper menu into a QR menu</p>
+                <p className="mt-4 text-base leading-7 text-[#3d4d66]">
+                  Place one QR on every table. Guests browse the latest menu, and you change a price from one place so every table shows it.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href="/dinevo" className={modernPrimary}>
+                    Open Dinevo
+                  </Link>
+                  <Link href="/products" className={modernQuiet}>
+                    Our products
+                  </Link>
+                </div>
               </div>
-            </dl>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/dinevo" className={modernPrimary}>
-                Open Dinevo
-              </Link>
-              <Link href="/products" className={modernQuiet}>
-                Our products
-              </Link>
             </div>
-          </div>
-          <aside className="rounded-[28px] bg-[#0b1f44] p-3 text-white shadow-[0_16px_40px_rgba(11,31,68,0.18)]">
-            <div className="rounded-[22px] bg-[#f4f7ff] px-4 py-5 text-[#0b1f44]">
-              <p className="text-center font-[family-name:var(--font-menu)] text-3xl">Our Menu</p>
-              <p className="text-center text-sm text-[#5b6b80]">A sample of what a guest sees.</p>
-              <div className="mt-4 flex justify-between gap-2">
-                {sampleChips.map(([src, name]) => (
-                  <div key={name} className="w-16 text-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt="" className="mx-auto h-14 w-14 rounded-full border-2 border-white object-cover" />
-                    <p className="mt-1 text-[11px] leading-tight">{name}</p>
-                  </div>
-                ))}
-              </div>
-              <ul className="mt-4 grid gap-2">
-                <SampleDish name="Paneer Tikka" price="₹220" veg />
-                <SampleDish name="Butter Chicken" price="₹320" veg={false} />
-              </ul>
-            </div>
-          </aside>
+          </article>
         </div>
       </section>
 
-      <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Why choose us</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Plain terms, before you start</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {reasons.map(([title, text]) => (
-              <article key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-                <h3 className="font-display text-2xl text-[#0b1f44]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
-              </article>
-            ))}
-          </div>
+      <section className="bg-[#0b1f44] text-white">
+        <div className="mx-auto max-w-6xl px-5 py-14 text-center sm:py-16">
+          <p className="font-display text-3xl tracking-tight sm:text-4xl">The company builds it. The product page is where you use it.</p>
+          <p className="mt-3 text-base text-[#c9d4e8]">Scanora Digital opens the account. The price, the login, and the instructions stay with the product.</p>
+          <Link href="/who-we-are" className="mt-6 inline-flex text-sm font-semibold text-white underline decoration-[#2f6bff] underline-offset-4">
+            Who we are
+          </Link>
         </div>
       </section>
 
       <section className="border-t border-[#e5e7eb]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Portfolio</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Projects and work</h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[#3d4d66]">
-            What you can open today. We do not put a project here until there is a page for it.
-          </p>
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
-            {work.map(([title, state, text, href, label]) => (
-              <article key={title} className="flex flex-col rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_12px_32px_rgba(11,31,68,0.06)]">
-                <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">{state}</p>
-                <h3 className="mt-3 font-display text-3xl text-[#0b1f44]">{title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-[#3d4d66]">{text}</p>
-                <Link href={href} className={`${modernQuiet} mt-6 self-start`}>
-                  {label}
-                </Link>
-              </article>
-            ))}
+          <div className="overflow-hidden rounded-[28px] border border-[#e5e7eb] lg:grid lg:grid-cols-[1.18fr_0.82fr]">
+            <div className="bg-[#0b1f44] px-6 py-10 text-white sm:px-10 sm:py-12 lg:order-2">
+              <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Why Scanora</p>
+              <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Why Choose Scanora Digital?</h2>
+              <p className="mt-4 max-w-sm text-base leading-7 text-[#c9d4e8]">We turn simple scans into smarter digital experiences.</p>
+            </div>
+            <ol className="divide-y divide-[#e5e7eb] bg-white">
+              {reasons.map(([title, text, icon]) => (
+                <li key={title} className="flex gap-4 px-6 py-5 sm:px-8">
+                  <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f4f7ff] text-[#2f6bff]">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d={icon} />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg text-[#0b1f44]">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#3d4d66]">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
       <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <div className="rounded-[28px] bg-[#0b1f44] px-6 py-10 text-white sm:px-10">
-            <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Get in touch</p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl">Have something that should open with a scan?</h2>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-[#c9d4e8]">
-              Call either number. If it is a restaurant menu, we can talk about Dinevo. If it is the next product, we will say when it is ready.
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Get in touch</p>
+            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Have an idea? Let&apos;s make it digital.</h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-[#3d4d66]">
+              Whether you&apos;re looking for a smarter way to connect customers, exploring our products, or interested in something new, we&apos;d love to hear from you.
             </p>
-            <div className="mt-6 flex flex-col gap-2 text-lg font-semibold sm:flex-row sm:gap-6">
-              <a href="tel:+919140980834" className="text-white underline decoration-[#2f6bff] underline-offset-4">
-                +91 91409 80834
-              </a>
-              <a href="tel:+919335536438" className="text-white underline decoration-[#2f6bff] underline-offset-4">
-                +91 93355 36438
-              </a>
+            <p className="mt-3 max-w-xl text-base leading-7 text-[#3d4d66]">
+              Have a restaurant? Ask us about Dinevo. Have a new idea or business requirement? Let&apos;s discuss how Scanora Digital can help.
+            </p>
+          </div>
+          <div className="rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_16px_40px_rgba(11,31,68,0.08)] sm:p-8">
+            <p className="font-display text-2xl text-[#0b1f44]">Call us directly</p>
+            <div className="mt-5 grid gap-3">
+              {[
+                ["+91 91409 80834", "tel:+919140980834"],
+                ["+91 93355 36438", "tel:+919335536438"],
+              ].map(([label, href]) => (
+                <a key={href} href={href} className="flex items-center gap-3 rounded-2xl border border-[#e5e7eb] px-4 py-3 text-[#0b1f44] hover:border-[#2f6bff] hover:bg-[#f4f7ff]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f4f7ff] text-[#2f6bff]">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2" />
+                    </svg>
+                  </span>
+                  <span className="text-lg font-semibold">{label}</span>
+                </a>
+              ))}
             </div>
-            <Link href="/contact" className={`${modernPrimary} mt-8`}>
+            <Link href="/contact" className={`${modernPrimary} mt-6 w-full`}>
               Contact us
             </Link>
+            <p className="mt-4 text-center text-sm leading-6 text-[#5b6b80]">Let&apos;s connect and create something smarter together.</p>
           </div>
         </div>
       </section>
@@ -207,17 +200,37 @@ export default async function HomePage() {
   );
 }
 
-function SampleDish({ name, price, veg }: { name: string; price: string; veg: boolean }) {
-  const color = veg ? "#1b7a3a" : "#c62828";
+const burstIcons = [
+  { x: "-104px", y: "-24px", d: "0.45s", dPath: "M5 7h14M5 12h14M5 17h9" },
+  { x: "-68px", y: "-68px", d: "0.55s", dPath: "M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2" },
+  { x: "0px", y: "-78px", d: "0.65s", dPath: "M10 14a4 4 0 0 0 6 .4l1.6-1.6a4 4 0 0 0-5.6-5.6L11 8M14 10a4 4 0 0 0-6-.4l-1.6 1.6a4 4 0 0 0 5.6 5.6L13 16" },
+  { x: "68px", y: "-68px", d: "0.75s", dPath: "M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10zM12 11.2a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8z" },
+  { x: "104px", y: "-24px", d: "0.85s", dPath: "M4 9h16l-1.2 10H5.2L4 9zM8 9l1.4-4h5.2L16 9M9 13v3M15 13v3" },
+  { x: "78px", y: "46px", d: "0.95s", dPath: "M5 6h14v8H8l-3 3V6z" },
+  { x: "0px", y: "62px", d: "1.05s", dPath: "M4 7h16v11H4zM8 15l2.2-2.4 1.8 1.8L15 11l5 5" },
+  { x: "-78px", y: "46px", d: "1.15s", dPath: "M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM8.6 12.2l2.3 2.3 4.5-4.8" },
+];
+
+function CompanyBurst() {
   return (
-    <li className="flex items-center justify-between gap-3 rounded-2xl bg-white px-3 py-3">
-      <span className="flex min-w-0 items-center gap-2 text-sm font-bold">
-        <span className="inline-grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[3px] border bg-white" style={{ borderColor: color }} aria-label={veg ? "Veg" : "Non-veg"}>
-          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
+    <div className="company-burst" aria-hidden="true">
+      {burstIcons.map((icon) => (
+        <span
+          key={icon.dPath}
+          className="company-icon"
+          style={{ ["--x" as string]: icon.x, ["--y" as string]: icon.y, ["--d" as string]: icon.d }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d={icon.dPath} />
+          </svg>
         </span>
-        <span className="truncate">{name}</span>
+      ))}
+      <span className="company-qr">
+        <QrMark className="h-[54px] w-[54px]" />
+        <span className="company-qr-line" />
       </span>
-      <span className="shrink-0 rounded-full bg-[#2f6bff] px-3 py-1 text-sm font-bold text-white">{price}</span>
-    </li>
+    </div>
   );
 }
+
+
