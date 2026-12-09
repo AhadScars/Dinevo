@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HomeNav, PhoneMenu } from "@/components/home-nav";
-import { Wordmark } from "@/components/ui";
 
 export type CompanyPage = { href: string; label: string; blurb: string };
 
@@ -33,7 +32,10 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
       <style>{`html{background:#ffffff}`}</style>
       <header className="sticky top-0 z-20 border-b border-[#e5e7eb] bg-white">
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 lg:px-5">
-          <Wordmark href="/" inline logo name="Scanora" mark="Digital" colors={{ name: "text-[#0b1f44]", mark: "text-[#5b6b80]" }} />
+          <Link href="/" className="inline-flex shrink-0 items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/scanora-logo.png" alt="Scanora Digital" className="h-10 w-auto sm:h-12" />
+          </Link>
           <HomeNav
             items={companyNav}
             tone="home"
