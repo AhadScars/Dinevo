@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function TalkToUsPage() {
-  redirect("/dinevo");
+  redirect("/contact");
 }
