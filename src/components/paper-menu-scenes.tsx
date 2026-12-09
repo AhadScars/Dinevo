@@ -9,7 +9,7 @@ export function PaperMenuScenes() {
   return (
     <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {scenes.map((scene) => (
-        <li key={scene.kind} className="rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] px-2 py-3">
+        <li key={scene.kind} className="card-lift rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] px-2 py-3">
           <div className="grid h-16 place-items-center" aria-hidden>
             {scene.kind === "tear" ? <TearScene /> : null}
             {scene.kind === "price" ? <PriceScene /> : null}

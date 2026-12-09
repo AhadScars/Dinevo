@@ -162,7 +162,7 @@ export function Card({
   tone?: CardTone;
 }) {
   return (
-    <section className={`overflow-hidden rounded-2xl border p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)] ${cardTone[tone]} ${className}`}>
+    <section className={`card-lift overflow-hidden rounded-2xl border p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)] ${cardTone[tone]} ${className}`}>
       {children}
     </section>
   );

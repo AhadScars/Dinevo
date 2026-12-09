@@ -14,7 +14,7 @@ export function FaqList({
           key={item.question}
           className={
             tone === "cards"
-              ? "group rounded-2xl border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_12px_32px_rgba(11,31,68,0.06)] open:border-[#2f6bff]"
+              ? "card-lift group rounded-2xl border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_12px_32px_rgba(11,31,68,0.06)] open:border-[#2f6bff]"
               : "group py-4"
           }
         >

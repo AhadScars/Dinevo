@@ -145,7 +145,7 @@ export default async function DinevoPage() {
       <section id="product" className="scroll-mt-24 border-y border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto grid max-w-6xl gap-4 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(([number, title, text]) => (
-            <article key={number} className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+            <article key={number} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-5">
               <p className="text-xs tracking-[0.16em] text-[#5b6b80]">{number}</p>
               <h2 className="mt-2 font-display text-2xl">{title}</h2>
               <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
@@ -160,7 +160,7 @@ export default async function DinevoPage() {
           <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">From the account to the table.</h2>
           <ol className="mt-10 grid gap-4">
             {steps.map(([title, text], index) => (
-              <li key={title} className="grid gap-3 rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 sm:grid-cols-[4rem_1fr] sm:items-center">
+              <li key={title} className="card-lift grid gap-3 rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 sm:grid-cols-[4rem_1fr] sm:items-center">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-[#0b1f44] font-display text-xl text-[#9eb6ff]">
                   {index + 1}
                 </span>
@@ -189,7 +189,7 @@ export default async function DinevoPage() {
               ["We type it in", "Categories, prices, and veg or non-veg marks go into your account."],
               ["You stay in charge", "After that, change a price or hide a dish yourself, any day your plan is active."],
             ].map(([title, text]) => (
-              <li key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+              <li key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-5">
                 <h3 className="font-semibold text-[#0b1f44]">{title}</h3>
                 <p className="mt-1 text-sm leading-6 text-[#3d4d66]">{text}</p>
               </li>
@@ -227,7 +227,7 @@ export default async function DinevoPage() {
             {prices.map((plan) => (
               <article
                 key={plan.name}
-                className={`flex flex-col rounded-[28px] border p-6 ${plan.featured ? "border-[#2f6bff] bg-[#0b1f44] text-white" : "border-[#e5e7eb] bg-white"}`}
+                className={`card-lift flex flex-col rounded-[28px] border p-6 ${plan.featured ? "border-[#2f6bff] bg-[#0b1f44] text-white" : "border-[#e5e7eb] bg-white"}`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className={`text-lg font-semibold ${plan.featured ? "text-[#9eb6ff]" : "text-[#0b1f44]"}`}>{plan.name}</h3>
@@ -256,7 +256,7 @@ export default async function DinevoPage() {
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {ownerTools.map(([title, text]) => (
-              <article key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-6">
+              <article key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-6">
                 <h3 className="text-lg font-semibold text-[#0b1f44]">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
               </article>
@@ -280,7 +280,7 @@ export default async function DinevoPage() {
               ["Same menu on every table", "Change a price once. The next scan shows the new one."],
               ["Renew without a new print", "The QR stays the same from the free days through the year."],
             ].map(([title, text]) => (
-              <li key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+              <li key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-5">
                 <h3 className="font-semibold text-[#0b1f44]">{title}</h3>
                 <p className="mt-1 text-sm leading-6 text-[#3d4d66]">{text}</p>
               </li>
@@ -300,7 +300,7 @@ export default async function DinevoPage() {
       </section>
 
       <section className="px-5 pb-16">
-        <div className="mx-auto max-w-6xl rounded-[28px] bg-[#0b1f44] px-6 py-12 text-center text-white md:px-12">
+        <div className="card-lift mx-auto max-w-6xl rounded-[28px] bg-[#0b1f44] px-6 py-12 text-center text-white md:px-12">
           <h2 className="font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Put one QR on your tables.</h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#c9d4e8]">
             The first 3 days are free. We open the account, you print the QR, and guests order with the waiter.
@@ -337,7 +337,7 @@ export default async function DinevoPage() {
 
 function SampleMenu() {
   return (
-    <aside className="mx-auto w-full max-w-sm overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] text-[#0b1f44] shadow-[0_16px_40px_rgba(11,31,68,0.16)]">
+    <aside className="card-lift mx-auto w-full max-w-sm overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] text-[#0b1f44] shadow-[0_16px_40px_rgba(11,31,68,0.16)]">
       <div className="bg-[#0b1f44] px-6 pt-7 pb-6 text-center text-white">
         <p className="text-[11px] tracking-[0.16em] text-[#9eb6ff] uppercase">Preview</p>
         <p className="mt-2 font-[family-name:var(--font-menu)] text-4xl leading-none">The Tandoor Room</p>

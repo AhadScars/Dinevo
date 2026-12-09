@@ -59,7 +59,7 @@ export default function ContactPage() {
           <p className="mt-2 text-sm leading-6 text-[#3d4d66]">Tap a number. It opens the dialer on your phone.</p>
           <div className="mt-6 grid gap-3">
             {phones.map((phone) => (
-              <a key={phone.href} href={phone.href} className="block rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] px-4 py-4">
+              <a key={phone.href} href={phone.href} className="card-lift block rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] px-4 py-4">
                 <span className="block text-xs tracking-[0.14em] text-[#5b6b80] uppercase">Phone</span>
                 <span className="mt-1 block font-display text-2xl whitespace-nowrap text-[#0b1f44] sm:text-3xl">{phone.display}</span>
                 <span className={`${modernPrimary} mt-3`}>Call</span>

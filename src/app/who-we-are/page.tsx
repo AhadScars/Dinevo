@@ -70,7 +70,7 @@ export default function WhoWeArePage() {
           <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Meet the founders</h2>
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {founders.map((person) => (
-              <article key={person.name} className="overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.06)] sm:grid sm:grid-cols-[9.5rem_1fr]">
+              <article key={person.name} className="card-lift overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.06)] sm:grid sm:grid-cols-[9.5rem_1fr]">
                 <div className={`grid min-h-36 place-items-center font-display text-5xl ${person.tone}`}>{person.mark}</div>
                 <div className="p-6 sm:p-8">
                   <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">{person.role}</p>
@@ -84,7 +84,7 @@ export default function WhoWeArePage() {
         </section>
 
         <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:py-20">
             <div>
               <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The work</p>
               <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What we do</h2>
@@ -102,7 +102,7 @@ export default function WhoWeArePage() {
           <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our approach</h2>
           <ol className="mt-8 grid gap-px overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#e5e7eb] sm:grid-cols-2 xl:grid-cols-4">
             {approach.map(([title, text, icon]) => (
-              <li key={title} className="bg-white px-6 py-8">
+              <li key={title} className="card-cell bg-white px-6 py-8">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#f4f7ff] text-[#2f6bff]">
                   <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={icon} />

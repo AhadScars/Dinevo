@@ -59,7 +59,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <aside className="self-start rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] px-6 py-5 shadow-[0_12px_32px_rgba(11,31,68,0.08)]">
+        <aside className="card-lift self-start rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] px-6 py-5 shadow-[0_12px_32px_rgba(11,31,68,0.08)]">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The company</p>
           <p className="mt-2 font-display text-2xl leading-tight text-[#0b1f44]">Scan. Connect. Experience.</p>
           <CompanyBurst />
@@ -82,7 +82,7 @@ export default async function HomePage() {
           </p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {services.map(([title, text], index) => (
-              <article key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+              <article key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
                 <p className="text-xs tracking-[0.16em] text-[#5b6b80]">0{index + 1}</p>
                 <h3 className="mt-2 font-display text-2xl text-[#0b1f44]">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
@@ -94,7 +94,7 @@ export default async function HomePage() {
 
       <section className="border-t border-[#e5e7eb]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <article className="rounded-[28px] border border-[#e5e7eb] bg-white p-5 shadow-[0_16px_40px_rgba(11,31,68,0.08)] sm:p-8">
+          <article className="card-lift card-zoom overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white p-5 shadow-[0_16px_40px_rgba(11,31,68,0.08)] sm:p-8">
             <div className="grid items-center gap-8 lg:grid-cols-2">
               <div className="order-2 grid gap-3 lg:order-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -143,7 +143,7 @@ export default async function HomePage() {
             </div>
             <ol className="divide-y divide-[#e5e7eb] bg-white">
               {reasons.map(([title, text, icon]) => (
-                <li key={title} className="flex gap-4 px-6 py-5 sm:px-8">
+                <li key={title} className="card-cell flex gap-4 px-6 py-5 sm:px-8">
                   <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f4f7ff] text-[#2f6bff]">
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={icon} />
@@ -179,7 +179,7 @@ export default async function HomePage() {
                 ["+91 91409 80834", "tel:+919140980834"],
                 ["+91 93355 36438", "tel:+919335536438"],
               ].map(([label, href]) => (
-                <a key={href} href={href} className="flex items-center gap-3 rounded-2xl border border-[#e5e7eb] px-4 py-3 text-[#0b1f44] hover:border-[#2f6bff] hover:bg-[#f4f7ff]">
+                <a key={href} href={href} className="card-lift flex items-center gap-3 rounded-2xl border border-[#e5e7eb] px-4 py-3 text-[#0b1f44] hover:border-[#2f6bff] hover:bg-[#f4f7ff]">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f4f7ff] text-[#2f6bff]">
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2" />

@@ -55,7 +55,7 @@ export default function VisionPage() {
         </section>
 
         <section className="mx-auto grid max-w-6xl gap-4 px-5 py-14 md:grid-cols-2 md:py-20">
-          <article className="rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_16px_40px_rgba(11,31,68,0.06)] sm:p-8">
+          <article className="card-lift rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_16px_40px_rgba(11,31,68,0.06)] sm:p-8">
             <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">For every business</p>
             <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Technology for everyone</h2>
             <div className="mt-4 grid gap-4 text-sm leading-6 text-[#3d4d66]">
@@ -64,7 +64,7 @@ export default function VisionPage() {
               <p>Whether it is a small local business or a growing enterprise, we want to make digital transformation easier for everyone.</p>
             </div>
           </article>
-          <article className="rounded-[28px] bg-[#0b1f44] p-6 text-white sm:p-8">
+          <article className="card-lift rounded-[28px] bg-[#0b1f44] p-6 text-white sm:p-8">
             <p className="text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">For every industry</p>
             <h2 className="mt-3 font-display text-3xl">Driving digital transformation</h2>
             <div className="mt-4 grid gap-4 text-sm leading-6 text-[#c9d4e8]">
@@ -77,7 +77,7 @@ export default function VisionPage() {
         </section>
 
         <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[0.85fr_1.15fr] md:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[0.85fr_1.15fr] md:py-20">
             <div>
               <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Beyond the first product</p>
               <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Innovation beyond QR codes</h2>
@@ -118,7 +118,7 @@ export default function VisionPage() {
             <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our long-term aspirations</h2>
             <ol className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {aspirations.map(([title, text], index) => (
-                <li key={title} className="rounded-2xl border border-[#e5e7eb] bg-white p-6">
+                <li key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-6">
                   <p className="text-xs tracking-[0.16em] text-[#2f6bff]">0{index + 1}</p>
                   <h3 className="mt-3 font-display text-2xl text-[#0b1f44]">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>

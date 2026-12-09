@@ -33,7 +33,7 @@ export default function ProductsPage() {
           <h2 className="font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Explore our products</h2>
           <p className="mt-3 max-w-2xl text-base leading-7 text-[#3d4d66]">Each product has its own page.</p>
           <div className="mt-8 grid gap-4">
-            <article className="overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.08)]">
+            <article className="card-lift card-zoom overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.08)]">
               <div className="grid grid-cols-2 gap-px bg-[#e5e7eb]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/featured/paper-menu.jpg" alt="A paper menu open on a restaurant table" className="aspect-[4/3] w-full object-cover" />
@@ -54,7 +54,7 @@ export default function ProductsPage() {
               </div>
             </article>
 
-            <article className="flex flex-col rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] p-6 sm:p-8">
+            <article className="card-lift flex flex-col rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] p-6 sm:p-8">
               <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">Coming soon</p>
               <h3 className="mt-3 font-display text-3xl text-[#0b1f44]">Something new is coming.</h3>
               <div className="mt-4 grid gap-3 text-sm leading-6 text-[#3d4d66]">
@@ -73,7 +73,7 @@ export default function ProductsPage() {
             <p className="mt-4 max-w-3xl text-base leading-7 text-[#3d4d66]">Every product under Scanora Digital reflects our commitment to creating technology that is:</p>
             <ul className="mt-8 grid gap-px overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#e5e7eb] sm:grid-cols-2 xl:grid-cols-5">
               {traits.map(([title, text, icon]) => (
-                <li key={title} className="bg-white px-6 py-8">
+                <li key={title} className="card-cell bg-white px-6 py-8">
                   <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#f4f7ff] text-[#2f6bff]">
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={icon} />

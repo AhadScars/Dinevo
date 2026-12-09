@@ -26,7 +26,7 @@ export function CategoryBoard({ categories, open }: { categories: CategoryRow[];
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {categories.map((category) => (
-        <li key={category.id} className="rounded-2xl border border-[#e5e7eb] bg-white p-3">
+        <li key={category.id} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-3">
           <div className="flex items-center gap-3">
             <Photo category={category} />
             <p className="min-w-0 truncate text-base font-semibold text-[#0b1f44]">{category.name}</p>

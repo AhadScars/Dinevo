@@ -56,7 +56,7 @@ export default async function LoginPage() {
             Use the username and password Scanora gave you.
           </p>
 
-          <div className="mt-8 rounded-lg border border-line bg-card p-6 shadow-[0_8px_24px_rgba(11,31,68,0.06)]">
+          <div className="card-lift mt-8 rounded-lg border border-line bg-card p-6 shadow-[0_8px_24px_rgba(11,31,68,0.06)]">
             <ActionForm action={loginAction} className="grid gap-4">
               <Field label="Username" name="username" autoComplete="username" required autoFocus />
               <Field label="Password" name="password" type="password" autoComplete="current-password" required />
