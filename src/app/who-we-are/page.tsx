@@ -58,7 +58,7 @@ export default function WhoWeArePage() {
         <section className="bg-[#0b1f44] text-white">
           <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
             <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Our mission</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">Make everyday processes digital, faster, more secure, and reliable.</h2>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">Make everyday processes digital, <span className="text-[#9eb6ff]">faster, more secure, and reliable.</span></h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-[#c9d4e8]">
               We strive to simplify traditional business operations, improve accessibility, and empower businesses with smart digital solutions that save time and create better experiences.
             </p>

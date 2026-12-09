@@ -423,6 +423,95 @@ details[open] .faq-panel {
   }
 }
 
+.product-scan {
+  position: relative;
+  display: none;
+  height: 320px;
+  overflow: hidden;
+}
+
+.product-scan > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180px;
+  height: 180px;
+  border: 1.5px solid rgba(47, 107, 255, 0.4);
+  border-radius: 999px;
+  opacity: 0;
+  animation: product-ring 4.8s ease-out infinite;
+}
+
+.product-scan > span:nth-child(2) {
+  animation-delay: 1.6s;
+}
+
+.product-scan > span:nth-child(3) {
+  animation-delay: 3.2s;
+}
+
+.product-qr {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  width: 196px;
+  height: 196px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(11, 31, 68, 0.1);
+  transform: translate(-50%, -50%);
+}
+
+.product-qr-line {
+  position: absolute;
+  right: 18px;
+  left: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: #2f6bff;
+  box-shadow: 0 0 12px rgba(47, 107, 255, 0.85);
+  animation: product-scan-line 2.6s ease-in-out infinite;
+}
+
+@keyframes product-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes product-scan-line {
+  0% {
+    top: 22px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 170px;
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .product-scan {
+    display: block;
+  }
+}
+
 .network-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -589,6 +678,15 @@ details[open] .faq-panel {
   .network-node {
     animation: none;
     opacity: 0.7;
+  }
+
+  .product-scan > span,
+  .product-qr-line {
+    animation: none;
+  }
+
+  .product-qr-line {
+    display: none;
   }
 
   .hero-word {

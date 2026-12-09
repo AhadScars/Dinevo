@@ -125,7 +125,7 @@ export default async function DinevoPage() {
         <div>
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">A product of Scanora Digital</p>
           <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-            One QR. Every table. Your menu.
+            One QR. Every table. <span className="text-[#2f6bff]">Your menu.</span>
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[#3d4d66]">
             Guests scan, see today’s dishes, and order with the waiter. You change prices from your phone. Try it free for 3 days.

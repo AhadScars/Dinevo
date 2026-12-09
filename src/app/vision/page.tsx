@@ -24,7 +24,7 @@ export default function VisionPage() {
             <div className="relative overflow-hidden">
               <NetworkMark />
               <p className="page-kicker relative text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our vision</p>
-              <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Shaping a smarter digital future.</h1>
+              <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Shaping a smarter <span className="text-[#2f6bff]">digital future.</span></h1>
               <p className="relative mt-4 max-w-md text-lg leading-8 text-[#2f6bff]">Turning today&apos;s possibilities into tomorrow&apos;s digital experiences.</p>
             </div>
             <div className="grid gap-4 text-base leading-7 text-[#3d4d66]">
@@ -80,7 +80,7 @@ export default function VisionPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[0.85fr_1.15fr] md:py-20">
             <div>
               <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Beyond the first product</p>
-              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Innovation beyond QR codes</h2>
+              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Innovation beyond <span className="text-[#2f6bff]">QR codes</span></h2>
             </div>
             <div className="grid gap-4 text-base leading-7 text-[#3d4d66]">
               <p>Our journey begins with QR-based software solutions, but our ambitions extend much further.</p>
@@ -151,7 +151,7 @@ export default function VisionPage() {
         <section className="bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Take the next step</p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">The future is digital. Let&apos;s make it smarter.</h2>
+            <h2 className="mt-3 max-w-2xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">The future is digital. Let&apos;s make it <span className="text-[#2f6bff]">smarter.</span></h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className={modernPrimary}>
                 Contact us

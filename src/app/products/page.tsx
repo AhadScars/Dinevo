@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CompanyFrame, modernPrimary } from "@/components/company-site";
+import { QrMark } from "@/components/ui";
 
 export const metadata = {
   title: { absolute: "Our products · Scanora Digital" },
@@ -18,15 +19,18 @@ export default function ProductsPage() {
   return (
     <CompanyFrame>
       <article>
-        <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
-          <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our products</p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Discover our digital products.</h1>
-          <div className="mt-6 grid max-w-3xl gap-4 text-base leading-7 text-[#3d4d66]">
-            <p>At Scanora Digital, we believe technology should solve real problems and make everyday experiences simpler.</p>
-            <p>We develop innovative digital products designed to help businesses improve their operations, enhance customer experiences, and embrace the digital world.</p>
-            <p>Every product we create is built with a focus on simplicity, accessibility, security, and reliability.</p>
-            <p>Explore our growing collection of digital solutions and discover how technology can make a difference.</p>
+        <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[1.15fr_0.85fr] md:py-20">
+          <div>
+            <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our products</p>
+            <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Discover our <span className="text-[#2f6bff]">digital products.</span></h1>
+            <div className="mt-6 grid gap-4 text-base leading-7 text-[#3d4d66]">
+              <p>At Scanora Digital, we believe technology should solve real problems and make everyday experiences simpler.</p>
+              <p>We develop innovative digital products designed to help businesses improve their operations, enhance customer experiences, and embrace the digital world.</p>
+              <p>Every product we create is built with a focus on simplicity, accessibility, security, and reliability.</p>
+              <p>Explore our growing collection of digital solutions and discover how technology can make a difference.</p>
+            </div>
           </div>
+          <ProductScan />
         </section>
 
         <section className="mx-auto max-w-6xl px-5 pb-14 md:pb-20">
@@ -44,7 +48,7 @@ export default function ProductsPage() {
                 <p className="text-sm leading-6 text-[#5b6b80]">The printed menu, and the QR guests scan at the table.</p>
                 <p className="mt-5 text-xs tracking-[0.16em] text-[#2f6bff] uppercase">Live</p>
                 <h3 className="mt-2 font-display text-4xl text-[#0b1f44]">Dinevo</h3>
-                <p className="mt-2 font-display text-2xl text-[#0b1f44]">Smart digital menus. One simple scan.</p>
+                <p className="mt-2 font-display text-2xl text-[#0b1f44]">Smart digital menus. <span className="text-[#2f6bff]">One simple scan.</span></p>
                 <p className="mt-4 text-sm leading-6 text-[#3d4d66]">A QR-powered digital menu solution that helps restaurants make their menus accessible through a simple scan.</p>
                 <p className="mt-4 text-sm text-[#5b6b80]">Category: Restaurant technology</p>
                 <p className="mt-4 font-display text-3xl text-[#0b1f44]">Starting at ₹299</p>
@@ -113,11 +117,25 @@ export default function ProductsPage() {
 
         <section className="bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
-            <h2 className="font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">One company. Multiple innovations. Endless possibilities.</h2>
+            <h2 className="font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">One company. Multiple innovations. Endless <span className="text-[#2f6bff]">possibilities.</span></h2>
             <p className="mt-4 text-base text-[#3d4d66]">Scanora Digital. Where Scanner Meets Technology.</p>
           </div>
         </section>
       </article>
     </CompanyFrame>
+  );
+}
+
+function ProductScan() {
+  return (
+    <div className="product-scan" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+      <div className="product-qr">
+        <QrMark className="h-40 w-40" />
+        <span className="product-qr-line" />
+      </div>
+    </div>
   );
 }
