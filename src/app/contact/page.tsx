@@ -16,7 +16,7 @@ export default function ContactPage() {
     <CompanyFrame>
       <article className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Contact us</p>
+          <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Contact us</p>
           <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-[#0b1f44] sm:text-5xl">Get in touch</h1>
           <p className="mt-5 max-w-md text-base leading-7 text-[#3d4d66]">
             Call either number. If you want a product, open Our products. The price and the way to start are on that product&apos;s page.

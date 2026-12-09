@@ -1,28 +1,122 @@
 import Link from "next/link";
-import { CompanyFrame, CompanyIntro, modernLink } from "@/components/company-site";
+import { CompanyFrame, modernPrimary } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "Who we are · Scanora Digital" },
-  description: "Scanora Digital is the parent company. Products are listed on Our products.",
+  description: "Scanora Digital is a Kanpur-based technology company. Abdul Ahad and Arkam Khan build QR-based software for everyday business.",
 };
+
+const founders = [
+  {
+    name: "Abdul Ahad",
+    mark: "AA",
+    role: "Co-Founder",
+    focus: "IT & Technology Management",
+    text: "Leading the technology side of Scanora Digital, focusing on software development, technical operations, and product management.",
+    tone: "bg-[#0b1f44] text-white",
+  },
+  {
+    name: "Arkam Khan",
+    mark: "AK",
+    role: "Co-Founder",
+    focus: "Marketing & Business Management",
+    text: "Leading marketing, business development, brand strategy, and customer relationships.",
+    tone: "bg-[#f4f7ff] text-[#0b1f44]",
+  },
+];
+
+const approach = [
+  ["Simplicity", "Making technology easy to understand and use.", "M12 4v8M8 8h8M6 20h12"],
+  ["Speed", "Creating faster and more efficient experiences.", "M13 3L5 14h7l-1 7 8-11h-7l1-7z"],
+  ["Security", "Prioritizing secure and responsible technology.", "M12 3l7 3v6c0 4.2-2.8 7.4-7 8.5C7.8 19.4 5 16.2 5 12V6l7-3z"],
+  ["Reliability", "Building dependable digital solutions.", "M5 13l4 4L19 7"],
+];
 
 export default function WhoWeArePage() {
   return (
     <CompanyFrame>
-      <article className="mx-auto max-w-3xl px-5 py-14 md:py-20">
-        <CompanyIntro
-          kicker="Who we are"
-          title="Scanora Digital"
-          lede="Scanora Digital is the parent company. This website is the company. The homepage introduces what you can use, and Our products lists it."
-        />
-        <div className="mt-10 space-y-6 text-base leading-7 text-[#3d4d66]">
-          <p>
-            Each product has its own page for the price, the login, and how it works. We do not announce one before people can use it.
-          </p>
-          <p>
-            <Link href="/products" className={modernLink}>Our products</Link>
-          </p>
-        </div>
+      <article>
+        <section className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-14 md:grid-cols-[0.9fr_1.1fr] md:py-20">
+          <div>
+            <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Who we are</p>
+            <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Scanora Digital</h1>
+            <p className="mt-4 text-sm font-semibold tracking-wide text-[#2f6bff]">Kanpur · Founded by Abdul Ahad and Arkam Khan</p>
+          </div>
+          <div className="grid gap-5 text-base leading-7 text-[#3d4d66]">
+            <p>
+              Scanora Digital is a Kanpur-based technology company founded by Abdul Ahad and Arkam Khan. We specialize in developing QR-based software solutions that help businesses move towards smarter and more efficient digital operations.
+            </p>
+            <p>
+              We believe technology should make everyday tasks simpler, faster, and more accessible. Through innovative software and user-friendly digital solutions, we aim to bridge the gap between traditional processes and modern technology.
+            </p>
+            <p>
+              From simplifying customer interactions to helping businesses embrace digital transformation, we are committed to creating solutions that make a real difference.
+            </p>
+          </div>
+        </section>
+
+        <section className="bg-[#0b1f44] text-white">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
+            <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Our mission</p>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">Make everyday processes digital, faster, more secure, and reliable.</h2>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#c9d4e8]">
+              We strive to simplify traditional business operations, improve accessibility, and empower businesses with smart digital solutions that save time and create better experiences.
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The people</p>
+          <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Meet the founders</h2>
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            {founders.map((person) => (
+              <article key={person.name} className="overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.06)] sm:grid sm:grid-cols-[9.5rem_1fr]">
+                <div className={`grid min-h-36 place-items-center font-display text-5xl ${person.tone}`}>{person.mark}</div>
+                <div className="p-6 sm:p-8">
+                  <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">{person.role}</p>
+                  <h3 className="mt-2 font-display text-3xl text-[#0b1f44]">{person.name}</h3>
+                  <p className="mt-1 text-sm font-semibold text-[#2f6bff]">{person.focus}</p>
+                  <p className="mt-3 text-sm leading-6 text-[#3d4d66]">{person.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:py-20">
+            <div>
+              <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The work</p>
+              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What we do</h2>
+            </div>
+            <div className="grid gap-6 text-base leading-7 text-[#3d4d66]">
+              <p>We develop smart QR-based software solutions that help businesses digitize their everyday operations.</p>
+              <p>Our focus is on creating simple, practical, and reliable digital tools that improve customer experiences and make business processes more efficient.</p>
+              <p className="font-display text-2xl leading-snug text-[#0b1f44]">Our solutions connect the physical world with digital convenience.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">How we work</p>
+          <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our approach</h2>
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#e5e7eb] sm:grid-cols-2 xl:grid-cols-4">
+            {approach.map(([title, text, icon]) => (
+              <li key={title} className="bg-white px-6 py-8">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#f4f7ff] text-[#2f6bff]">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={icon} />
+                  </svg>
+                </span>
+                <h3 className="mt-5 font-display text-2xl text-[#0b1f44]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/contact" className={`${modernPrimary} mt-8`}>
+            Contact us
+          </Link>
+        </section>
       </article>
     </CompanyFrame>
   );

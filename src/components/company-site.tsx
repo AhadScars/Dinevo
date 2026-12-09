@@ -48,29 +48,45 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <div className="flex-1">{children}</div>
-      <footer className="bg-[#0b1f44] text-white">
-        <div className="mx-auto max-w-6xl px-5 py-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <footer className="border-t-[3px] border-[#2f6bff] bg-[#0b1f44] text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.35fr_0.7fr_0.9fr] md:py-16">
+          <div>
+            <p className="font-[family-name:var(--font-menu)] text-4xl leading-none">Scanora</p>
+            <p className="mt-3 text-sm text-[#c9d4e8]">Scanora Digital. Where Scanner Meets Technology.</p>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-[#d5e2f5]">Building smart, simple, and accessible digital solutions that make everyday experiences seamless.</p>
+          </div>
+          <nav aria-label="Quick links">
+            <p className="text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">Quick links</p>
+            <ul className="mt-4 grid gap-2.5 text-sm font-medium text-[#d5e2f5]">
+              {companyPages.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href} className="hover:text-white">{page.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">Contact us</p>
+            <div className="mt-4 grid gap-2 text-sm font-medium text-[#d5e2f5]">
+              <a href="tel:+919140980834" className="hover:text-white">+91 91409 80834</a>
+              <a href="tel:+919335536438" className="hover:text-white">+91 93355 36438</a>
+              <p className="pt-1 text-[#c9d4e8]">Kanpur, Uttar Pradesh, India</p>
+            </div>
+            <p className="mt-8 text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">Products</p>
+            <Link href="/dinevo" className="mt-4 inline-block text-sm font-medium text-[#d5e2f5] hover:text-white">Dinevo</Link>
+          </div>
+        </div>
+        <div className="border-t border-white/15">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 text-sm text-[#c9d4e8] sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-[family-name:var(--font-menu)] text-3xl">Scanora</p>
-              <p className="mt-1 text-sm text-[#c9d4e8]">Scanora Digital. Where Scanner Meets Technology.</p>
-              <div className="mt-3 flex flex-col gap-1 text-sm font-medium text-[#d5e2f5]">
-                <a href="tel:+919140980834">+91 91409 80834</a>
-                <a href="tel:+919335536438">+91 93355 36438</a>
+              <p>© 2026 Scanora Digital. All Rights Reserved.</p>
+              <div className="mt-2 flex gap-4 font-medium text-[#d5e2f5]">
+                <Link href="/privacy" className="hover:text-white">Privacy policy</Link>
+                <Link href="/terms" className="hover:text-white">Terms</Link>
               </div>
             </div>
-            <div className="flex gap-4 text-sm font-medium text-white">
-              <Link href="/products">Our products</Link>
-              <Link href="/contact">Contact us</Link>
-            </div>
+            <p>Designed to Simplify. Built to Innovate.</p>
           </div>
-          <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/15 pt-5 text-sm font-medium text-[#d5e2f5]">
-            {companyPages.map((page) => (
-              <Link key={page.href} href={page.href}>
-                {page.label}
-              </Link>
-            ))}
-          </nav>
         </div>
       </footer>
     </div>

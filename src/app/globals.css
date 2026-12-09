@@ -423,9 +423,124 @@ details[open] .faq-panel {
   }
 }
 
+.network-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: network-draw 1.5s ease forwards;
+}
+
+.network-signal {
+  stroke-dasharray: 0.07 0.93;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: network-signal 5.2s linear infinite;
+}
+
+.network-node {
+  animation: network-node 3.2s ease-in-out infinite both;
+}
+
+.network-ping {
+  fill: none;
+  stroke: #2f6bff;
+  stroke-width: 1.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: network-ping 2.8s ease-out infinite;
+}
+
+@keyframes network-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes network-signal {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes network-node {
+  0%,
+  100% {
+    opacity: 0.38;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes network-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.page-kicker {
+  display: inline-block;
+}
+
+.page-kicker::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, #c5d4f5 0%, #c5d4f5 32%, #2f6bff 50%, #c5d4f5 68%, #c5d4f5 100%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: page-kicker-line 1.5s linear infinite;
+}
+
+@keyframes page-kicker-line {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-scan {
     display: none;
+  }
+
+  .page-kicker::after {
+    animation: none;
+    background: #2f6bff;
+  }
+
+  .network-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .network-signal,
+  .network-ping {
+    display: none;
+  }
+
+  .network-node {
+    animation: none;
+    opacity: 0.7;
   }
 
   .hero-word {

@@ -1,40 +1,122 @@
 import Link from "next/link";
-import { CompanyFrame, CompanyIntro, modernPrimary } from "@/components/company-site";
+import { CompanyFrame, modernPrimary } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "Our products · Scanora Digital" },
-  description: "Products from Scanora Digital. Dinevo is the one you can use today.",
+  description: "Digital products from Scanora Digital. Dinevo, the QR menu for restaurants, starts at ₹299.",
 };
+
+const traits = [
+  ["Simple", "Easy to understand and use.", "M12 4v8M8 8h8M6 20h12"],
+  ["Fast", "Designed for efficient experiences.", "M13 3L5 14h7l-1 7 8-11h-7l1-7z"],
+  ["Secure", "Built with responsible technology practices.", "M12 3l7 3v6c0 4.2-2.8 7.4-7 8.5C7.8 19.4 5 16.2 5 12V6l7-3z"],
+  ["Reliable", "Focused on consistent and dependable performance.", "M5 13l4 4L19 7"],
+  ["Accessible", "Making digital solutions available to more people and businesses.", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"],
+];
 
 export default function ProductsPage() {
   return (
     <CompanyFrame>
-      <article className="mx-auto max-w-6xl px-5 py-14 md:py-20">
-        <CompanyIntro
-          kicker="Scanora Digital"
-          title="Our products"
-          lede="Open a product to see its price, its account, and how it works. The homepage introduces Dinevo. The details stay here and on its own page."
-        />
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
-          <section className="flex flex-col rounded-[28px] border border-[#0b1f44] bg-[#0b1f44] p-6 text-white shadow-[0_12px_32px_rgba(11,31,68,0.12)]">
-            <p className="text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">Live</p>
-            <h2 className="mt-3 font-display text-4xl">Dinevo</h2>
-            <p className="mt-3 flex-1 text-sm leading-7 text-[#c9d4e8]">
-              A QR menu for restaurants. One code on every table. Guests read the dishes and order with the waiter. Three days free, then ₹299 for 30 days or ₹999 for a year. Moving your current menu in is free.
-            </p>
-            <Link href="/dinevo" className={`${modernPrimary} mt-6 self-start`}>
-              Open Dinevo
+      <article>
+        <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+          <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our products</p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Discover our digital products.</h1>
+          <div className="mt-6 grid max-w-3xl gap-4 text-base leading-7 text-[#3d4d66]">
+            <p>At Scanora Digital, we believe technology should solve real problems and make everyday experiences simpler.</p>
+            <p>We develop innovative digital products designed to help businesses improve their operations, enhance customer experiences, and embrace the digital world.</p>
+            <p>Every product we create is built with a focus on simplicity, accessibility, security, and reliability.</p>
+            <p>Explore our growing collection of digital solutions and discover how technology can make a difference.</p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 pb-14 md:pb-20">
+          <h2 className="font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Explore our products</h2>
+          <p className="mt-3 max-w-2xl text-base leading-7 text-[#3d4d66]">Each product has its own page.</p>
+          <div className="mt-8 grid gap-4">
+            <article className="overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.08)]">
+              <div className="grid grid-cols-2 gap-px bg-[#e5e7eb]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/featured/paper-menu.jpg" alt="A paper menu open on a restaurant table" className="aspect-[4/3] w-full object-cover" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/featured/table-qr.jpg" alt="A phone menu beside a QR stand on a restaurant table" className="aspect-[4/3] w-full object-cover" />
+              </div>
+              <div className="p-6 sm:p-8">
+                <p className="text-sm leading-6 text-[#5b6b80]">The printed menu, and the QR guests scan at the table.</p>
+                <p className="mt-5 text-xs tracking-[0.16em] text-[#2f6bff] uppercase">Live</p>
+                <h3 className="mt-2 font-display text-4xl text-[#0b1f44]">Dinevo</h3>
+                <p className="mt-2 font-display text-2xl text-[#0b1f44]">Smart digital menus. One simple scan.</p>
+                <p className="mt-4 text-sm leading-6 text-[#3d4d66]">A QR-powered digital menu solution that helps restaurants make their menus accessible through a simple scan.</p>
+                <p className="mt-4 text-sm text-[#5b6b80]">Category: Restaurant technology</p>
+                <p className="mt-4 font-display text-3xl text-[#0b1f44]">Starting at ₹299</p>
+                <Link href="/dinevo" className={`${modernPrimary} mt-6`}>
+                  Explore Dinevo
+                </Link>
+              </div>
+            </article>
+
+            <article className="flex flex-col rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] p-6 sm:p-8">
+              <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">Coming soon</p>
+              <h3 className="mt-3 font-display text-3xl text-[#0b1f44]">Something new is coming.</h3>
+              <div className="mt-4 grid gap-3 text-sm leading-6 text-[#3d4d66]">
+                <p>We are working on more innovative digital solutions to simplify everyday business challenges.</p>
+                <p>More details will be announced soon.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="border-y border-[#e5e7eb] bg-[#f4f7ff]">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our approach to innovation</p>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">Built with purpose. Designed for people.</h2>
+            <p className="mt-5 max-w-3xl text-base leading-7 text-[#3d4d66]">We don&apos;t build digital products just to follow technology trends. We focus on identifying real-world challenges and developing practical solutions.</p>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-[#3d4d66]">Every product under Scanora Digital reflects our commitment to creating technology that is:</p>
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#e5e7eb] sm:grid-cols-2 xl:grid-cols-5">
+              {traits.map(([title, text, icon]) => (
+                <li key={title} className="bg-white px-6 py-8">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#f4f7ff] text-[#2f6bff]">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d={icon} />
+                    </svg>
+                  </span>
+                  <h3 className="mt-5 font-display text-2xl text-[#0b1f44]">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">More than just products</p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">Innovation is an ongoing journey.</h2>
+          <div className="mt-6 grid max-w-3xl gap-4 text-base leading-7 text-[#3d4d66]">
+            <p>Dinevo is the beginning of our journey, not the limit of our possibilities.</p>
+            <p>We are continuously exploring new ideas, technologies, and opportunities to develop digital products for different industries and business needs.</p>
+            <p>As Scanora Digital grows, our product ecosystem will grow with it.</p>
+            <p>Our goal is to create a collection of meaningful digital solutions that make technology more useful in everyday life.</p>
+          </div>
+        </section>
+
+        <section className="border-y border-[#e5e7eb] bg-[#f4f7ff]">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-14 md:py-16">
+            <div className="max-w-2xl">
+              <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Have an idea or business requirement?</p>
+              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Let&apos;s build something together.</h2>
+              <p className="mt-3 text-base leading-7 text-[#3d4d66]">Have a business challenge, collaboration idea, or a requirement for a digital solution? We&apos;d love to hear from you.</p>
+            </div>
+            <Link href="/contact" className={`${modernPrimary} shrink-0`}>
+              Contact Scanora Digital
             </Link>
-          </section>
-          <section className="flex flex-col rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_12px_32px_rgba(11,31,68,0.06)]">
-            <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">Coming next</p>
-            <h2 className="mt-3 font-display text-4xl text-[#0b1f44]">More from Scanora</h2>
-            <p className="mt-3 flex-1 text-sm leading-7 text-[#3d4d66]">
-              Nothing else is for sale yet. When the next product is ready, it will be listed here with its own page and its own price.
-            </p>
-            <p className="mt-6 text-sm font-semibold text-[#2f6bff]">You can use Dinevo today.</p>
-          </section>
-        </div>
+          </div>
+        </section>
+
+        <section className="bg-white">
+          <div className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
+            <h2 className="font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">One company. Multiple innovations. Endless possibilities.</h2>
+            <p className="mt-4 text-base text-[#3d4d66]">Scanora Digital. Where Scanner Meets Technology.</p>
+          </div>
+        </section>
       </article>
     </CompanyFrame>
   );
