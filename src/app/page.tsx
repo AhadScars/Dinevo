@@ -103,7 +103,7 @@ export default async function HomePage() {
       <section className="border-t border-[#e5e7eb]">
         <div className="mx-auto max-w-7xl px-5 py-16 md:py-20">
           <article className="card-lift overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.08)]">
-            <div className="grid items-center lg:grid-cols-[1.18fr_0.82fr]">
+            <div className="grid lg:grid-cols-[1.18fr_0.82fr]">
               <div className="bg-[#f4f7ff] px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
                 <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#2f6bff] uppercase shadow-[0_6px_16px_rgba(11,31,68,0.06)]">
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
@@ -120,7 +120,7 @@ export default async function HomePage() {
                 </p>
                 <ul className="mt-6 grid gap-3">
                   {dinevoSteps.map(([title, text, icon]) => (
-                    <li key={title} className="flex gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-4 py-3">
+                    <li key={title} className="card-cell flex gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-4 py-3">
                       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#f4f7ff] text-[#2f6bff]">
                         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d={icon} />
@@ -150,12 +150,12 @@ export default async function HomePage() {
                   </p>
                 </div>
               </div>
-              <div className="relative h-[22rem] sm:h-[28rem] lg:h-[36rem]">
+              <div className="relative min-h-[28rem] lg:min-h-0">
                 <div className="absolute inset-0 grid grid-rows-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/featured/home-paper-menu.jpg" alt="A printed menu standing on a cafe table" className="h-full w-full object-cover" />
+                  <img src="/featured/paper-menu.jpg" alt="A paper menu open on a restaurant table" className="h-full w-full object-cover" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/featured/home-table-qr.jpg" alt="A QR stand beside a phone on a table" className="h-full w-full object-cover" />
+                  <img src="/featured/table-qr.jpg" alt="A phone menu beside a QR stand on a restaurant table" className="h-full w-full object-cover" />
                 </div>
                 <p className="absolute top-1/2 left-1/2 z-10 w-[min(16rem,82%)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-[#0b1f44] px-5 py-4 text-center font-display text-xl leading-tight text-white shadow-[0_16px_40px_rgba(11,31,68,0.28)]">
                   From the paper menu <span className="text-[#9eb6ff]">to one QR</span>
