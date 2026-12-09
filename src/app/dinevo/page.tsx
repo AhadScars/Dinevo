@@ -54,16 +54,16 @@ const prices = [
   },
   {
     name: "Monthly",
-    price: "₹299",
+    price: "₹199",
     unit: "for 30 days",
     detail: "Keep the same menu and the same QR. Renew when the month ends.",
     featured: false,
   },
   {
     name: "Yearly",
-    price: "₹999",
+    price: "₹2000",
     unit: "for 365 days",
-    detail: "A full year. That is a little more than three months at the monthly price.",
+    detail: "A full year. Less than paying month by month.",
     featured: true,
   },
 ];
@@ -81,7 +81,7 @@ const questions = [
     ),
   },
   { question: "Who is Dinevo for?", answer: "Restaurants that want one menu on every table. Your team updates the dishes. Guests only read and order with the waiter." },
-  { question: "What does it cost?", answer: "Three days are free. Then it is ₹299 for 30 days, or ₹999 for a year. Scanora opens the account and starts the plan you choose." },
+  { question: "What does it cost?", answer: "Three days are free. Then it is ₹199 for 30 days, or ₹2000 for a year. Scanora opens the account and starts the plan you choose." },
   { question: "Can you move my current menu?", answer: "Yes. Send a photo, a PDF, or a list of your dishes. We add the categories, names, and prices into your account for free. You can edit them any time after that." },
   { question: "What do guests see?", answer: "Your name, address, phone, and GSTIN, then the categories and prices. They tell the waiter what they would like." },
   { question: "How many QR codes do I get?", answer: "One. Print as many copies as you need. The code stays the same when you renew." },
