@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CompanyFrame, modernPrimary, modernQuiet } from "@/components/company-site";
+import { CardRings, SoftDots } from "@/components/navy-motion";
 import { NetworkMark } from "@/components/network-mark";
 
 export const metadata = {
@@ -8,11 +9,11 @@ export const metadata = {
 };
 
 const aspirations = [
-  ["Expand our reach", "Build a technology brand that serves businesses across India and eventually beyond."],
-  ["Create innovative products", "Develop useful software products that solve real-world problems."],
-  ["Support business growth", "Help businesses of different sizes embrace digital technology."],
-  ["Build lasting trust", "Become a dependable name for secure and reliable digital solutions."],
-  ["Keep innovating", "Continuously explore new technologies and opportunities."],
+  ["Expand Our Reach", "Build a technology brand that serves businesses across India and eventually beyond."],
+  ["Create Innovative Products", "Develop useful software products that solve real-world problems."],
+  ["Support Business Growth", "Help businesses of different sizes embrace digital technology."],
+  ["Build Lasting Trust", "Become a dependable name for secure and reliable digital solutions."],
+  ["Keep Innovating", "Continuously explore new technologies and opportunities."],
 ];
 
 export default function VisionPage() {
@@ -24,7 +25,7 @@ export default function VisionPage() {
             <div className="relative overflow-hidden">
               <NetworkMark />
               <p className="page-kicker relative text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our vision</p>
-              <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Shaping a smarter <span className="text-[#2f6bff]">digital future.</span></h1>
+              <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Shaping A Smarter <span className="end-gradient">Digital Future.</span></h1>
               <p className="relative mt-4 max-w-md text-lg leading-8 text-[#2f6bff]">Turning today&apos;s possibilities into tomorrow&apos;s digital experiences.</p>
             </div>
             <div className="grid gap-4 text-base leading-7 text-[#3d4d66]">
@@ -41,10 +42,11 @@ export default function VisionPage() {
           </div>
         </section>
 
-        <section className="bg-[#0b1f44] text-white">
-          <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+        <section className="has-card-rings navy-sheen bg-[#0b1f44] text-white">
+          <CardRings />
+          <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">The world we imagine</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">A world where everything is digital</h2>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">A World Where Everything Is Digital</h2>
             <div className="mt-8 grid gap-5 text-base leading-7 text-[#c9d4e8] md:grid-cols-3">
               <p>We imagine a world where accessing information, connecting with businesses, and completing everyday tasks becomes effortless.</p>
               <p>A world where traditional paperwork, complicated processes, and unnecessary delays are replaced with simple and smart digital experiences.</p>
@@ -57,16 +59,17 @@ export default function VisionPage() {
         <section className="mx-auto grid max-w-6xl gap-4 px-5 py-14 md:grid-cols-2 md:py-20">
           <article className="card-lift rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_16px_40px_rgba(11,31,68,0.06)] sm:p-8">
             <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">For every business</p>
-            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Technology for everyone</h2>
+            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Technology For Everyone</h2>
             <div className="mt-4 grid gap-4 text-sm leading-6 text-[#3d4d66]">
               <p>We envision a future where technology is simple, affordable, and accessible to businesses of all sizes.</p>
               <p>We believe innovation should not be complicated or difficult to adopt. Our goal is to develop user-friendly digital solutions that allow businesses to embrace technology without unnecessary complexity.</p>
               <p>Whether it is a small local business or a growing enterprise, we want to make digital transformation easier for everyone.</p>
             </div>
           </article>
-          <article className="card-lift rounded-[28px] bg-[#0b1f44] p-6 text-white sm:p-8">
-            <p className="text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">For every industry</p>
-            <h2 className="mt-3 font-display text-3xl">Driving digital transformation</h2>
+          <article className="navy-sheen card-lift has-soft-dots rounded-[28px] bg-[#0b1f44] p-6 text-white sm:p-8">
+            <SoftDots />
+            <p className="relative z-10 text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">For every industry</p>
+            <h2 className="mt-3 font-display text-3xl">Driving Digital Transformation</h2>
             <div className="mt-4 grid gap-4 text-sm leading-6 text-[#c9d4e8]">
               <p>We see digital transformation as an important part of the future of every industry.</p>
               <p>Our vision is to help businesses move beyond traditional methods and adopt smarter ways of operating.</p>
@@ -80,7 +83,7 @@ export default function VisionPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[0.85fr_1.15fr] md:py-20">
             <div>
               <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Beyond the first product</p>
-              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Innovation beyond <span className="text-[#2f6bff]">QR codes</span></h2>
+              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Innovation Beyond <span className="end-gradient">QR Codes</span></h2>
             </div>
             <div className="grid gap-4 text-base leading-7 text-[#3d4d66]">
               <p>Our journey begins with QR-based software solutions, but our ambitions extend much further.</p>
@@ -94,7 +97,7 @@ export default function VisionPage() {
         <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
           <div>
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Trust</p>
-            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Building a future on trust</h2>
+            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Building A Future On Trust</h2>
             <div className="mt-4 grid gap-4 text-base leading-7 text-[#3d4d66]">
               <p>We envision a digital world where people and businesses can rely on technology with confidence.</p>
               <p>Trust, security, and reliability are essential to every digital experience. We aim to build solutions that prioritize data protection, dependable performance, and user confidence.</p>
@@ -103,7 +106,7 @@ export default function VisionPage() {
           </div>
           <div>
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Tomorrow</p>
-            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Empowering businesses for tomorrow</h2>
+            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Empowering Businesses For Tomorrow</h2>
             <div className="mt-4 grid gap-4 text-base leading-7 text-[#3d4d66]">
               <p>We want to empower businesses with the technology they need to grow in an increasingly digital world.</p>
               <p>We envision a future where businesses spend less time managing complicated processes and more time focusing on growth, customer satisfaction, and innovation.</p>
@@ -115,13 +118,14 @@ export default function VisionPage() {
         <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
           <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Where this goes</p>
-            <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our long-term aspirations</h2>
+            <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our Long-Term Aspirations</h2>
             <ol className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {aspirations.map(([title, text], index) => (
-                <li key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-6">
-                  <p className="text-xs tracking-[0.16em] text-[#2f6bff]">0{index + 1}</p>
-                  <h3 className="mt-3 font-display text-2xl text-[#0b1f44]">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
+                <li key={title} className="navy-sheen card-lift has-soft-dots rounded-2xl border border-[#0b1f44] bg-[#0b1f44] p-6 text-white">
+                  <SoftDots />
+                  <p className="relative z-10 text-xs tracking-[0.16em] text-[#9eb6ff]">0{index + 1}</p>
+                  <h3 className="mt-3 font-display text-2xl text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white">{text}</p>
                 </li>
               ))}
             </ol>
@@ -130,16 +134,17 @@ export default function VisionPage() {
 
         <section className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our philosophy</p>
-          <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl leading-tight tracking-tight text-[#0b1f44] sm:text-5xl">Technology should simplify life, empower people, and create possibilities.</h2>
+          <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl leading-tight tracking-tight text-[#0b1f44] sm:text-5xl">Technology Should Simplify Life, Empower People, And Create Possibilities.</h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#3d4d66]">
             We don&apos;t believe in technology just for the sake of technology. We believe in building solutions that have a purpose, solve problems, and make a meaningful difference.
           </p>
         </section>
 
-        <section className="bg-[#0b1f44] text-white">
-          <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+        <section className="has-card-rings navy-sheen bg-[#0b1f44] text-white">
+          <CardRings />
+          <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">The future we are building</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-5xl">Every great digital transformation begins with an idea.</h2>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-5xl">Every Great Digital Transformation Begins With An Idea.</h2>
             <div className="mt-6 grid max-w-3xl gap-4 text-base leading-7 text-[#c9d4e8]">
               <p>At Scanora Digital, we are starting with a simple belief: the future should be smarter, faster, more secure, and more connected.</p>
               <p>From our first innovation, Dinevo, to the digital solutions we aspire to create in the future, every step represents our commitment to making technology more useful and accessible.</p>
@@ -151,7 +156,7 @@ export default function VisionPage() {
         <section className="bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Take the next step</p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">The future is digital. Let&apos;s make it <span className="text-[#2f6bff]">smarter.</span></h2>
+            <h2 className="mt-3 max-w-2xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">The Future Is Digital. Let&apos;s Make It <span className="end-gradient">Smarter.</span></h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className={modernPrimary}>
                 Contact us

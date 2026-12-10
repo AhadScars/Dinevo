@@ -4,6 +4,7 @@ import { HomeNav, PhoneMenu } from "@/components/home-nav";
 import { DinevoPreview } from "@/components/dinevo-preview";
 import { FaqList } from "@/components/faq-list";
 import { PaperMenuScenes } from "@/components/paper-menu-scenes";
+import { CardRings, SoftDots } from "@/components/navy-motion";
 import { Wordmark, primaryButton, quietButton } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 import { getSession } from "@/lib/session";
@@ -11,7 +12,7 @@ import { getSession } from "@/lib/session";
 export const metadata = {
   title: "QR menus for restaurants",
   description:
-    "One QR for every table. Guests read your menu and order with the waiter. Try Dinevo free for 3 days.",
+    "One QR for every table. Guests read your menu and order with the waiter. ₹199 for 30 days, or ₹2000 for a year.",
 };
 
 const nav = [
@@ -24,26 +25,26 @@ const nav = [
 ];
 
 const facts = [
-  ["01", "One QR code", "Print your QR code once and place the same code on every restaurant table."],
-  ["02", "Guests scan", "Customers scan the QR code, browse the dishes, and explore the menu on their phones."],
-  ["03", "You manage", "Update your dishes and prices from your restaurant account."],
-  ["04", "Waiter takes orders", "Guests tell the waiter what they want. Your existing ordering process stays familiar."],
+  ["01", "One QR Code", "Print your QR code once and place the same code on every restaurant table."],
+  ["02", "Guests Scan", "Customers scan the QR code, browse the dishes, and explore the menu on their phones."],
+  ["03", "You Manage", "Update your dishes and prices from your restaurant account."],
+  ["04", "Waiter Takes Orders", "Guests tell the waiter what they want. Your existing ordering process stays familiar."],
 ];
 
 const steps = [
-  ["Tell us about your restaurant", "Share your restaurant name, address, phone number, and preferred username with our team."],
-  ["Your QR is ready", "Once your account is activated, we provide your unique digital menu QR code."],
-  ["Add your menu", "Create categories, add dish names, set prices, and mark items as vegetarian or non-vegetarian."],
-  ["Put it on every table", "Print your QR code and place it on your restaurant tables. You can use the same QR code throughout your subscription."],
-  ["Guests scan and order", "Your guests browse the digital menu and tell the waiter what they would like to order."],
+  ["Tell Us About Your Restaurant", "Share your restaurant name, address, phone number, and preferred username with our team."],
+  ["Your QR Is Ready", "Once your account is activated, we provide your unique digital menu QR code."],
+  ["Add Your Menu", "Create categories, add dish names, set prices, and mark items as vegetarian or non-vegetarian."],
+  ["Put It On Every Table", "Print your QR code and place it on your restaurant tables. You can use the same QR code throughout your subscription."],
+  ["Guests Scan And Order", "Your guests browse the digital menu and tell the waiter what they would like to order."],
 ];
 
 const ownerTools = [
-  ["Category images", "Add a photo to each menu category to make your digital menu more visually appealing and easier to explore."],
-  ["Dish management", "Add dish names, prices, an optional description, and a vegetarian or non-vegetarian mark. Individual dishes do not have photos."],
-  ["Sold out for today", "Hide unavailable dishes from the guest menu. Bring them back when they are available."],
-  ["QR management", "Open your QR code, copy the menu link, or print more copies of the same code."],
-  ["Restaurant details", "Update the restaurant name, address, phone, and GSTIN from the same account."],
+  ["Category Images", "Add a photo to each menu category to make your digital menu more visually appealing and easier to explore."],
+  ["Dish Management", "Add dish names, prices, an optional description, and a vegetarian or non-vegetarian mark. Individual dishes do not have photos."],
+  ["Sold Out For Today", "Hide unavailable dishes from the guest menu. Bring them back when they are available."],
+  ["QR Management", "Open your QR code, copy the menu link, or print more copies of the same code."],
+  ["Restaurant Details", "Update the restaurant name, address, phone, and GSTIN from the same account."],
 ];
 
 const reasons = [
@@ -56,13 +57,6 @@ const reasons = [
 ];
 
 const prices = [
-  {
-    name: "Demo",
-    price: "Free",
-    unit: "for 3 days",
-    points: ["Full digital menu access", "QR code included", "Try it at your restaurant"],
-    featured: false,
-  },
   {
     name: "Monthly",
     price: "₹199",
@@ -92,7 +86,7 @@ const questions = [
     ),
   },
   { question: "Who is Dinevo for?", answer: "Restaurants that want one menu on every table. Your team updates the dishes. Guests only read and order with the waiter." },
-  { question: "What does Dinevo cost?", answer: "Three days are free. Then it is ₹199 for 30 days, or ₹2000 for a year. Scanora Digital opens the account and starts the plan you choose. No card payment is collected on this page." },
+  { question: "What does Dinevo cost?", answer: "₹199 for 30 days, or ₹2000 for a year. Scanora Digital opens the account and starts the plan you choose. No card payment is collected on this page." },
   { question: "Can you move my current menu?", answer: "Yes. Send a photo, a PDF, or a list of your dishes. We add the categories, names, and prices into your account for free. You can edit them any time after that." },
   { question: "What do guests see?", answer: "Your restaurant name, address, phone, and GSTIN, then one category at a time. Each category can have a photo. Each dish shows its name, price, an optional description, and a veg or non-veg mark." },
   { question: "How many QR codes do I get?", answer: "One. Print as many copies as you need. The code stays the same when you renew." },
@@ -135,13 +129,13 @@ export default async function DinevoPage() {
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">QR menus for restaurants</p>
           <p className="mt-3 text-sm font-semibold text-[#2f6bff]">A product of Scanora Digital</p>
           <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-            One QR. Every table. <span className="text-[#2f6bff]">Your menu.</span>
+            One QR. Every Table. <span className="end-gradient">Your Menu.</span>
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[#3d4d66]">
             Guests scan, explore your dishes, and order with the waiter. You manage your restaurant menu and update prices directly from your phone.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {["3 days free", "No app required", "Free menu setup"].map((item) => (
+            {["₹199 a month", "No app required", "Free menu setup"].map((item) => (
               <li key={item} className="rounded-full border border-[#c5d4f5] bg-[#f4f7ff] px-3 py-1 text-xs font-semibold text-[#0b1f44]">
                 {item}
               </li>
@@ -174,14 +168,14 @@ export default async function DinevoPage() {
       <section id="how" className="scroll-mt-24">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">How it works</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">From the account to the table.</h2>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">From The Account To The Table.</h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3d4d66]">
             Getting started with Dinevo is simple. We help you set up your restaurant account, prepare your menu, and get your QR code ready.
           </p>
           <ol className="mt-10 grid gap-4">
             {steps.map(([title, text], index) => (
               <li key={title} className="card-lift grid gap-3 rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 sm:grid-cols-[4rem_1fr] sm:items-center">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#0b1f44] font-display text-xl text-[#9eb6ff]">
+                <span className="navy-pulse grid h-12 w-12 place-items-center rounded-full bg-[#0b1f44] font-display text-xl text-[#9eb6ff]">
                   {index + 1}
                 </span>
                 <span>
@@ -198,16 +192,16 @@ export default async function DinevoPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-20">
           <div>
             <p className="inline-flex rounded-full bg-[#2f6bff] px-3 py-1 text-xs font-semibold tracking-wide text-white uppercase">Free menu migration</p>
-            <h2 className="mt-4 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Already have a menu? We&apos;ll move it for free.</h2>
+            <h2 className="mt-4 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Already Have A Menu? We&apos;ll Move It For Free.</h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-[#3d4d66]">
               There is no extra setup charge to move your paper menu, a PDF, or a menu saved on your phone into Dinevo.
             </p>
           </div>
           <ul className="grid gap-3">
             {[
-              ["1. Send what you have", "Share a photo of your menu, a PDF, or a simple list of dishes and prices."],
-              ["2. We enter your menu", "Our team adds your categories, dish names, prices, and veg or non-veg markings."],
-              ["3. You stay in control", "Once your menu is ready, you can manage prices and availability through your account."],
+              ["1. Send What You Have", "Share a photo of your menu, a PDF, or a simple list of dishes and prices."],
+              ["2. We Enter Your Menu", "Our team adds your categories, dish names, prices, and veg or non-veg markings."],
+              ["3. You Stay In Control", "Once your menu is ready, you can manage prices and availability through your account."],
             ].map(([title, text]) => (
               <li key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-5">
                 <h3 className="font-semibold text-[#0b1f44]">{title}</h3>
@@ -218,11 +212,12 @@ export default async function DinevoPage() {
         </div>
       </section>
 
-      <section className="bg-[#0b1f44] text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
+      <section className="has-card-rings bg-[#0b1f44] text-white">
+        <CardRings />
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
           <div>
             <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">For your guests</p>
-            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Guests read the menu. The waiter takes the order.</h2>
+            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Guests Read The Menu. The Waiter Takes The Order.</h2>
             <p className="mt-4 text-sm font-semibold text-[#9eb6ff]">A simple and organized menu experience.</p>
             <p className="mt-4 max-w-xl text-sm leading-7 text-[#c9d4e8]">
               Dinevo makes menu browsing simple for restaurant guests. When a customer scans the QR code, they can view your restaurant name, address, phone, and GSTIN, along with the menu. Guests browse one category at a time, each with its own photo. Each dish shows its name, price, an optional description, and a vegetarian or non-vegetarian mark. Individual dish photos are not shown.
@@ -239,31 +234,32 @@ export default async function DinevoPage() {
       <section id="pricing" className="scroll-mt-24">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Pricing</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Start with 3 free days.</h2>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">₹199 A Month, Or ₹2000 A Year.</h2>
           <p className="mt-2 font-display text-2xl text-[#0b1f44]">Simple pricing. No complications.</p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3d4d66]">
-            Demo, monthly, and yearly plans include the same digital menu and QR. Your existing menu migration is free. Payment is made to Scanora Digital when your account is ready. No card payment is collected through this page.
+            Monthly and yearly plans include the same digital menu and QR. Your existing menu migration is free. Payment is made to Scanora Digital when your account is ready. No card payment is collected through this page.
           </p>
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
             {prices.map((plan) => (
               <article
                 key={plan.name}
-                className={`card-lift flex flex-col rounded-[28px] border p-6 ${plan.featured ? "border-[#2f6bff] bg-[#0b1f44] text-white" : "border-[#e5e7eb] bg-white"}`}
+                className={`card-lift flex flex-col rounded-[28px] border p-6 ${plan.featured ? "navy-sheen has-soft-dots border-[#2f6bff] bg-[#0b1f44] text-white" : "border-[#e5e7eb] bg-white"}`}
               >
-                <div className="flex items-center justify-between gap-3">
+                {plan.featured ? <SoftDots /> : null}
+                <div className="relative z-10 flex items-center justify-between gap-3">
                   <h3 className={`text-lg font-semibold ${plan.featured ? "text-[#9eb6ff]" : "text-[#0b1f44]"}`}>{plan.name}</h3>
                   {plan.featured ? (
                     <span className="rounded-full bg-[#2f6bff] px-3 py-1 text-xs font-semibold text-white">Best value</span>
                   ) : null}
                 </div>
-                <p className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">{plan.price}</p>
-                <p className={`mt-1 text-sm ${plan.featured ? "text-[#c9d4e8]" : "text-[#5b6b80]"}`}>{plan.unit}</p>
-                <ul className={`mt-4 grid flex-1 gap-2 text-sm leading-6 ${plan.featured ? "text-[#c9d4e8]" : "text-[#3d4d66]"}`}>
+                <p className="relative z-10 mt-4 font-display text-4xl tracking-tight sm:text-5xl">{plan.price}</p>
+                <p className={`relative z-10 mt-1 text-sm ${plan.featured ? "text-[#c9d4e8]" : "text-[#5b6b80]"}`}>{plan.unit}</p>
+                <ul className={`relative z-10 mt-4 grid flex-1 gap-2 text-sm leading-6 ${plan.featured ? "text-[#c9d4e8]" : "text-[#3d4d66]"}`}>
                   {plan.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
-                <Link href="/talk-to-us" className={`${primaryButton} mt-6`}>
+                <Link href="/talk-to-us" className={`${primaryButton} relative z-10 mt-6`}>
                   Talk to us
                 </Link>
               </article>
@@ -275,7 +271,7 @@ export default async function DinevoPage() {
       <section id="owners" className="scroll-mt-24 border-t border-[#e5e7eb]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">For restaurants</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Change the menu from your phone.</h2>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Change The Menu From Your Phone.</h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3d4d66]">
             Your Dinevo account gives you the tools to manage your restaurant menu. You sign in with your username. Categories, dishes, the QR, and the restaurant details are on the same account.
           </p>
@@ -294,7 +290,7 @@ export default async function DinevoPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:py-20">
           <div>
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Why Dinevo</p>
-            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">No app. No cart. Just a simple menu.</h2>
+            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">No App. No Cart. Just A Simple Menu.</h2>
             <p className="mt-4 text-sm leading-7 text-[#3d4d66]">
               Guests do not download anything, and they do not place an order on the page. The waiter takes the order.
             </p>
@@ -317,7 +313,7 @@ export default async function DinevoPage() {
       <section id="questions" className="scroll-mt-24">
         <div className="mx-auto max-w-3xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">FAQ</p>
-          <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Common questions</h2>
+          <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Common Questions</h2>
           <div className="mt-8">
             <FaqList items={questions} />
           </div>
@@ -325,11 +321,12 @@ export default async function DinevoPage() {
       </section>
 
       <section className="px-5 pb-16">
-        <div className="card-lift mx-auto max-w-6xl rounded-[28px] bg-[#0b1f44] px-6 py-12 text-center text-white md:px-12">
-          <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">3-day free trial</p>
-          <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Put one QR on your tables.</h2>
+        <div className="navy-sheen has-soft-dots card-lift mx-auto max-w-6xl rounded-[28px] bg-[#0b1f44] px-6 py-12 text-center text-white md:px-12">
+          <SoftDots />
+          <p className="relative z-10 text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">For restaurants</p>
+          <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Put One QR On Your Tables.</h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#c9d4e8]">
-            Start with three free days. We&apos;ll open your restaurant account, prepare your menu, and provide your QR code. Guests explore the menu, and your waiter continues taking orders.
+            We&apos;ll open your restaurant account, prepare your menu, and provide your QR code. Guests explore the menu, and your waiter continues taking orders.
           </p>
           <p className="mt-4 text-sm font-semibold text-white">Dinevo, a product of Scanora Digital.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -377,6 +374,7 @@ export default async function DinevoPage() {
             <p className="flex gap-4">
               <Link href="/privacy" className="hover:text-white">Privacy policy</Link>
               <Link href="/terms" className="hover:text-white">Terms &amp; conditions</Link>
+              <Link href="/bg-lab" className="hover:text-white">Background lab</Link>
             </p>
           </div>
         </div>

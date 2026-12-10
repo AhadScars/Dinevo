@@ -8,7 +8,7 @@ import { todayIST } from "../dates";
 import { readEnv } from "../env";
 import { canManageMenu, statusOnDay, type RestaurantStatus } from "../status";
 import { db, execRaw } from "./index";
-import { categories, menuItemVariants, menuItems, plans, qrCodes, restaurants } from "./schema";
+import { categories, contactMessages, menuItemVariants, menuItems, plans, qrCodes, restaurants } from "./schema";
 
 export type Diet = "veg" | "nonveg";
 
@@ -737,3 +737,48 @@ export const resolvePublicMenu = cache(async (token: string, today = todayIST())
   if (!qr || qr.revokedAt || !safeEqual(qr.token, token)) return null;
   return cachedPublicMenu(qr.restaurantId, today);
 });
+
+export type ContactMessage = {
+  id: string;
+  name: string;
+  phone: string;
+  message: string;
+  createdAt: string;
+};
+
+let contactTableReady: Promise<void> | null = null;
+
+function ensureContactTable() {
+  contactTableReady ??= execRaw(`CREATE TABLE IF NOT EXISTS contact_messages (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    message TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  )`).catch((error) => {
+    contactTableReady = null;
+    throw error;
+  });
+  return contactTableReady;
+}
+
+export async function saveContactMessage(input: { name: string; phone: string; message: string }) {
+  await gate();
+  await ensureContactTable();
+  await db()
+    .insert(contactMessages)
+    .values({
+      id: randomUUID(),
+      name: input.name,
+      phone: input.phone,
+      message: input.message,
+      createdAt: new Date().toISOString(),
+    })
+    .run();
+}
+
+export async function listContactMessages(): Promise<ContactMessage[]> {
+  await gate();
+  await ensureContactTable();
+  return db().select().from(contactMessages).orderBy(desc(contactMessages.createdAt)).all();
+}

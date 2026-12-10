@@ -18,30 +18,35 @@ const nodes: Array<[number, number, boolean]> = [
   [370, 170, false],
 ];
 
-export function NetworkMark() {
+export function NetworkMark({
+  className = "network-web pointer-events-none absolute -top-8 -left-8 hidden h-64 w-[30rem] text-[#2f6bff] lg:block",
+  line = "currentColor",
+  signal = "#2f6bff",
+  node = "#0b1f44",
+  core = "#2f6bff",
+}: {
+  className?: string;
+  line?: string;
+  signal?: string;
+  node?: string;
+  core?: string;
+}) {
   return (
-    <svg className="network-web pointer-events-none absolute -top-8 -left-8 hidden h-64 w-[30rem] text-[#2f6bff] lg:block" viewBox="0 0 460 300" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="1.25" strokeOpacity="0.28">
+    <svg className={className} viewBox="0 0 460 300" fill="none" aria-hidden="true">
+      <g stroke={line} strokeWidth="1.25" strokeOpacity="0.28">
         {lines.map((d, index) => (
           <path key={d} d={d} pathLength={1} className="network-line" style={{ animationDelay: `${index * 0.28}s` }} />
         ))}
       </g>
-      <g stroke="#2f6bff" strokeWidth="1.7" strokeLinecap="round">
+      <g stroke={signal} strokeWidth="1.7" strokeLinecap="round">
         {lines.map((d, index) => (
           <path key={d} d={d} pathLength={1} className="network-signal" style={{ animationDelay: `${1.1 + index * 0.7}s` }} />
         ))}
       </g>
-      {nodes.map(([x, y, core], index) => (
+      {nodes.map(([x, y, isCore], index) => (
         <g key={`${x}-${y}`}>
-          {core ? <circle className="network-ping" cx={x} cy={y} r="6" /> : null}
-          <circle
-            className="network-node"
-            cx={x}
-            cy={y}
-            r={core ? 6 : 4}
-            fill={core ? "#2f6bff" : "#0b1f44"}
-            style={{ animationDelay: `${index * 0.16}s` }}
-          />
+          {isCore ? <circle className="network-ping" cx={x} cy={y} r="6" style={{ stroke: core }} /> : null}
+          <circle className="network-node" cx={x} cy={y} r={isCore ? 6 : 4} fill={isCore ? core : node} style={{ animationDelay: `${index * 0.16}s` }} />
         </g>
       ))}
     </svg>

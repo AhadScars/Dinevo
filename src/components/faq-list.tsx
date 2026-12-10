@@ -14,14 +14,14 @@ export function FaqList({
           key={item.question}
           className={
             tone === "cards"
-              ? "card-lift group rounded-2xl border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_12px_32px_rgba(11,31,68,0.06)] open:border-[#2f6bff]"
+              ? "faq-card card-lift group rounded-2xl border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_12px_32px_rgba(11,31,68,0.06)] open:border-[#2f6bff]"
               : "group py-4"
           }
         >
           <summary className={`cursor-pointer list-none font-semibold [&::-webkit-details-marker]:hidden ${tone === "cards" ? "text-[#0b1f44]" : "text-[#0b1f44]"}`}>
             <span className="flex items-center justify-between gap-4">
               {item.question}
-              <span className="inline-block text-xl leading-none transition-transform duration-300 ease-out group-open:rotate-45 motion-reduce:transition-none" aria-hidden>
+              <span className={`inline-block text-xl leading-none transition duration-300 ease-out group-open:rotate-45 motion-reduce:transition-none ${tone === "cards" ? "text-[#5b6b80] group-open:text-[#2f6bff]" : ""}`} aria-hidden>
                 +
               </span>
             </span>

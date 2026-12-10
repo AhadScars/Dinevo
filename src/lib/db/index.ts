@@ -63,6 +63,13 @@ CREATE TABLE IF NOT EXISTS menu_item_variants (
   sort_order INTEGER NOT NULL,
   FOREIGN KEY (item_id) REFERENCES menu_items(id)
 );
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS qr_codes (
   id TEXT PRIMARY KEY,
   restaurant_id TEXT NOT NULL,
@@ -314,6 +321,13 @@ async function openStore() {
       await sql.exec("ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS password_note TEXT");
       // Existing databases skip the full schema. This table still has to appear.
       await sql.exec(`
+        CREATE TABLE IF NOT EXISTS contact_messages (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          phone TEXT NOT NULL,
+          message TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS menu_item_variants (
           id TEXT PRIMARY KEY,
           item_id TEXT NOT NULL,

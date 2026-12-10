@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CompanyFrame, modernPrimary } from "@/components/company-site";
+import { CardRings, SoftDots } from "@/components/navy-motion";
 
 export const metadata = {
   title: { absolute: "Who we are · Scanora Digital" },
@@ -13,7 +14,8 @@ const founders = [
     role: "Co-Founder",
     focus: "IT & Technology Management",
     text: "Leading the technology side of Scanora Digital, focusing on software development, technical operations, and product management.",
-    tone: "bg-[#0b1f44] text-white",
+    tone: "navy-sheen has-soft-dots bg-[#0b1f44] text-white",
+    dots: true,
   },
   {
     name: "Arkam Khan",
@@ -22,6 +24,7 @@ const founders = [
     focus: "Marketing & Business Management",
     text: "Leading marketing, business development, brand strategy, and customer relationships.",
     tone: "bg-[#f4f7ff] text-[#0b1f44]",
+    dots: false,
   },
 ];
 
@@ -55,10 +58,11 @@ export default function WhoWeArePage() {
           </div>
         </section>
 
-        <section className="bg-[#0b1f44] text-white">
-          <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
+        <section className="has-card-rings navy-sheen bg-[#0b1f44] text-white">
+          <CardRings />
+          <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:py-16">
             <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Our mission</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">Make everyday processes digital, <span className="text-[#9eb6ff]">faster, more secure, and reliable.</span></h2>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">Make Everyday Processes Digital, <span className="end-gradient-ice">Faster, More Secure, And Reliable.</span></h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-[#c9d4e8]">
               We strive to simplify traditional business operations, improve accessibility, and empower businesses with smart digital solutions that save time and create better experiences.
             </p>
@@ -67,11 +71,14 @@ export default function WhoWeArePage() {
 
         <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The people</p>
-          <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Meet the founders</h2>
+          <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Meet The Founders</h2>
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {founders.map((person) => (
               <article key={person.name} className="card-lift overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(11,31,68,0.06)] sm:grid sm:grid-cols-[9.5rem_1fr]">
-                <div className={`grid min-h-36 place-items-center font-display text-5xl ${person.tone}`}>{person.mark}</div>
+                <div className={`grid min-h-36 place-items-center font-display text-5xl ${person.tone}`}>
+                  {person.dots ? <SoftDots /> : null}
+                  <span className="relative z-10">{person.mark}</span>
+                </div>
                 <div className="p-6 sm:p-8">
                   <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">{person.role}</p>
                   <h3 className="mt-2 font-display text-3xl text-[#0b1f44]">{person.name}</h3>
@@ -87,29 +94,30 @@ export default function WhoWeArePage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:py-20">
             <div>
               <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The work</p>
-              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What we do</h2>
+              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What We Do</h2>
             </div>
             <div className="grid gap-6 text-base leading-7 text-[#3d4d66]">
               <p>We develop smart QR-based software solutions that help businesses digitize their everyday operations.</p>
               <p>Our focus is on creating simple, practical, and reliable digital tools that improve customer experiences and make business processes more efficient.</p>
-              <p className="font-display text-2xl leading-snug text-[#0b1f44]">Our solutions connect the physical world with digital convenience.</p>
+              <p className="font-display text-2xl leading-snug text-[#0b1f44]">Our solutions connect the physical world with <span className="end-gradient">digital convenience.</span></p>
             </div>
           </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">How we work</p>
-          <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our approach</h2>
+          <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our Approach</h2>
           <ol className="mt-8 grid gap-px overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#e5e7eb] sm:grid-cols-2 xl:grid-cols-4">
             {approach.map(([title, text, icon]) => (
-              <li key={title} className="card-cell bg-white px-6 py-8">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#f4f7ff] text-[#2f6bff]">
+              <li key={title} className="navy-sheen card-cell navy-card has-soft-dots bg-[#0b1f44] px-6 py-8 text-white">
+                <SoftDots />
+                <span className="relative z-10 grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-[#9eb6ff]">
                   <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={icon} />
                   </svg>
                 </span>
-                <h3 className="mt-5 font-display text-2xl text-[#0b1f44]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
+                <h3 className="mt-5 font-display text-2xl text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white">{text}</p>
               </li>
             ))}
           </ol>

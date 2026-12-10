@@ -37,7 +37,7 @@ export default function PrivacyPage() {
 
         <Section title="2. Information we collect">
           <p>Our company website is designed primarily to provide information about Scanora Digital, our products, and our services.</p>
-          <p>We do not currently provide a website contact form that collects and stores messages.</p>
+          <p>If you use the contact form, we collect your name, phone number, and message so our team can reply. We store that message.</p>
           <p>If you contact us directly by phone, you voluntarily share information necessary for communication.</p>
           <p>Our website hosting or technical infrastructure may also process limited technical information, such as browser details, IP addresses, and server logs, where applicable.</p>
         </Section>

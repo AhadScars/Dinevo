@@ -40,7 +40,7 @@ const groups: { title: string; text: string; items: { question: string; answer: 
     ],
   },
   {
-    title: "Products and services",
+    title: "Products And Services",
     text: "Products, software solutions and future launches.",
     items: [
       {
@@ -70,7 +70,7 @@ const groups: { title: string; text: string; items: { question: string; answer: 
     ],
   },
   {
-    title: "Contact and support",
+    title: "Contact And Support",
     text: "Contact details and company updates.",
     items: [
       {
@@ -95,7 +95,7 @@ export default function FaqPage() {
       <article>
         <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
           <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Frequently asked questions</p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Got questions? We&apos;re here to help.</h1>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Got Questions? We&apos;re Here To Help.</h1>
           <div className="mt-6 grid max-w-3xl gap-4 text-base leading-7 text-[#3d4d66]">
             <p>Find answers to common questions about Scanora Digital, our company, our products, and how we operate.</p>
             <p>
@@ -106,7 +106,7 @@ export default function FaqPage() {
 
         {groups.map((group, index) => (
           <section key={group.title} className={index === 1 ? "border-y border-[#e5e7eb] bg-[#f4f7ff]" : "bg-white"}>
-            <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[0.72fr_1.28fr] md:py-20">
+            <div className={`mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[0.72fr_1.28fr] md:py-20 ${index < 2 ? "md:items-center" : ""}`}>
               <div>
                 <p className="text-xs tracking-[0.16em] text-[#2f6bff]">0{index + 1}</p>
                 <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">{group.title}</h2>

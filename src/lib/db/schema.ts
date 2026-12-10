@@ -57,6 +57,14 @@ export const menuItemVariants = sqliteTable("menu_item_variants", {
   sortOrder: integer("sort_order").notNull(),
 });
 
+export const contactMessages = sqliteTable("contact_messages", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  phone: text("phone").notNull(),
+  message: text("message").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
 export const qrCodes = sqliteTable("qr_codes", {
   id: text("id").primaryKey(),
   restaurantId: text("restaurant_id").notNull(),

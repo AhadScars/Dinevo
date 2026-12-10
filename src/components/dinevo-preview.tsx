@@ -62,7 +62,7 @@ export function DinevoPreview({ group }: { group: string }) {
           className="absolute h-px w-px opacity-0"
         />
       ))}
-      <div className="bg-[#0b1f44] px-6 pt-7 pb-6 text-center text-white">
+      <div className="navy-sheen bg-[#0b1f44] px-6 pt-7 pb-6 text-center text-white">
         <p className="text-[11px] tracking-[0.16em] text-[#9eb6ff] uppercase">Menu preview</p>
         <p className="mt-2 font-[family-name:var(--font-menu)] text-4xl leading-none">The Tandoor Room</p>
         <p className="mt-3 text-sm">MG Road · 98765 00000</p>

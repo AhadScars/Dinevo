@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CompanyFrame, modernPrimary, modernQuiet } from "@/components/company-site";
+import { CardRings, SoftDots } from "@/components/navy-motion";
 import { QrMark } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 
@@ -53,7 +54,7 @@ export default async function HomePage() {
         <div>
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Scanora Digital</p>
           <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-5xl md:text-6xl">
-            Where Scanner <span className="hero-word text-[#2f6bff]">Meets</span> <span className="hero-word hero-word-late text-[#2f6bff]">Technology</span>
+            Where Scanner <span className="hero-word end-gradient">Meets</span> <span className="hero-word hero-word-late end-gradient">Technology</span>
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[#3d4d66]">
             Scanora Digital is the company behind innovative scan-powered digital solutions. We create smart, simple, and accessible products that make everyday experiences seamless. Our first product, Dinevo, brings restaurant menus online through QR codes, making it easy for customers to browse menus with a quick scan.
@@ -90,10 +91,11 @@ export default async function HomePage() {
           </p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {services.map(([title, text], index) => (
-              <article key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-                <p className="text-xs tracking-[0.16em] text-[#5b6b80]">0{index + 1}</p>
-                <h3 className="mt-2 font-display text-2xl text-[#0b1f44]">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
+              <article key={title} className="navy-sheen card-lift has-soft-dots rounded-2xl border border-[#0b1f44] bg-[#0b1f44] p-5 text-white shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+                <SoftDots />
+                <p className="text-xs tracking-[0.16em] text-white">0{index + 1}</p>
+                <h3 className="mt-2 font-display text-2xl text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white">{text}</p>
               </article>
             ))}
           </div>
@@ -113,10 +115,10 @@ export default async function HomePage() {
                   New product
                 </p>
                 <h2 className="mt-5 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-5xl">
-                  Turn your paper menu into a <span className="text-[#2f6bff]">smart QR menu</span>
+                  Turn Your Paper Menu Into A <span className="end-gradient">Smart QR Menu</span>
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-7 text-[#5b6b80]">
-                  Place one QR on every table. <span className="text-[#2f6bff]">Guests browse the latest menu, and you change a price from one place so every table shows it.</span>
+                  Place one QR on every table. <span className="end-gradient">Guests browse the latest menu, and you change a price from one place so every table shows it.</span>
                 </p>
                 <ul className="mt-6 grid gap-3">
                   {dinevoSteps.map(([title, text, icon]) => (
@@ -157,8 +159,9 @@ export default async function HomePage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/featured/table-qr.jpg" alt="A phone menu beside a QR stand on a restaurant table" className="h-full w-full object-cover" />
                 </div>
-                <p className="absolute top-1/2 left-1/2 z-10 w-[min(16rem,82%)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-[#0b1f44] px-5 py-4 text-center font-display text-xl leading-tight text-white shadow-[0_16px_40px_rgba(11,31,68,0.28)]">
-                  From the paper menu <span className="text-[#9eb6ff]">to one QR</span>
+                <p className="navy-sheen has-soft-dots absolute top-1/2 left-1/2 z-10 w-[min(16rem,82%)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-[#0b1f44] px-5 py-4 text-center font-display text-xl leading-tight text-white shadow-[0_16px_40px_rgba(11,31,68,0.28)]">
+                  <SoftDots />
+                  From the paper menu <span className="end-gradient-ice">to one QR</span>
                 </p>
               </div>
             </div>
@@ -166,9 +169,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#0b1f44] text-white">
-        <div className="mx-auto max-w-6xl px-5 py-14 text-center sm:py-16">
-          <p className="font-display text-3xl tracking-tight sm:text-4xl">The company builds it. The product page is where you use it.</p>
+      <section className="has-card-rings navy-sheen bg-[#0b1f44] text-white">
+        <CardRings />
+        <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 text-center sm:py-16">
+          <p className="font-display text-3xl tracking-tight sm:text-4xl">The Company Builds It. The Product Page Is Where You Use It.</p>
           <p className="mt-3 text-base text-[#c9d4e8]">Scanora Digital opens the account. The price, the login, and the instructions stay with the product.</p>
           <Link href="/who-we-are" className="mt-6 inline-flex text-sm font-semibold text-white underline decoration-[#2f6bff] underline-offset-4">
             Who we are
@@ -179,8 +183,9 @@ export default async function HomePage() {
       <section className="border-t border-[#e5e7eb]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <div className="overflow-hidden rounded-[28px] border border-[#e5e7eb] lg:grid lg:grid-cols-[1.18fr_0.82fr]">
-            <div className="bg-[#0b1f44] px-6 py-10 text-white sm:px-10 sm:py-12 lg:order-2">
-              <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Why Scanora</p>
+            <div className="has-card-rings navy-sheen flex flex-col justify-center bg-[#0b1f44] px-6 py-10 text-white sm:px-10 sm:py-12 lg:order-2">
+              <CardRings />
+              <p className="relative z-10 text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Why Scanora</p>
               <h2 className="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl">Why Choose Scanora Digital?</h2>
               <p className="mt-4 max-w-sm text-base leading-7 text-[#c9d4e8]">We turn simple scans into smarter digital experiences.</p>
             </div>
@@ -207,7 +212,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Get in touch</p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Have an idea? Let&apos;s make it digital.</h2>
+            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Have An Idea? Let&apos;s Make It Digital.</h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-[#3d4d66]">
               Whether you&apos;re looking for a smarter way to connect customers, exploring our products, or interested in something new, we&apos;d love to hear from you.
             </p>

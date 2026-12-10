@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CompanyFrame, modernLink, modernPrimary } from "@/components/company-site";
+import { ContactForm } from "@/components/contact-form";
+import { CompanyFrame, modernLink } from "@/components/company-site";
 
 const phones = [
   { display: "+91 91409 80834", href: "tel:+919140980834" },
@@ -8,7 +9,7 @@ const phones = [
 
 export const metadata = {
   title: { absolute: "Contact us · Scanora Digital" },
-  description: "Call Scanora Digital on +91 91409 80834 or +91 93355 36438.",
+  description: "Call Scanora Digital, or send your name, phone, and a message.",
 };
 
 export default function ContactPage() {
@@ -17,9 +18,9 @@ export default function ContactPage() {
       <article className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Contact us</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-[#0b1f44] sm:text-5xl">Get in touch</h1>
+          <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-[#0b1f44] sm:text-5xl">Get In Touch</h1>
           <p className="mt-5 max-w-md text-base leading-7 text-[#3d4d66]">
-            Call either number. If you want a product, open Our products. The price and the way to start are on that product&apos;s page.
+            Call either number, or send a message. If you want a product, open Our products. The price and the way to start are on that product&apos;s page.
           </p>
 
           <div className="mt-10 grid gap-6">
@@ -55,17 +56,9 @@ export default function ContactPage() {
         </div>
 
         <section className="rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_12px_32px_rgba(11,31,68,0.08)] sm:p-8">
-          <h2 className="font-display text-3xl text-[#0b1f44]">Call us</h2>
-          <p className="mt-2 text-sm leading-6 text-[#3d4d66]">Tap a number. It opens the dialer on your phone.</p>
-          <div className="mt-6 grid gap-3">
-            {phones.map((phone) => (
-              <a key={phone.href} href={phone.href} className="card-lift block rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] px-4 py-4">
-                <span className="block text-xs tracking-[0.14em] text-[#5b6b80] uppercase">Phone</span>
-                <span className="mt-1 block font-display text-2xl whitespace-nowrap text-[#0b1f44] sm:text-3xl">{phone.display}</span>
-                <span className={`${modernPrimary} mt-3`}>Call</span>
-              </a>
-            ))}
-          </div>
+          <h2 className="font-display text-3xl text-[#0b1f44]">Send A Message</h2>
+          <p className="mt-2 text-sm leading-6 text-[#3d4d66]">Leave your name, phone, and what you need. We will call you back.</p>
+          <ContactForm />
         </section>
       </article>
     </CompanyFrame>
