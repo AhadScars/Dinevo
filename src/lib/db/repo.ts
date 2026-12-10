@@ -782,3 +782,12 @@ export async function listContactMessages(): Promise<ContactMessage[]> {
   await ensureContactTable();
   return db().select().from(contactMessages).orderBy(desc(contactMessages.createdAt)).all();
 }
+
+export async function deleteContactMessage(id: string): Promise<boolean> {
+  await gate();
+  await ensureContactTable();
+  const existing = await db().select({ id: contactMessages.id }).from(contactMessages).where(eq(contactMessages.id, id)).get();
+  if (!existing) return false;
+  await db().delete(contactMessages).where(eq(contactMessages.id, id)).run();
+  return true;
+}

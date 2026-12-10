@@ -42,12 +42,14 @@ export function SubmitButton({
   name,
   value,
   className = "",
+  confirmText,
 }: {
   children: React.ReactNode;
   variant?: "primary" | "quiet" | "danger";
   name?: string;
   value?: string;
   className?: string;
+  confirmText?: string;
 }) {
   const { pending } = useFormStatus();
   const variantClass =
@@ -57,7 +59,16 @@ export function SubmitButton({
         ? "inline-flex items-center justify-center rounded-full border border-[#2f6bff] bg-white px-3 py-1.5 text-sm font-medium text-[#0b1f44] hover:bg-[#f4f7ff] disabled:opacity-60"
         : primaryButton;
   return (
-    <button type="submit" name={name} value={value} disabled={pending} className={`${variantClass} ${className}`}>
+    <button
+      type="submit"
+      name={name}
+      value={value}
+      disabled={pending}
+      className={`${variantClass} ${className}`}
+      onClick={(event) => {
+        if (confirmText && !window.confirm(confirmText)) event.preventDefault();
+      }}
+    >
       {pending ? "Please wait" : children}
     </button>
   );
