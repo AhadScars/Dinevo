@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CompanyFrame, modernPrimary, modernQuiet } from "@/components/company-site";
+import { CompanyFrame, modernPrimary } from "@/components/company-site";
 import { CardRings, SoftDots } from "@/components/navy-motion";
-import { QrMark } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 
 export const metadata = {
@@ -30,50 +29,38 @@ export default async function HomePage() {
 
   return (
     <CompanyFrame>
-      <section className="relative overflow-hidden">
-        <div className="hero-scan" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="hero-scan hero-scan-corner" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
-        <div>
-          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Scanora Digital</p>
-          <h1 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-5xl md:text-6xl">
-            Where Scanner <span className="hero-word end-gradient">Meets</span> <span className="hero-word hero-word-late end-gradient">Technology</span>
-          </h1>
-          <p className="mt-5 max-w-lg text-base leading-7 text-[#3d4d66]">
-            Scanora Digital is the company behind innovative scan-powered digital solutions. We create smart, simple, and accessible products that make everyday experiences seamless. Our first product, Dinevo, brings restaurant menus online through QR codes, making it easy for customers to browse menus with a quick scan.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className={modernPrimary}>
-              Contact us
-            </Link>
-            <Link href="/dinevo" className={modernQuiet}>
-              See Dinevo
-            </Link>
+      <section className="relative bg-[#dcedfe]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/featured/hero-scan.png" alt="A phone QR linked to reviews, a digital menu, a cyber cafe, billing, and many more" className="block h-auto w-full" />
+        <div className="absolute inset-0 flex items-center">
+          <div className="mx-auto w-full max-w-6xl px-4 lg:px-5">
+            <div className="max-w-[46%] sm:max-w-[40%] lg:max-w-xl">
+              <p className="inline-flex rounded-full border border-[#d5e3ff] bg-white px-1.5 py-px text-[7px] font-semibold tracking-[0.12em] text-[#2f6bff] uppercase sm:px-3 sm:py-1 sm:text-[10px] lg:px-4 lg:py-1.5 lg:text-[11px] lg:tracking-[0.16em]">Smart Digital Solutions</p>
+              <h1 className="mt-1 font-display text-[12px] leading-[1.05] font-extrabold tracking-tight text-[#0b1f44] sm:mt-2 sm:text-[1.65rem] lg:mt-5 lg:text-5xl xl:text-6xl">
+                Where Scanner
+                <br />
+                <span className="whitespace-nowrap">Meets <span className="hero-word text-[#2f6bff] underline decoration-[#2f6bff] decoration-2 underline-offset-[2px] sm:decoration-[3px] sm:underline-offset-[6px] lg:underline-offset-[8px]">Technology</span></span>
+              </h1>
+              <p className="mt-1 max-w-md text-[8px] leading-[1.25] text-[#3d4d66] sm:mt-2 sm:text-xs sm:leading-5 lg:mt-6 lg:text-base lg:leading-7">
+                Complete digital scanner solutions for modern businesses. From Google Reviews and digital restaurant menus to cyber cafe management and billing systems — we make business operations simpler, faster, and more connected.
+              </p>
+              <div className="mt-1 flex flex-nowrap gap-1 sm:mt-3 sm:gap-2 lg:mt-8 lg:gap-3">
+                <Link href="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#2f6bff] px-2 py-0.5 text-[8px] font-semibold whitespace-nowrap text-white hover:bg-[#1f5bef] sm:px-3 sm:py-1.5 sm:text-xs lg:px-6 lg:py-3 lg:text-base">
+                  Contact us
+                </Link>
+                <Link href="#services" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#c9d6ee] bg-white px-2 py-0.5 text-[8px] font-semibold whitespace-nowrap text-[#0b1f44] hover:border-[#2f6bff] sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs lg:px-6 lg:py-3 lg:text-base">
+                  Explore Our Services
+                  <svg viewBox="0 0 24 24" className="h-3 w-3 lg:h-4 lg:w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
           </div>
-        </div>
-        <aside className="card-lift self-start rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] px-6 py-5 shadow-[0_12px_32px_rgba(11,31,68,0.08)]">
-          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The company</p>
-          <p className="mt-2 font-display text-2xl leading-tight text-[#0b1f44]">Scan. Connect. Experience.</p>
-          <CompanyBurst />
-          <ul className="mt-1 grid gap-2 text-[13px] leading-5 text-[#3d4d66]">
-            <li><span className="font-semibold text-[#0b1f44]">Smart Digital Products: </span>We build innovative, scan-powered products that make everyday experiences easier.</li>
-            <li><span className="font-semibold text-[#0b1f44]">Quick &amp; Easy Access: </span>Users can scan a QR code and access the right information without installing an app or creating an account.</li>
-            <li><span className="font-semibold text-[#0b1f44]">Dedicated Product Pages: </span>Every product has its own page with pricing, login, features, and details.</li>
-            <li><span className="font-semibold text-[#0b1f44]">Simple Account Setup: </span>We help businesses get started with personalized account creation.</li>
-          </ul>
-        </aside>
         </div>
       </section>
 
-      <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
+      <section id="services" className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our services</p>
           <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What Scanora Offers</h2>
@@ -211,37 +198,5 @@ export default async function HomePage() {
   );
 }
 
-const burstIcons = [
-  { x: "-104px", y: "-24px", d: "0.45s", dPath: "M5 7h14M5 12h14M5 17h9" },
-  { x: "-68px", y: "-68px", d: "0.55s", dPath: "M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2" },
-  { x: "0px", y: "-78px", d: "0.65s", dPath: "M10 14a4 4 0 0 0 6 .4l1.6-1.6a4 4 0 0 0-5.6-5.6L11 8M14 10a4 4 0 0 0-6-.4l-1.6 1.6a4 4 0 0 0 5.6 5.6L13 16" },
-  { x: "68px", y: "-68px", d: "0.75s", dPath: "M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10zM12 11.2a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8z" },
-  { x: "104px", y: "-24px", d: "0.85s", dPath: "M4 9h16l-1.2 10H5.2L4 9zM8 9l1.4-4h5.2L16 9M9 13v3M15 13v3" },
-  { x: "78px", y: "46px", d: "0.95s", dPath: "M5 6h14v8H8l-3 3V6z" },
-  { x: "0px", y: "62px", d: "1.05s", dPath: "M4 7h16v11H4zM8 15l2.2-2.4 1.8 1.8L15 11l5 5" },
-  { x: "-78px", y: "46px", d: "1.15s", dPath: "M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM8.6 12.2l2.3 2.3 4.5-4.8" },
-];
-
-function CompanyBurst() {
-  return (
-    <div className="company-burst" aria-hidden="true">
-      {burstIcons.map((icon) => (
-        <span
-          key={icon.dPath}
-          className="company-icon"
-          style={{ ["--x" as string]: icon.x, ["--y" as string]: icon.y, ["--d" as string]: icon.d }}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-            <path d={icon.dPath} />
-          </svg>
-        </span>
-      ))}
-      <span className="company-qr">
-        <QrMark className="h-[54px] w-[54px]" />
-        <span className="company-qr-line" />
-      </span>
-    </div>
-  );
-}
 
 

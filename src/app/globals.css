@@ -368,107 +368,6 @@ details[open] .faq-panel {
   }
 }
 
-.company-burst {
-  position: relative;
-  height: 188px;
-  margin-top: 0.5rem;
-}
-
-.company-qr {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  display: grid;
-  width: 72px;
-  height: 72px;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 10px 22px rgba(11, 31, 68, 0.08);
-  transform: translate(-50%, -50%);
-}
-
-.company-qr svg {
-  width: 54px;
-  height: 54px;
-}
-
-.company-qr-line {
-  position: absolute;
-  right: 8px;
-  left: 8px;
-  height: 2px;
-  border-radius: 999px;
-  background: #2f6bff;
-  box-shadow: 0 0 10px rgba(47, 107, 255, 0.85);
-  animation: company-scan 2.4s ease-in-out infinite;
-}
-
-.company-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border: 1px solid #e5e7eb;
-  border-radius: 999px;
-  background: #fff;
-  color: #2f6bff;
-  box-shadow: 0 8px 16px rgba(11, 31, 68, 0.08);
-  opacity: 0;
-  animation: company-icon-out 3.6s linear infinite;
-  animation-delay: var(--d, 0.5s);
-}
-
-.company-icon svg {
-  width: 16px;
-  height: 16px;
-}
-
-@keyframes company-icon-out {
-  0%,
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  16% {
-    opacity: 1;
-    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) - 12px)) scale(1.1);
-  }
-  24% {
-    opacity: 1;
-    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) + 5px)) scale(0.94);
-  }
-  32%,
-  70% {
-    opacity: 1;
-    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
-  }
-}
-
-@keyframes company-scan {
-  0% {
-    top: 10px;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    top: 58px;
-    opacity: 0;
-  }
-}
-
 .product-scan {
   position: relative;
   display: none;
@@ -874,16 +773,6 @@ details[open] .faq-panel {
     opacity: 1;
     animation: none;
     transform: none;
-  }
-
-  .company-icon {
-    opacity: 1;
-    animation: none;
-    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
-  }
-
-  .company-qr-line {
-    display: none;
   }
 
   .navy-sheen {

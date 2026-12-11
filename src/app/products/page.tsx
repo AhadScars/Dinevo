@@ -5,7 +5,7 @@ import { QrMark } from "@/components/ui";
 
 export const metadata = {
   title: { absolute: "Our products · Scanora Digital" },
-  description: "Digital products from Scanora Digital. Dinevo, the QR menu for restaurants, is ₹199 a month or ₹2000 a year.",
+  description: "Digital products from Scanora Digital. Dinevo is ₹199 a month or ₹1999 a year without NFC, and ₹299 a month or ₹2999 a year with NFC.",
 };
 
 const traits = [
@@ -52,8 +52,8 @@ export default function ProductsPage() {
                 <p className="mt-2 font-display text-2xl text-[#0b1f44]">Smart digital menus. <span className="end-gradient">One simple scan.</span></p>
                 <p className="mt-4 text-sm leading-6 text-[#3d4d66]">A QR-powered digital menu solution that helps restaurants make their menus accessible through a simple scan.</p>
                 <p className="mt-4 text-sm text-[#5b6b80]">Category: Restaurant technology</p>
-                <p className="mt-4 font-display text-3xl text-[#0b1f44]">₹199 a month</p>
-                <p className="mt-1 text-base text-[#5b6b80]">or ₹2000 for the year</p>
+                <p className="mt-4 font-display text-3xl text-[#0b1f44]">₹199 a month, or ₹1999 a year</p>
+                <p className="mt-1 text-base text-[#5b6b80]">Without NFC. With NFC: ₹299 a month, or ₹2999 a year.</p>
                 <Link href="/dinevo" className={`${modernPrimary} mt-6`}>
                   Explore Dinevo
                 </Link>

@@ -12,13 +12,14 @@ import { getSession } from "@/lib/session";
 export const metadata = {
   title: "QR menus for restaurants",
   description:
-    "One QR for every table. Guests read your menu and order with the waiter. ₹199 for 30 days, or ₹2000 for a year.",
+    "One QR for every table. Guests read your menu and order with the waiter. ₹199 a month or ₹1999 a year without NFC. ₹299 a month or ₹2999 a year with NFC.",
 };
 
 const nav = [
   { href: "#product", label: "Features" },
   { href: "#how", label: "How it works" },
   { href: "#migration", label: "Free setup" },
+  { href: "#nfc", label: "NFC" },
   { href: "#pricing", label: "Pricing" },
   { href: "#owners", label: "For restaurants" },
   { href: "#questions", label: "FAQ" },
@@ -56,19 +57,30 @@ const reasons = [
   "Orders continue through your waiter.",
 ];
 
+const nfcBenefits = [
+  ["Tap To Open", "A guest holds their phone near the tag on the table. The menu opens. They do not have to open the camera and line up a code."],
+  ["Easier In Low Light", "A dim table or a busy hand does not have to frame a printed QR. A tap is enough."],
+  ["The Same Menu", "The tag opens the same Dinevo page as the QR. You still have one menu, and one place to change a price."],
+  ["The Waiter Still Takes The Order", "NFC does not add a cart or a payment. Guests read the menu and tell the waiter what they would like."],
+];
+
 const prices = [
   {
-    name: "Monthly",
+    name: "Without NFC",
     price: "₹199",
-    unit: "for 30 days",
-    points: ["Full digital menu access", "Same QR code", "Menu management", "Renew every 30 days"],
+    unit: "a month · 30 days",
+    year: "₹1999",
+    yearUnit: "a year · 365 days",
+    points: ["Digital menu and one QR", "Menu management", "Free menu migration", "Same QR when you renew"],
     featured: false,
   },
   {
-    name: "Yearly",
-    price: "₹2000",
-    unit: "for 365 days",
-    points: ["Full digital menu access", "Same QR code", "Menu management", "Full-year access"],
+    name: "With NFC",
+    price: "₹299",
+    unit: "a month · 30 days",
+    year: "₹2999",
+    yearUnit: "a year · 365 days",
+    points: ["Everything in the without-NFC plan", "NFC tags for your tables", "Guests tap to open the same menu", "Same QR when you renew"],
     featured: true,
   },
 ];
@@ -86,7 +98,8 @@ const questions = [
     ),
   },
   { question: "Who is Dinevo for?", answer: "Restaurants that want one menu on every table. Your team updates the dishes. Guests only read and order with the waiter." },
-  { question: "What does Dinevo cost?", answer: "₹199 for 30 days, or ₹2000 for a year. Scanora Digital opens the account and starts the plan you choose. No card payment is collected on this page." },
+  { question: "What does Dinevo cost?", answer: "Without NFC: ₹199 for 30 days, or ₹1999 for 365 days. With NFC: ₹299 for 30 days, or ₹2999 for 365 days. Scanora Digital opens the account and starts the plan you choose. No card payment is collected on this page." },
+  { question: "What does NFC add?", answer: "Guests can tap a tag on the table to open the same menu, instead of scanning the QR with the camera. The waiter still takes the order. NFC is included in the ₹299 month and the ₹2999 year." },
   { question: "Can you move my current menu?", answer: "Yes. Send a photo, a PDF, or a list of your dishes. We add the categories, names, and prices into your account for free. You can edit them any time after that." },
   { question: "What do guests see?", answer: "Your restaurant name, address, phone, and GSTIN, then one category at a time. Each category can have a photo. Each dish shows its name, price, an optional description, and a veg or non-veg mark." },
   { question: "How many QR codes do I get?", answer: "One. Print as many copies as you need. The code stays the same when you renew." },
@@ -135,7 +148,7 @@ export default async function DinevoPage() {
             Guests scan, explore your dishes, and order with the waiter. You manage your restaurant menu and update prices directly from your phone.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {["₹199 a month", "No app required", "Free menu setup"].map((item) => (
+            {["₹199 or ₹299 a month", "No app required", "Free menu setup"].map((item) => (
               <li key={item} className="rounded-full border border-[#c5d4f5] bg-[#f4f7ff] px-3 py-1 text-xs font-semibold text-[#0b1f44]">
                 {item}
               </li>
@@ -231,13 +244,31 @@ export default async function DinevoPage() {
         </div>
       </section>
 
-      <section id="pricing" className="scroll-mt-24">
+      <section id="nfc" className="scroll-mt-24 border-t border-[#e5e7eb]">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">NFC</p>
+          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">Tap The Table. The Menu Opens.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3d4d66]">
+            NFC is a small tag on the table. A guest holds their phone against it and the Dinevo menu opens. The QR stays on the table too. NFC is included on the ₹299 month and the ₹2999 year.
+          </p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {nfcBenefits.map(([title, text]) => (
+              <article key={title} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-6">
+                <h3 className="text-lg font-semibold text-[#0b1f44]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#3d4d66]">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" className="scroll-mt-24 border-t border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
           <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Pricing</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">₹199 A Month, Or ₹2000 A Year.</h2>
-          <p className="mt-2 font-display text-2xl text-[#0b1f44]">Simple pricing. No complications.</p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">₹199 Or ₹299 A Month. ₹1999 Or ₹2999 A Year.</h2>
+          <p className="mt-2 font-display text-2xl text-[#0b1f44]">Without NFC, or with NFC.</p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#3d4d66]">
-            Monthly and yearly plans include the same digital menu and QR. Your existing menu migration is free. Payment is made to Scanora Digital when your account is ready. No card payment is collected through this page.
+            Both plans include the digital menu, one QR, and free menu migration. NFC tags are on the ₹299 month and the ₹2999 year, so guests can tap to open the same menu. A month is 30 days. A year is 365 days. Payment is made to Scanora Digital when your account is ready. No card payment is collected through this page.
           </p>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {prices.map((plan) => (
@@ -249,11 +280,13 @@ export default async function DinevoPage() {
                 <div className="relative z-10 flex items-center justify-between gap-3">
                   <h3 className={`text-lg font-semibold ${plan.featured ? "text-[#9eb6ff]" : "text-[#0b1f44]"}`}>{plan.name}</h3>
                   {plan.featured ? (
-                    <span className="rounded-full bg-[#2f6bff] px-3 py-1 text-xs font-semibold text-white">Best value</span>
+                    <span className="rounded-full bg-[#2f6bff] px-3 py-1 text-xs font-semibold text-white">Includes NFC</span>
                   ) : null}
                 </div>
                 <p className="relative z-10 mt-4 font-display text-4xl tracking-tight sm:text-5xl">{plan.price}</p>
                 <p className={`relative z-10 mt-1 text-sm ${plan.featured ? "text-[#c9d4e8]" : "text-[#5b6b80]"}`}>{plan.unit}</p>
+                <p className="relative z-10 mt-4 font-display text-3xl tracking-tight">{plan.year}</p>
+                <p className={`relative z-10 mt-1 text-sm ${plan.featured ? "text-[#c9d4e8]" : "text-[#5b6b80]"}`}>{plan.yearUnit}</p>
                 <ul className={`relative z-10 mt-4 grid flex-1 gap-2 text-sm leading-6 ${plan.featured ? "text-[#c9d4e8]" : "text-[#3d4d66]"}`}>
                   {plan.points.map((point) => (
                     <li key={point}>{point}</li>
