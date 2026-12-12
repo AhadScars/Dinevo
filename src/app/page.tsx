@@ -30,34 +30,32 @@ export default async function HomePage() {
   return (
     <CompanyFrame>
       <section className="relative bg-[#dcedfe]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/featured/hero-scan.png" alt="A phone QR linked to reviews, a digital menu, a cyber cafe, billing, and many more" className="block h-auto w-full" />
-        <div className="absolute inset-0 flex items-center">
-          <div className="mx-auto w-full max-w-6xl px-4 lg:px-5">
-            <div className="max-w-[46%] sm:max-w-[40%] lg:max-w-xl">
-              <p className="inline-flex rounded-full border border-[#d5e3ff] bg-white px-1.5 py-px text-[7px] font-semibold tracking-[0.12em] text-[#2f6bff] uppercase sm:px-3 sm:py-1 sm:text-[10px] lg:px-4 lg:py-1.5 lg:text-[11px] lg:tracking-[0.16em]">Smart Digital Solutions</p>
-              <h1 className="mt-1 font-display text-[12px] leading-[1.05] font-extrabold tracking-tight text-[#0b1f44] sm:mt-2 sm:text-[1.65rem] lg:mt-5 lg:text-5xl xl:text-6xl">
-                Where Scanner
-                <br />
-                <span className="whitespace-nowrap">Meets <span className="hero-word text-[#2f6bff] underline decoration-[#2f6bff] decoration-2 underline-offset-[2px] sm:decoration-[3px] sm:underline-offset-[6px] lg:underline-offset-[8px]">Technology</span></span>
-              </h1>
-              <p className="mt-1 max-w-md text-[8px] leading-[1.25] text-[#3d4d66] sm:mt-2 sm:text-xs sm:leading-5 lg:mt-6 lg:text-base lg:leading-7">
-                Complete digital scanner solutions for modern businesses. From Google Reviews and digital restaurant menus to cyber cafe management and billing systems — we make business operations simpler, faster, and more connected.
-              </p>
-              <div className="mt-1 flex flex-nowrap gap-1 sm:mt-3 sm:gap-2 lg:mt-8 lg:gap-3">
-                <Link href="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#2f6bff] px-2 py-0.5 text-[8px] font-semibold whitespace-nowrap text-white hover:bg-[#1f5bef] sm:px-3 sm:py-1.5 sm:text-xs lg:px-6 lg:py-3 lg:text-base">
-                  Contact us
-                </Link>
-                <Link href="#services" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#c9d6ee] bg-white px-2 py-0.5 text-[8px] font-semibold whitespace-nowrap text-[#0b1f44] hover:border-[#2f6bff] sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs lg:px-6 lg:py-3 lg:text-base">
-                  Explore Our Services
-                  <svg viewBox="0 0 24 24" className="h-3 w-3 lg:h-4 lg:w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </Link>
-              </div>
+        <div className="mx-auto w-full max-w-6xl px-5 pt-8 pb-6 md:absolute md:inset-0 md:z-10 md:flex md:items-center md:px-4 md:py-0 lg:px-5">
+          <div className="max-w-xl md:max-w-[40%] lg:max-w-xl">
+            <p className="inline-flex rounded-full border border-[#d5e3ff] bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#2f6bff] uppercase md:px-3 md:py-1 md:text-[10px] lg:px-4 lg:py-1.5 lg:text-[11px]">Smart Digital Solutions</p>
+            <h1 className="mt-4 font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-[#0b1f44] sm:text-5xl md:mt-2 md:text-[1.65rem] lg:mt-5 lg:text-5xl xl:text-6xl">
+              Where Scanner
+              <br />
+              <span className="md:whitespace-nowrap">Meets <span className="hero-word text-[#2f6bff] underline decoration-[#2f6bff] decoration-2 underline-offset-[6px] sm:decoration-[3px] lg:underline-offset-[8px]">Technology</span></span>
+            </h1>
+            <p className="mt-4 max-w-md text-base leading-7 text-[#3d4d66] md:mt-2 md:text-xs md:leading-5 lg:mt-6 lg:text-base lg:leading-7">
+              Complete digital scanner solutions for modern businesses. From Google Reviews and digital restaurant menus to cyber cafe management and billing systems — we make business operations simpler, faster, and more connected.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3 md:mt-3 md:flex-nowrap md:gap-2 lg:mt-8 lg:gap-3">
+              <Link href="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#2f6bff] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white hover:bg-[#1f5bef] md:px-3 md:py-1.5 md:text-xs lg:px-6 lg:py-3 lg:text-base">
+                Contact us
+              </Link>
+              <Link href="#services" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#c9d6ee] bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#0b1f44] hover:border-[#2f6bff] md:gap-2 md:px-3 md:py-1.5 md:text-xs lg:px-6 lg:py-3 lg:text-base">
+                Explore Our Services
+                <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-3 md:w-3 lg:h-4 lg:w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
             </div>
           </div>
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/featured/hero-scan.png" alt="A phone QR linked to reviews, a digital menu, a cyber cafe, billing, and many more" className="hidden h-auto w-full md:block" />
       </section>
 
       <section id="services" className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
