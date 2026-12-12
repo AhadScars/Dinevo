@@ -66,7 +66,7 @@ export function OwnerMenuBoard({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={current.image} alt="" className="h-16 w-16 rounded-full border-2 border-[#2f6bff] object-cover" />
           ) : null}
-          <h2 className="text-lg font-semibold text-[#0b1f44]">{current.name}</h2>
+          <h2 className="font-display text-lg text-[#0b1f44]">{current.name}</h2>
         </div>
         <ul className="mt-4 grid gap-2">
           {dishes.map((item) => (

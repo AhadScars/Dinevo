@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Libre_Franklin, Lobster } from "next/font/google";
+import { Libre_Franklin, Lobster, Poppins } from "next/font/google";
 import { connection } from "next/server";
 import "./globals.css";
 
@@ -8,9 +8,10 @@ const sans = Libre_Franklin({
   variable: "--font-libre",
 });
 
-const display = Fraunces({
+const display = Poppins({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: "800",
+  variable: "--font-poppins",
 });
 
 const script = Lobster({

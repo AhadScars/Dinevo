@@ -89,7 +89,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
       </Card>
 
       <Card tone="menu">
-        <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Set a new password</h2>
+        <h2 className="font-display text-xl text-[#0b1f44]">Set a new password</h2>
         <p className="mt-1 text-sm text-muted">Use this if the owner forgets the login. The password above updates to what you save.</p>
         <ActionForm action={ownerPasswordAction} className="mt-4 grid max-w-sm gap-3">
           <input type="hidden" name="restaurantId" value={restaurant.id} />
@@ -99,7 +99,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
       </Card>
 
       <Card tone="menu" className="text-center">
-        <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Menu QR</h2>
+        <h2 className="font-display text-xl text-[#0b1f44]">Menu QR</h2>
         {code ? (
           <>
             <p className="mt-1 text-sm text-muted">Print this same code for every table.</p>
@@ -125,7 +125,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
       </Card>
 
       <Card tone="menu">
-        <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Plan and validity</h2>
+        <h2 className="font-display text-xl text-[#0b1f44]">Plan and validity</h2>
         <p className="mt-1 text-sm text-muted">Dinevo does not collect payment. This only sets access.</p>
         {choices.length === 0 ? (
           <div className="mt-4">

@@ -112,7 +112,7 @@ export function PosterBanner({
       <div className={`flex flex-wrap gap-3 bg-[#0b1f44] px-6 pt-5 text-white ${center ? "flex-col items-center text-center" : "items-start justify-between"}`}>
         <div className="min-w-0">
           {kicker ? <div className="text-[11px] tracking-[0.18em] text-[#9eb6ff] uppercase">{kicker}</div> : null}
-          <h1 className="mt-1 font-sans text-3xl font-semibold tracking-tight">{title}</h1>
+          <h1 className="mt-1 font-display text-3xl tracking-tight">{title}</h1>
         </div>
         {extra}
       </div>
@@ -126,7 +126,7 @@ export function PosterCardHead({ title, count }: { title: string; count?: number
   return (
     <div className="-mx-5 -mt-5 mb-4">
       <div className="flex items-center justify-between bg-[#0b1f44] px-5 py-2.5 text-white">
-        <h2 className="text-xs font-semibold tracking-[0.14em] uppercase">{title}</h2>
+        <h2 className="font-display text-xs tracking-[0.14em] uppercase">{title}</h2>
         {count !== undefined ? <p className="font-sans text-2xl leading-none font-semibold tabular-nums">{count}</p> : null}
       </div>
       <svg viewBox="0 0 360 32" preserveAspectRatio="none" className="block h-6 w-full" aria-hidden>

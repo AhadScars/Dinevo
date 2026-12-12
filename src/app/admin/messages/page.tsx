@@ -23,7 +23,7 @@ export default async function MessagesPage() {
       {messages.map((message) => (
         <Card key={message.id} tone="menu">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg text-[#0b1f44]">{message.name}</h2>
+            <h2 className="font-display text-lg text-[#0b1f44]">{message.name}</h2>
             <p className="text-xs text-[#5b6b80]">{formatStamp(message.createdAt)}</p>
           </div>
           <a href={`tel:${message.phone.replace(/\s/g, "")}`} className="mt-1 inline-block text-sm font-semibold text-[#2f6bff]">

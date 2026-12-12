@@ -33,7 +33,7 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-5 pt-8 pb-6 md:absolute md:inset-0 md:z-10 md:flex md:items-center md:px-4 md:py-0 lg:px-5">
           <div className="max-w-xl md:max-w-[40%] lg:max-w-xl">
             <p className="inline-flex rounded-full border border-[#d5e3ff] bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#2f6bff] uppercase md:px-3 md:py-1 md:text-[10px] lg:px-4 lg:py-1.5 lg:text-[11px]">Smart Digital Solutions</p>
-            <h1 className="mt-4 font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-[#0b1f44] sm:text-5xl md:mt-2 md:text-[1.65rem] lg:mt-5 lg:text-5xl xl:text-6xl">
+            <h1 className="mt-4 font-display text-4xl leading-[1.02] font-extrabold tracking-tight text-[#0b1f44] sm:text-5xl md:mt-2 md:text-[1.65rem] lg:mt-5 lg:text-5xl xl:text-6xl">
               Where Scanner
               <br />
               <span className="md:whitespace-nowrap">Meets <span className="hero-word text-[#2f6bff] underline decoration-[#2f6bff] decoration-2 underline-offset-[6px] sm:decoration-[3px] lg:underline-offset-[8px]">Technology</span></span>
@@ -105,7 +105,7 @@ export default async function HomePage() {
                         </svg>
                       </span>
                       <div>
-                        <h3 className="font-semibold text-[#0b1f44]">{title}</h3>
+                        <h3 className="font-display text-[#0b1f44]">{title}</h3>
                         <p className="mt-0.5 text-sm leading-6 text-[#5b6b80]">{text}</p>
                       </div>
                     </li>

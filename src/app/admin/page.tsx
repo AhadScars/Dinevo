@@ -74,7 +74,7 @@ export default async function AdminHomePage() {
       </div>
 
       <div className="grid gap-3">
-        <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Needs attention</h2>
+        <h2 className="font-display text-xl text-[#0b1f44]">Needs attention</h2>
         <div className="grid gap-4 lg:grid-cols-3">
           <AttentionList
             title="Pending"
@@ -108,7 +108,7 @@ export default async function AdminHomePage() {
 
       <Card tone="menu">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Plans</h2>
+          <h2 className="font-display text-xl text-[#0b1f44]">Plans</h2>
           <Link href="/admin/plans" className="text-sm text-olive">
             Edit
           </Link>
@@ -139,7 +139,7 @@ export default async function AdminHomePage() {
 
       <Card tone="menu">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-sans text-xl font-semibold text-[#0b1f44]">Restaurants</h2>
+          <h2 className="font-display text-xl text-[#0b1f44]">Restaurants</h2>
           <Link href="/admin/restaurants" className="text-sm text-olive">
             View all
           </Link>

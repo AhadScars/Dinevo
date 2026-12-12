@@ -11,7 +11,7 @@
   --color-veg: #1b7a3a;
   --color-nonveg: #b42318;
   --font-sans: var(--font-libre), "Segoe UI", sans-serif;
-  --font-display: var(--font-fraunces), "Iowan Old Style", Palatino, serif;
+  --font-display: var(--font-poppins), "Segoe UI", sans-serif;
 }
 
 html {
@@ -24,6 +24,10 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+.font-display {
+  font-weight: 800;
 }
 
 ::selection {

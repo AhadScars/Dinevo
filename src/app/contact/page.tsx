@@ -29,7 +29,7 @@ export default function ContactPage() {
                 <PhoneMark />
               </span>
               <div>
-                <h2 className="text-sm font-semibold text-[#0b1f44]">Phone</h2>
+                <h2 className="font-display text-sm text-[#0b1f44]">Phone</h2>
                 <div className="mt-1 grid gap-1">
                   {phones.map((phone) => (
                     <a key={phone.href} href={phone.href} className={`text-lg ${modernLink}`}>
@@ -45,7 +45,7 @@ export default function ContactPage() {
                 <ListMark />
               </span>
               <div>
-                <h2 className="text-sm font-semibold text-[#0b1f44]">Products</h2>
+                <h2 className="font-display text-sm text-[#0b1f44]">Products</h2>
                 <Link href="/products" className={`mt-1 inline-block text-lg ${modernLink}`}>
                   Our products
                 </Link>

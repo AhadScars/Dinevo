@@ -41,7 +41,7 @@ export default async function QrPage() {
       {message ? <Notice tone="warn">{message}</Notice> : null}
       {code ? (
         <Card tone="menu" className="w-full text-center">
-          <h2 className="text-lg font-semibold text-[#0b1f44]">{restaurant.name}</h2>
+          <h2 className="font-display text-lg text-[#0b1f44]">{restaurant.name}</h2>
           <p className="mt-1 text-sm text-muted">{restaurant.address || restaurant.city}</p>
           {/* QR image is generated for this restaurant only. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}

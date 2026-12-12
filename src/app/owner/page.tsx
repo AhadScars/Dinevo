@@ -73,7 +73,7 @@ export default async function OwnerHomePage() {
 
       <Card tone="menu" className="w-full text-center">
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <h2 className="text-lg font-semibold text-[#0b1f44]">Menu</h2>
+          <h2 className="font-display text-lg text-[#0b1f44]">Menu</h2>
           <Link href="/owner/categories" className="text-sm text-olive">
             Categories
           </Link>
@@ -100,7 +100,7 @@ export default async function OwnerHomePage() {
 
       <Card tone="menu" className="w-full text-center">
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <h2 className="text-lg font-semibold text-[#0b1f44]">Menu QR</h2>
+          <h2 className="font-display text-lg text-[#0b1f44]">Menu QR</h2>
           <Link href="/owner/qr" className="text-sm text-olive">
             Open QR
           </Link>
@@ -119,19 +119,19 @@ export default async function OwnerHomePage() {
 
       <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Link href="/owner/categories" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="text-lg font-semibold text-[#0b1f44]">Categories</p>
+          <p className="font-display text-lg text-[#0b1f44]">Categories</p>
           <p className="mt-2 text-sm leading-6 text-muted">Choose a photo and save a category.</p>
         </Link>
         <Link href="/owner/menu" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="text-lg font-semibold text-[#0b1f44]">Update the menu</p>
+          <p className="font-display text-lg text-[#0b1f44]">Update the menu</p>
           <p className="mt-2 text-sm leading-6 text-muted">Change a price or hide a dish.</p>
         </Link>
         <Link href="/owner/qr" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="text-lg font-semibold text-[#0b1f44]">Print the QR</p>
+          <p className="font-display text-lg text-[#0b1f44]">Print the QR</p>
           <p className="mt-2 text-sm leading-6 text-muted">One code for the restaurant. Print it as many times as you need.</p>
         </Link>
         <Link href="/owner/settings" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="text-lg font-semibold text-[#0b1f44]">Restaurant profile</p>
+          <p className="font-display text-lg text-[#0b1f44]">Restaurant profile</p>
           <p className="mt-2 text-sm leading-6 text-muted">Name, address, GSTIN, phone, and password.</p>
         </Link>
       </div>

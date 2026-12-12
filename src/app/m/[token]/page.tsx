@@ -29,7 +29,7 @@ function Unavailable() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 text-center">
       <p className="font-display text-5xl">Dinevo</p>
-      <h1 className="mt-6 text-xl">This menu is not available right now.</h1>
+      <h1 className="mt-6 font-display text-xl">This menu is not available right now.</h1>
     </main>
   );
 }

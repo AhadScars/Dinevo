@@ -12,7 +12,7 @@ export default async function PlansPage() {
     <div className="grid gap-6">
       <PageHeader title="Plans" text="Name the plan and set how many days it lasts. Payment stays outside Dinevo." />
       <Card tone="menu">
-        <h2 className="text-lg">New plan</h2>
+        <h2 className="font-display text-lg">New plan</h2>
         <ActionForm action={planAction} className="mt-4 grid gap-3 sm:grid-cols-2">
           <input type="hidden" name="intent" value="create" />
           <Field label="Name" name="name" required />

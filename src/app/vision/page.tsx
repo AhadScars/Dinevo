@@ -35,13 +35,6 @@ export default function VisionPage() {
           </div>
         </section>
 
-        <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
-          <div className="mx-auto grid max-w-6xl gap-6 px-5 py-14 text-base leading-7 text-[#3d4d66] md:grid-cols-2 md:py-16">
-            <p>Our vision goes beyond creating technology. We want to build meaningful digital solutions that simplify everyday challenges, empower businesses, and make digital transformation possible for everyone.</p>
-            <p>We aim to become a trusted name in the digital technology industry by continuously innovating, adapting, and creating solutions that move the world forward.</p>
-          </div>
-        </section>
-
         <section className="has-card-rings navy-sheen bg-[#0b1f44] text-white">
           <CardRings />
           <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:py-20">
@@ -94,27 +87,6 @@ export default function VisionPage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
-          <div>
-            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Trust</p>
-            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Building A Future On Trust</h2>
-            <div className="mt-4 grid gap-4 text-base leading-7 text-[#3d4d66]">
-              <p>We envision a digital world where people and businesses can rely on technology with confidence.</p>
-              <p>Trust, security, and reliability are essential to every digital experience. We aim to build solutions that prioritize data protection, dependable performance, and user confidence.</p>
-              <p>Our goal is to create long-lasting relationships with customers by delivering technology they can depend on.</p>
-            </div>
-          </div>
-          <div>
-            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Tomorrow</p>
-            <h2 className="mt-3 font-display text-3xl text-[#0b1f44]">Empowering Businesses For Tomorrow</h2>
-            <div className="mt-4 grid gap-4 text-base leading-7 text-[#3d4d66]">
-              <p>We want to empower businesses with the technology they need to grow in an increasingly digital world.</p>
-              <p>We envision a future where businesses spend less time managing complicated processes and more time focusing on growth, customer satisfaction, and innovation.</p>
-              <p>Through practical software solutions, we aim to help businesses become more efficient, adaptable, and prepared for tomorrow&apos;s opportunities.</p>
-            </div>
-          </div>
-        </section>
-
         <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
           <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Where this goes</p>
@@ -138,19 +110,6 @@ export default function VisionPage() {
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#3d4d66]">
             We don&apos;t believe in technology just for the sake of technology. We believe in building solutions that have a purpose, solve problems, and make a meaningful difference.
           </p>
-        </section>
-
-        <section className="has-card-rings navy-sheen bg-[#0b1f44] text-white">
-          <CardRings />
-          <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:py-20">
-            <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">The future we are building</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-5xl">Every Great Digital Transformation Begins With An Idea.</h2>
-            <div className="mt-6 grid max-w-3xl gap-4 text-base leading-7 text-[#c9d4e8]">
-              <p>At Scanora Digital, we are starting with a simple belief: the future should be smarter, faster, more secure, and more connected.</p>
-              <p>From our first innovation, Dinevo, to the digital solutions we aspire to create in the future, every step represents our commitment to making technology more useful and accessible.</p>
-              <p>We are not just preparing for the digital future. We want to help build it.</p>
-            </div>
-          </div>
         </section>
 
         <section className="bg-white">

@@ -20,7 +20,7 @@ export default async function RegisterPage() {
     <main className="grid min-h-dvh place-items-center bg-[#ffffff] px-4 py-6">
       <div className="w-full max-w-xl">
         <Wordmark plain href="/" />
-        <h1 className="mt-4 font-sans text-2xl font-semibold text-[#0b1f44]">Scanora opens restaurant accounts</h1>
+        <h1 className="mt-4 font-display text-2xl text-[#0b1f44]">Scanora opens restaurant accounts</h1>
         <p className="mt-3 text-sm leading-6 text-[#3d4d66]">
           Restaurants do not sign up on this page. If you already have a username, log in. If you want Dinevo for your tables, contact Scanora and we will open the account.
         </p>

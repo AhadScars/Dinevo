@@ -133,7 +133,7 @@ function DishDialogPanel({
       }}
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 id={titleId} className="font-sans text-2xl font-semibold text-[#0b1f44]">
+        <h2 id={titleId} className="font-display text-2xl text-[#0b1f44]">
           {title}
         </h2>
         <button type="button" className={quietButton} onClick={onClose}>

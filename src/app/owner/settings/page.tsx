@@ -14,7 +14,7 @@ export default async function SettingsPage() {
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-2">
       <header className="flex items-baseline justify-between gap-2">
-        <h1 className="font-sans text-lg font-semibold text-[#0b1f44]">Settings</h1>
+        <h1 className="font-display text-lg text-[#0b1f44]">Settings</h1>
         <p className="min-w-0 truncate text-xs text-[#3d4d66]">@{restaurant.username}</p>
       </header>
       <Card tone="menu" className="!p-2.5 sm:!p-4">

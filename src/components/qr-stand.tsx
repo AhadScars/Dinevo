@@ -12,7 +12,7 @@ export function QrStand({ name, qrSrc, alt }: { name: string; qrSrc: string; alt
         </svg>
         <div className="relative">
           <ChefHat />
-          <h1 className="mt-3 font-sans text-[2.35rem] leading-none font-extrabold tracking-tight">
+          <h1 className="mt-3 font-display text-[2.35rem] leading-none tracking-tight">
             {lead}
             {tail ? <span className="text-[#2f6bff]"> {tail}</span> : null}
           </h1>
