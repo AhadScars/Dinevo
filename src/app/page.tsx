@@ -36,7 +36,7 @@ export default async function HomePage() {
             <h1 className="mt-4 font-display text-4xl leading-[1.02] font-extrabold tracking-tight text-[#0b1f44] sm:text-5xl md:mt-2 md:text-[1.65rem] lg:mt-5 lg:text-5xl xl:text-6xl">
               Where Scanner
               <br />
-              <span className="md:whitespace-nowrap">Meets <span className="hero-word text-[#2f6bff] underline decoration-[#2f6bff] decoration-2 underline-offset-[6px] sm:decoration-[3px] lg:underline-offset-[8px]">Technology</span></span>
+              <span className="md:whitespace-nowrap">Meets <span className="hero-word end-gradient underline decoration-[#2f6bff] decoration-2 underline-offset-[6px] sm:decoration-[3px] lg:underline-offset-[8px]">Technology</span></span>
             </h1>
             <p className="mt-4 max-w-md text-base leading-7 text-[#3d4d66] md:mt-2 md:text-xs md:leading-5 lg:mt-6 lg:text-base lg:leading-7">
               Complete digital scanner solutions for modern businesses. From Google Reviews and digital restaurant menus to cyber cafe management and billing systems — we make business operations simpler, faster, and more connected.
