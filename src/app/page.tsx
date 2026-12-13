@@ -94,7 +94,7 @@ export default async function HomePage() {
                   Turn Your Paper Menu Into A <span className="end-gradient">Smart QR Menu</span>
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-7 text-[#5b6b80]">
-                  Place one QR on every table. <span className="end-gradient">Guests browse the latest menu, and you change a price from one place so every table shows it.</span>
+                  Place one QR on every table. <span className="text-[#2f6bff]">Guests browse the latest menu, and you change a price from one place so every table shows it.</span>
                 </p>
                 <ul className="mt-6 grid gap-3">
                   {dinevoSteps.map(([title, text, icon]) => (
@@ -137,7 +137,7 @@ export default async function HomePage() {
                 </div>
                 <p className="navy-sheen has-soft-dots absolute top-1/2 left-1/2 z-10 w-[min(16rem,82%)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-[#0b1f44] px-5 py-4 text-center font-display text-xl leading-tight text-white shadow-[0_16px_40px_rgba(11,31,68,0.28)]">
                   <SoftDots />
-                  From the paper menu <span className="end-gradient">to one QR</span>
+                  From the paper menu <span className="text-[#9eb6ff]">to one QR</span>
                 </p>
               </div>
             </div>

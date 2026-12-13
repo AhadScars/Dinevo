@@ -136,7 +136,7 @@ export default function WhoWeArePage() {
             <div className="grid gap-6 text-base leading-7 text-[#3d4d66]">
               <p>We develop smart QR-based software solutions that help businesses digitize their everyday operations.</p>
               <p>Our focus is on creating simple, practical, and reliable digital tools that improve customer experiences and make business processes more efficient.</p>
-              <p className="font-display text-2xl leading-snug text-[#0b1f44]">Our solutions connect the physical world with <span className="end-gradient">digital convenience.</span></p>
+              <p className="font-display text-2xl leading-snug text-[#0b1f44]">Our solutions connect the physical world with <span className="text-[#2f6bff]">digital convenience.</span></p>
             </div>
           </div>
         </section>
