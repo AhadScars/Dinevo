@@ -87,7 +87,7 @@ export default function VisionPage() {
           </div>
         </section>
 
-        <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
+        <section className="border-t border-[#e5e7eb] bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Where this goes</p>
             <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Our Long-Term Aspirations</h2>
@@ -104,12 +104,14 @@ export default function VisionPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
-          <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our philosophy</p>
-          <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl leading-tight tracking-tight text-[#0b1f44] sm:text-5xl">Technology Should Simplify Life, Empower People, And Create Possibilities.</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#3d4d66]">
-            We don&apos;t believe in technology just for the sake of technology. We believe in building solutions that have a purpose, solve problems, and make a meaningful difference.
-          </p>
+        <section className="bg-[#0b1f44] text-white">
+          <div className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
+            <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Our philosophy</p>
+            <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl leading-tight tracking-tight sm:text-5xl">Technology Should Simplify Life, Empower People, And Create Possibilities.</h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#c9d4e8]">
+              We don&apos;t believe in technology just for the sake of technology. We believe in building solutions that have a purpose, solve problems, and make a meaningful difference.
+            </p>
+          </div>
         </section>
 
         <section className="bg-white">

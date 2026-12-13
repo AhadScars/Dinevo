@@ -137,7 +137,7 @@ export default async function HomePage() {
                 </div>
                 <p className="navy-sheen has-soft-dots absolute top-1/2 left-1/2 z-10 w-[min(16rem,82%)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-[#0b1f44] px-5 py-4 text-center font-display text-xl leading-tight text-white shadow-[0_16px_40px_rgba(11,31,68,0.28)]">
                   <SoftDots />
-                  From the paper menu <span className="end-gradient-ice">to one QR</span>
+                  From the paper menu <span className="end-gradient">to one QR</span>
                 </p>
               </div>
             </div>

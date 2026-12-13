@@ -12,8 +12,8 @@ const founders = [
     name: "Abdul Ahad",
     mark: "AA",
     role: "Co-Founder",
-    focus: "IT & Technology Management",
-    text: "Leading the technology side of Scanora Digital, focusing on software development, technical operations, and product management.",
+    focus: "Technology & Innovation Lead",
+    text: "Leading Scanora Digital's tech vision with scalable software solutions and seamless digital experiences.",
     tone: "navy-sheen has-soft-dots bg-[#0b1f44] text-white",
     dots: true,
   },
@@ -21,8 +21,8 @@ const founders = [
     name: "Arkam Khan",
     mark: "AK",
     role: "Co-Founder",
-    focus: "Marketing & Business Management",
-    text: "Leading marketing, business development, brand strategy, and customer relationships.",
+    focus: "Marketing & Business Strategy Lead",
+    text: "Driving Scanora Digital's growth through strategic marketing, brand positioning, and strong client partnerships.",
     tone: "bg-[#f4f7ff] text-[#0b1f44]",
     dots: false,
   },
@@ -71,7 +71,7 @@ export default function WhoWeArePage() {
           <CardRings />
           <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:py-16">
             <p className="text-xs tracking-[0.18em] text-[#9eb6ff] uppercase">Our mission</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">Make Everyday Processes Digital, <span className="end-gradient-ice">Faster, More Secure, And Reliable.</span></h2>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">Make Everyday Processes Digital, <span className="end-gradient">Faster, More Secure, And Reliable.</span></h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-[#c9d4e8]">
               We strive to simplify traditional business operations, improve accessibility, and empower businesses with smart digital solutions that save time and create better experiences.
             </p>
