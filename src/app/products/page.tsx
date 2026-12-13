@@ -49,7 +49,7 @@ export default function ProductsPage() {
                 <p className="text-sm leading-6 text-[#5b6b80]">The printed menu, and the QR guests scan at the table.</p>
                 <p className="mt-5 text-xs tracking-[0.16em] text-[#2f6bff] uppercase">Live</p>
                 <h3 className="mt-2 font-display text-4xl text-[#0b1f44]">Dinevo</h3>
-                <p className="mt-2 font-display text-2xl text-[#0b1f44]">Smart digital menus. <span className="text-[#2f6bff]">One simple scan.</span></p>
+                <p className="mt-2 font-display text-2xl text-[#0b1f44]">Smart digital menus. One simple scan.</p>
                 <p className="mt-4 text-sm leading-6 text-[#3d4d66]">A QR-powered digital menu solution that helps restaurants make their menus accessible through a simple scan.</p>
                 <p className="mt-4 text-sm text-[#5b6b80]">Category: Restaurant technology</p>
                 <p className="mt-4 font-display text-3xl text-[#0b1f44]">₹199 a month</p>

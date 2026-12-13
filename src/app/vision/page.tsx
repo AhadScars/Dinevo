@@ -26,7 +26,7 @@ export default function VisionPage() {
               <NetworkMark />
               <p className="page-kicker relative text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our vision</p>
               <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Shaping A Smarter <span className="end-gradient">Digital Future.</span></h1>
-              <p className="relative mt-4 max-w-md text-lg leading-8 text-[#2f6bff]">Turning today&apos;s possibilities into tomorrow&apos;s digital experiences.</p>
+              <p className="relative mt-4 max-w-md text-lg leading-8 text-[#3d4d66]">Turning today&apos;s possibilities into tomorrow&apos;s digital experiences.</p>
             </div>
             <div className="grid gap-4 text-base leading-7 text-[#3d4d66]">
               <p>At Scanora Digital, we envision a future where technology becomes a natural part of everyday life, making businesses smarter, processes faster, and experiences more seamless.</p>
