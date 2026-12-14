@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CompanyFrame, modernPrimary } from "@/components/company-site";
 import { SoftDots } from "@/components/navy-motion";
-import { QrMark } from "@/components/ui";
 
 export const metadata = {
   title: { absolute: "Our products · Scanora Digital" },
@@ -31,7 +30,19 @@ export default function ProductsPage() {
               <p>Explore our growing collection of digital solutions and discover how technology can make a difference.</p>
             </div>
           </div>
-          <ProductScan />
+          <aside className="overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#f4f7ff] shadow-[0_12px_32px_rgba(11,31,68,0.08)]">
+            <div className="px-6 pt-5">
+              <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The company</p>
+              <p className="mt-2 font-display text-2xl leading-tight text-[#0b1f44]">Scan. Connect. Experience.</p>
+            </div>
+            <img src="/featured/scan-connect.jpg" alt="A phone with a QR code on the screen" className="mt-3 h-auto w-full" />
+            <ul className="grid gap-3 px-6 pt-4 pb-5 text-[13px] leading-5 text-[#3d4d66]">
+              <li><span className="font-semibold text-[#0b1f44]">Smart Digital Products: </span>We build innovative, scan-powered products that make everyday experiences easier.</li>
+              <li><span className="font-semibold text-[#0b1f44]">Quick &amp; Easy Access: </span>Users can scan a QR code and access the right information without installing an app or creating an account.</li>
+              <li><span className="font-semibold text-[#0b1f44]">Dedicated Product Pages: </span>Every product has its own page with pricing, login, features, and details.</li>
+              <li><span className="font-semibold text-[#0b1f44]">Simple Account Setup: </span>We help businesses get started with personalized account creation.</li>
+            </ul>
+          </aside>
         </section>
 
         <section className="mx-auto max-w-6xl px-5 pb-14 md:pb-20">
@@ -129,16 +140,4 @@ export default function ProductsPage() {
   );
 }
 
-function ProductScan() {
-  return (
-    <div className="product-scan" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-      <div className="product-qr">
-        <QrMark className="h-40 w-40" />
-        <span className="product-qr-line" />
-      </div>
-    </div>
-  );
-}
+
