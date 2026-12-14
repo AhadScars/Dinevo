@@ -11,7 +11,6 @@ const founders = [
   {
     name: "Abdul Ahad",
     mark: "AA",
-    role: "Co-Founder",
     focus: "Project & Technology Manager",
     text: "Leading Scanora Digital's tech vision with scalable software solutions and seamless digital experiences.",
     tone: "navy-sheen has-soft-dots bg-[#0b1f44] text-white",
@@ -20,7 +19,6 @@ const founders = [
   {
     name: "Arkam Khan",
     mark: "AK",
-    role: "Co-Founder",
     focus: "Marketing & Business Manager",
     text: "Driving Scanora Digital's growth through strategic marketing, brand positioning, and strong client partnerships.",
     tone: "bg-[#f4f7ff] text-[#0b1f44]",
@@ -51,8 +49,8 @@ export default function WhoWeArePage() {
         <section className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-14 md:grid-cols-[0.9fr_1.1fr] md:py-20">
           <div>
             <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Who we are</p>
-            <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-[#0b1f44] sm:text-6xl">Scanora Digital</h1>
-            <p className="mt-4 text-sm font-semibold tracking-wide text-[#2f6bff]">Kanpur · Founded by Abdul Ahad and Arkam Khan</p>
+            <h1 className="mt-3 font-display text-4xl leading-[1.15] tracking-tight text-[#0b1f44] sm:text-6xl">Scanora <span className="end-gradient">Digital</span></h1>
+            <p className="mt-4 text-sm leading-6 text-[#3d4d66]">Kanpur · Founded by Abdul Ahad and Arkam Khan</p>
           </div>
           <div className="grid gap-5 text-base leading-7 text-[#3d4d66]">
             <p>
@@ -89,8 +87,7 @@ export default function WhoWeArePage() {
                   <span className="relative z-10">{person.mark}</span>
                 </div>
                 <div className="p-6 sm:p-8">
-                  <p className="text-xs tracking-[0.16em] text-[#5b6b80] uppercase">{person.role}</p>
-                  <h3 className="mt-2 font-display text-3xl text-[#0b1f44]">{person.name}</h3>
+                  <h3 className="font-display text-3xl text-[#0b1f44]">{person.name}</h3>
                   <p className="mt-1 text-sm font-semibold text-[#2f6bff]">{person.focus}</p>
                   <p className="mt-3 text-sm leading-6 text-[#3d4d66]">{person.text}</p>
                 </div>
@@ -131,7 +128,7 @@ export default function WhoWeArePage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[0.8fr_1.2fr] md:py-20">
             <div>
               <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">The work</p>
-              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What We Do</h2>
+              <h2 className="mt-3 font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">What <span className="end-gradient">We Do</span></h2>
             </div>
             <div className="grid gap-6 text-base leading-7 text-[#3d4d66]">
               <p>We develop smart QR-based software solutions that help businesses digitize their everyday operations.</p>

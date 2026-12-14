@@ -31,7 +31,9 @@ body {
 }
 
 ::selection {
-  background: #dbe6ff;
+  background-color: #2f6bff;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
 }
 
 dialog {
@@ -340,10 +342,23 @@ details[open] .faq-panel {
   -webkit-text-fill-color: transparent;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  padding-bottom: 0.12em;
+}
+
+.end-gradient::selection {
+  background-color: #2f6bff;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
 }
 
 .hero-word {
   display: inline-block;
+  line-height: 1.25;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
   opacity: 0;
   animation: hero-word-in 0.65s ease forwards;
 }

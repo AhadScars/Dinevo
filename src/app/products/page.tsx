@@ -74,7 +74,7 @@ export default function ProductsPage() {
         <section className="border-y border-[#e5e7eb] bg-[#f4f7ff]">
           <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
             <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Our approach to innovation</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">Built With Purpose. Designed For People.</h2>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl leading-[1.15] tracking-tight text-[#0b1f44] sm:text-5xl">Built With Purpose. <span className="end-gradient">Designed For People.</span></h2>
             <p className="mt-5 max-w-3xl text-base leading-7 text-[#3d4d66]">We don&apos;t build digital products just to follow technology trends. We focus on identifying real-world challenges and developing practical solutions.</p>
             <p className="mt-4 max-w-3xl text-base leading-7 text-[#3d4d66]">Every product under Scanora Digital reflects our commitment to creating technology that is:</p>
             <ul className="mt-8 grid gap-px overflow-hidden rounded-[28px] border border-[#e5e7eb] bg-[#e5e7eb] sm:grid-cols-2 xl:grid-cols-5">
@@ -120,7 +120,7 @@ export default function ProductsPage() {
 
         <section className="bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 text-center md:py-20">
-            <h2 className="font-display text-3xl tracking-tight text-[#0b1f44] sm:text-5xl">One Company. Multiple Innovations. Endless <span className="end-gradient">Possibilities.</span></h2>
+            <h2 className="font-display text-3xl leading-[1.25] tracking-tight text-[#0b1f44] sm:text-5xl">One Company. Multiple Innovations. Endless <span className="end-gradient">Possibilities.</span></h2>
             <p className="mt-4 text-base text-[#3d4d66]">Scanora Digital. Where Scanner Meets Technology.</p>
           </div>
         </section>
