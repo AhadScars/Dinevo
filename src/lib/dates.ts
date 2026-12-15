@@ -43,6 +43,14 @@ export function isIsoDate(value: string): boolean {
   );
 }
 
+export function formatConsoleDay(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  if (!year || !month || !day) return isoDate;
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  const weekday = new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: "UTC" }).format(utc);
+  return `${weekday}, ${formatDay(isoDate)}`;
+}
+
 export function formatDay(isoDate: string): string {
   const [year, month, day] = isoDate.split("-").map(Number);
   if (!year || !month || !day) return isoDate;

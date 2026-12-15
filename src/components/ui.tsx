@@ -2,27 +2,29 @@ import Link from "next/link";
 import type { RestaurantStatus } from "@/lib/status";
 import { SecretInput } from "./secret-input";
 
-export function QrMark({ className = "h-8 w-8" }: { className?: string }) {
+export function QrMark({ className = "h-8 w-8", light = false }: { className?: string; light?: boolean }) {
+  const ink = light ? "#ffffff" : "#0b1f44";
+  const accent = light ? "#9eb6ff" : "#2f6bff";
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect x="6" y="6" width="16" height="16" rx="2" fill="none" stroke="#0b1f44" strokeWidth="2.4" />
-      <rect x="10" y="10" width="8" height="8" fill="#0b1f44" />
-      <rect x="42" y="6" width="16" height="16" rx="2" fill="none" stroke="#0b1f44" strokeWidth="2.4" />
-      <rect x="46" y="10" width="8" height="8" fill="#0b1f44" />
-      <rect x="6" y="42" width="16" height="16" rx="2" fill="none" stroke="#0b1f44" strokeWidth="2.4" />
-      <rect x="10" y="46" width="8" height="8" fill="#0b1f44" />
-      <rect x="30" y="8" width="4" height="4" fill="#2f6bff" />
-      <rect x="30" y="16" width="4" height="4" fill="#0b1f44" />
-      <rect x="38" y="30" width="4" height="4" fill="#2f6bff" />
-      <rect x="46" y="30" width="4" height="4" fill="#0b1f44" />
-      <rect x="54" y="30" width="4" height="4" fill="#2f6bff" />
-      <rect x="30" y="38" width="4" height="4" fill="#0b1f44" />
-      <rect x="30" y="46" width="4" height="4" fill="#2f6bff" />
-      <rect x="38" y="46" width="4" height="4" fill="#0b1f44" />
-      <rect x="46" y="46" width="4" height="4" fill="#2f6bff" />
-      <rect x="54" y="46" width="4" height="4" fill="#0b1f44" />
-      <rect x="38" y="54" width="4" height="4" fill="#2f6bff" />
-      <rect x="46" y="54" width="4" height="4" fill="#0b1f44" />
+      <rect x="6" y="6" width="16" height="16" rx="2" fill="none" stroke={ink} strokeWidth="2.4" />
+      <rect x="10" y="10" width="8" height="8" fill={ink} />
+      <rect x="42" y="6" width="16" height="16" rx="2" fill="none" stroke={ink} strokeWidth="2.4" />
+      <rect x="46" y="10" width="8" height="8" fill={ink} />
+      <rect x="6" y="42" width="16" height="16" rx="2" fill="none" stroke={ink} strokeWidth="2.4" />
+      <rect x="10" y="46" width="8" height="8" fill={ink} />
+      <rect x="30" y="8" width="4" height="4" fill={accent} />
+      <rect x="30" y="16" width="4" height="4" fill={ink} />
+      <rect x="38" y="30" width="4" height="4" fill={accent} />
+      <rect x="46" y="30" width="4" height="4" fill={ink} />
+      <rect x="54" y="30" width="4" height="4" fill={accent} />
+      <rect x="30" y="38" width="4" height="4" fill={ink} />
+      <rect x="30" y="46" width="4" height="4" fill={accent} />
+      <rect x="38" y="46" width="4" height="4" fill={ink} />
+      <rect x="46" y="46" width="4" height="4" fill={accent} />
+      <rect x="54" y="46" width="4" height="4" fill={ink} />
+      <rect x="38" y="54" width="4" height="4" fill={accent} />
+      <rect x="46" y="54" width="4" height="4" fill={ink} />
     </svg>
   );
 }

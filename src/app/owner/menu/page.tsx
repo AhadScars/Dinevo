@@ -24,7 +24,7 @@ export default async function MenuPage() {
 
   return (
     <div className="grid w-full min-w-0 gap-6">
-      <ConsoleHeader title="Menu" text="Name and price are required. Serving sizes and a description are optional." />
+      <ConsoleHeader title="Menu" text="Choose a category, name the dish, and save it." />
       {message ? <Notice tone="warn">{message}</Notice> : null}
       {categories.length === 0 ? (
         <p className="text-sm text-muted">
@@ -36,7 +36,7 @@ export default async function MenuPage() {
         </p>
       ) : (
         <OwnerMenuBoard
-          categories={categories.map((category) => ({ id: category.id, name: category.name, image: category.image }))}
+          categories={categories.map((category) => ({ id: category.id, name: category.name }))}
           items={items}
           open={open}
         />

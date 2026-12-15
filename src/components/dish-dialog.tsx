@@ -21,12 +21,21 @@ type Dish = {
   portions?: Portion[];
 };
 
-export function EditDishButton({ item, categories }: { item: Dish; categories: CategoryOption[] }) {
+export function EditDishButton({
+  item,
+  categories,
+  triggerClassName,
+}: {
+  item: Dish;
+  categories: CategoryOption[];
+  triggerClassName?: string;
+}) {
   return (
     <DishDialog
       title="Edit dish"
       submitLabel="Save dish"
       trigger="Edit"
+      triggerClassName={triggerClassName}
       intent="update-item"
       item={item}
       categories={categories}
@@ -34,12 +43,21 @@ export function EditDishButton({ item, categories }: { item: Dish; categories: C
   );
 }
 
-export function AddDishButton({ categoryId, categories }: { categoryId: string; categories: CategoryOption[] }) {
+export function AddDishButton({
+  categoryId,
+  categories,
+  triggerClassName,
+}: {
+  categoryId: string;
+  categories: CategoryOption[];
+  triggerClassName?: string;
+}) {
   return (
     <DishDialog
       title="New dish"
       submitLabel="Add dish"
       trigger="Add dish"
+      triggerClassName={triggerClassName}
       intent="add-item"
       categoryId={categoryId}
       categories={categories}
@@ -51,6 +69,7 @@ function DishDialog({
   title,
   submitLabel,
   trigger,
+  triggerClassName,
   intent,
   item,
   categoryId,
@@ -59,6 +78,7 @@ function DishDialog({
   title: string;
   submitLabel: string;
   trigger: string;
+  triggerClassName?: string;
   intent: "add-item" | "update-item";
   item?: Dish;
   categoryId?: string;
@@ -69,7 +89,7 @@ function DishDialog({
 
   return (
     <>
-      <button type="button" className={quietButton} onClick={() => setOpen(true)}>
+      <button type="button" className={triggerClassName ?? quietButton} onClick={() => setOpen(true)}>
         {trigger}
       </button>
       {open ? (

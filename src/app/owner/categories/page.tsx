@@ -1,7 +1,7 @@
 import { CategoryBoard } from "@/components/category-board";
 import { NewCategoryForm } from "@/components/new-category-form";
 import { Card, ConsoleHeader, Notice, panelTitle } from "@/components/ui";
-import { listCategories } from "@/lib/db/repo";
+import { listCategories, listItems } from "@/lib/db/repo";
 import { formatDay, todayIST } from "@/lib/dates";
 import { requireOwnerPage } from "@/lib/guards";
 import { canManageMenu, ownerBlockMessage } from "@/lib/status";
@@ -14,6 +14,7 @@ export default async function CategoriesPage() {
   const open = canManageMenu(restaurant.status, restaurant.planStartsAt, restaurant.planEndsAt, today);
   const message = ownerBlockMessage(restaurant.status, restaurant.planStartsAt, restaurant.planEndsAt, today, formatDay);
   const categories = await listCategories(restaurant.id);
+  const dishes = await listItems(restaurant.id);
 
   return (
     <div className="grid w-full min-w-0 gap-6">
@@ -22,9 +23,7 @@ export default async function CategoriesPage() {
       {open ? (
         <Card className="w-full min-w-0">
           <h2 className={panelTitle}>New category</h2>
-          <div className="mt-4">
-            <NewCategoryForm />
-          </div>
+          <NewCategoryForm />
         </Card>
       ) : null}
       <Card className="w-full min-w-0">
@@ -32,7 +31,12 @@ export default async function CategoriesPage() {
         <div className="mt-4">
           <CategoryBoard
             open={open}
-            categories={categories.map((category) => ({ id: category.id, name: category.name, image: category.image }))}
+            categories={categories.map((category) => ({
+              id: category.id,
+              name: category.name,
+              image: category.image,
+              items: dishes.filter((dish) => dish.categoryId === category.id).length,
+            }))}
           />
         </div>
       </Card>

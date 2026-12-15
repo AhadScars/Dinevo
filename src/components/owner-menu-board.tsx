@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { AddDishButton, EditDishButton } from "@/components/dish-dialog";
 import { ActionForm, SubmitButton } from "@/components/forms";
-import { PortionPrice } from "@/components/portion-price";
 import { Card, DietTag, panelTitle } from "@/components/ui";
 import { menuAction } from "@/lib/actions/owner";
+import { formatRupee } from "@/lib/money";
 
 type Portion = { label: string; pricePaise: number };
 
@@ -20,7 +20,11 @@ type Dish = {
   portions?: Portion[];
 };
 
-type CategoryOption = { id: string; name: string; image: string | null };
+type CategoryOption = { id: string; name: string };
+
+const addButton =
+  "inline-flex items-center justify-center rounded-full bg-[#2f6bff] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f5bef]";
+const tiny = "!rounded-lg !border-[#e6ebf4] !px-2.5 !py-1 !text-xs !font-medium hover:!border-[#c5d2ea]";
 
 export function OwnerMenuBoard({
   categories,
@@ -37,82 +41,103 @@ export function OwnerMenuBoard({
   const dishes = items.filter((item) => item.categoryId === current.id);
 
   return (
-    <div className="grid gap-4">
-      {categories.length > 1 ? (
-        <nav
-          className="sticky top-0 z-10 flex flex-wrap gap-2 bg-[#f4f6fb] py-2"
-          style={{ overflowX: "clip", overflowAnchor: "none" }}
-        >
-          {categories.map((category) => {
-            const on = category.id === current.id;
-            return (
-              <button
-                key={category.id}
-                type="button"
-                aria-pressed={on}
-                onPointerDown={(event) => event.preventDefault()}
-                onClick={() => setActive(category.id)}
-                className={`rounded-md border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${on ? "border-[#0b1f44] bg-[#0b1f44] text-white" : "border-[#e6ebf4] bg-white text-[#3d4d66] hover:border-[#c5d2ea]"}`}
-              >
-                {category.name}
-              </button>
-            );
-          })}
-        </nav>
-      ) : null}
-      <Card key={current.id} className="w-full">
-        <div className="flex items-center gap-3">
-          {current.image?.startsWith("/categories/") ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={current.image} alt="" className="h-10 w-10 rounded-lg border border-[#e6ebf4] object-cover" />
-          ) : null}
-          <div>
-            <h2 className={panelTitle}>{current.name}</h2>
-            <p className="text-xs text-[#5b6b80]">{dishes.length} dishes</p>
+    <>
+      {open ? (
+        <Card className="w-full min-w-0">
+          <h2 className={panelTitle}>New dish</h2>
+          <p className="mt-3 text-sm text-[#5b6b80]">Choose the category, then add the dish. Name and price are required.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {categories.map((category) => {
+              const on = category.id === current.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setActive(category.id)}
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${on ? "border-[#2f6bff] bg-[#e8efff] font-semibold text-[#2f6bff]" : "border-[#e6ebf4] bg-white text-[#3d4d66] hover:border-[#c5d2ea]"}`}
+                >
+                  {category.name}
+                </button>
+              );
+            })}
           </div>
-        </div>
-        <ul className="mt-4 divide-y divide-[#e6ebf4]">
-          {dishes.map((item) => (
-            <li key={item.id} className="w-full py-3">
-              <div className="flex flex-nowrap items-center justify-between gap-2">
-                <div className="flex min-w-0 flex-1 items-center gap-2">
-                  <DietTag diet={item.diet} />
-                  <p className={`min-w-0 text-sm font-semibold leading-tight ${item.available ? "text-[#0b1f44]" : "text-muted line-through"}`}>{item.name}</p>
-                </div>
-                <PortionPrice name={item.name} pricePaise={item.pricePaise} portions={item.portions} priceClassName="font-sans" />
-              </div>
-              {item.description ? <p className="mt-1 ps-[5.25rem] text-sm text-muted">{item.description}</p> : null}
-              {open ? (
-                <div className="mt-2 flex flex-nowrap items-center gap-1 [&_button]:!px-2 [&_button]:!py-1 [&_button]:!text-xs [&_button]:whitespace-nowrap [&_form]:shrink-0 sm:gap-2 sm:[&_button]:!px-3 sm:[&_button]:!py-1.5 sm:[&_button]:!text-sm">
-                  <EditDishButton item={item} categories={categories} />
-                  <ActionForm action={menuAction}>
-                    <input type="hidden" name="intent" value="move-item" />
-                    <input type="hidden" name="id" value={item.id} />
-                    <input type="hidden" name="direction" value="-1" />
-                    <SubmitButton variant="quiet">Up</SubmitButton>
-                  </ActionForm>
-                  <ActionForm action={menuAction}>
-                    <input type="hidden" name="intent" value="move-item" />
-                    <input type="hidden" name="id" value={item.id} />
-                    <input type="hidden" name="direction" value="1" />
-                    <SubmitButton variant="quiet">Down</SubmitButton>
-                  </ActionForm>
-                  <ActionForm action={menuAction}>
-                    <input type="hidden" name="intent" value="delete-item" />
-                    <input type="hidden" name="id" value={item.id} />
-                    <SubmitButton variant="danger">Remove</SubmitButton>
-                  </ActionForm>
-                </div>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-        {open ? (
-          <div className="mt-4 border-t border-line pt-4">
-            <AddDishButton categoryId={current.id} categories={categories} />
+          <div className="mt-4">
+            <AddDishButton categoryId={current.id} categories={categories} triggerClassName={addButton} />
+          </div>
+        </Card>
+      ) : null}
+
+      <Card className="w-full min-w-0">
+        <h2 className={panelTitle}>Saved dishes</h2>
+        {!open ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {categories.map((category) => {
+              const on = category.id === current.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setActive(category.id)}
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${on ? "border-[#2f6bff] bg-[#e8efff] font-semibold text-[#2f6bff]" : "border-[#e6ebf4] bg-white text-[#3d4d66]"}`}
+                >
+                  {category.name}
+                </button>
+              );
+            })}
           </div>
         ) : null}
+        {dishes.length === 0 ? (
+          <p className="mt-4 text-sm text-[#5b6b80]">No dishes in {current.name} yet.</p>
+        ) : (
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {dishes.map((item) => (
+              <li key={item.id} className="rounded-xl border border-[#e6ebf4] bg-[#fbfcfe] p-3">
+                <p className={`truncate text-sm font-semibold ${item.available ? "text-[#0b1f44]" : "text-[#5b6b80] line-through"}`}>
+                  {item.name}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <span className="text-xs text-[#5b6b80]">{formatRupee(item.pricePaise)}</span>
+                  <DietTag diet={item.diet} />
+                </div>
+                {open ? (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <EditDishButton
+                      item={item}
+                      categories={categories}
+                      triggerClassName="inline-flex items-center rounded-lg border border-[#e6ebf4] bg-white px-2.5 py-1 text-xs font-medium text-[#0b1f44] hover:border-[#c5d2ea]"
+                    />
+                    <ActionForm action={menuAction}>
+                      <input type="hidden" name="intent" value="move-item" />
+                      <input type="hidden" name="id" value={item.id} />
+                      <input type="hidden" name="direction" value="-1" />
+                      <SubmitButton variant="quiet" className={tiny}>
+                        Up
+                      </SubmitButton>
+                    </ActionForm>
+                    <ActionForm action={menuAction}>
+                      <input type="hidden" name="intent" value="move-item" />
+                      <input type="hidden" name="id" value={item.id} />
+                      <input type="hidden" name="direction" value="1" />
+                      <SubmitButton variant="quiet" className={tiny}>
+                        Down
+                      </SubmitButton>
+                    </ActionForm>
+                    <ActionForm action={menuAction}>
+                      <input type="hidden" name="intent" value="delete-item" />
+                      <input type="hidden" name="id" value={item.id} />
+                      <SubmitButton variant="danger" className="!rounded-lg !px-2.5 !py-1 !text-xs">
+                        Remove
+                      </SubmitButton>
+                    </ActionForm>
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
-    </div>
+    </>
   );
 }

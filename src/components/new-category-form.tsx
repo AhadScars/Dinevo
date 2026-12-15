@@ -96,7 +96,7 @@ export function NewCategoryForm() {
         </nav>
       </div>
       <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto]">
-        <Field label="Name" name="name" required value={name} onChange={setName} />
+        <Field label="Category name" name="name" required value={name} onChange={setName} />
         <SubmitButton>Save category</SubmitButton>
       </div>
       {state.error ? (

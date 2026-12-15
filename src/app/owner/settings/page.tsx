@@ -1,5 +1,5 @@
 import { ActionForm, SubmitButton } from "@/components/forms";
-import { Card, ConsoleHeader, Field, TextArea, panelTitle } from "@/components/ui";
+import { Card, ConsoleHeader, Field, TextArea, panelTitle, quietButton } from "@/components/ui";
 import { settingsAction } from "@/lib/actions/owner";
 import { requireOwnerPage } from "@/lib/guards";
 
@@ -9,28 +9,31 @@ export default async function SettingsPage() {
   const restaurant = await requireOwnerPage();
 
   return (
-    <div className="grid w-full max-w-2xl gap-6">
-      <ConsoleHeader title="Settings" text={`@${restaurant.username}`} />
+    <div className="grid w-full max-w-3xl gap-6">
+      <ConsoleHeader title="Settings" text="Name, address, phone, GSTIN, and the welcome line." />
       <Card>
         <h2 className={panelTitle}>Restaurant profile</h2>
         <ActionForm action={settingsAction} className="mt-4 grid gap-4 sm:grid-cols-2">
           <input type="hidden" name="intent" value="profile" />
           <div className="sm:col-span-2">
-            <Field label="Name" name="name" defaultValue={restaurant.name} required />
+            <Field label="Restaurant name" name="name" defaultValue={restaurant.name} required />
           </div>
           <div className="sm:col-span-2">
             <Field label="Address" name="address" defaultValue={restaurant.address} required />
           </div>
           <Field label="City" name="city" defaultValue={restaurant.city} required />
-          <Field label="Phone" name="phone" defaultValue={restaurant.phone} required />
+          <Field label="Phone number" name="phone" defaultValue={restaurant.phone} required />
           <div className="sm:col-span-2">
             <Field label="GSTIN (optional)" name="gstNumber" defaultValue={restaurant.gstNumber ?? ""} />
           </div>
           <div className="sm:col-span-2">
             <TextArea label="Welcome line (optional)" name="welcome" defaultValue={restaurant.welcome ?? ""} />
           </div>
-          <div className="sm:col-span-2">
-            <SubmitButton>Save</SubmitButton>
+          <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
+            <SubmitButton>Save changes</SubmitButton>
+            <button type="reset" className={quietButton}>
+              Discard
+            </button>
           </div>
         </ActionForm>
       </Card>
