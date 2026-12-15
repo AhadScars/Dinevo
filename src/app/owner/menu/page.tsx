@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { OwnerMenuBoard } from "@/components/owner-menu-board";
-import { Notice, PageHeader } from "@/components/ui";
+import { ConsoleHeader, Notice } from "@/components/ui";
 import { listCategories, listItems } from "@/lib/db/repo";
 import { formatDay, todayIST } from "@/lib/dates";
 import { requireOwnerPage } from "@/lib/guards";
@@ -23,11 +23,11 @@ export default async function MenuPage() {
   const items = await listItems(restaurant.id);
 
   return (
-    <div className="grid w-full min-w-0 gap-4">
-      <PageHeader center title="Menu" text="Name and price are required. Serving sizes and a description are optional." />
+    <div className="grid w-full min-w-0 gap-6">
+      <ConsoleHeader title="Menu" text="Name and price are required. Serving sizes and a description are optional." />
       {message ? <Notice tone="warn">{message}</Notice> : null}
       {categories.length === 0 ? (
-        <p className="text-center text-sm text-muted">
+        <p className="text-sm text-muted">
           No categories yet.{" "}
           <Link href="/owner/categories" className="font-semibold text-[#0b1f44]">
             Add a category

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/copy-button";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { ValidityFields } from "@/components/validity-fields";
-import { Card, ConsoleHeader, Field, Notice, StatusPill, quietButton } from "@/components/ui";
+import { Card, ConsoleHeader, Field, Notice, StatusPill, panelTitle, quietButton } from "@/components/ui";
 import { accessAction, ownerPasswordAction } from "@/lib/actions/admin";
 import { getMenuQr, getPlan, getRestaurant, listPlans, readSavedPassword } from "@/lib/db/repo";
 import { formatDay, formatStamp } from "@/lib/dates";
@@ -35,27 +35,27 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
       <Card>
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-muted">Owner</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Owner</dt>
             <dd>{restaurant.ownerName}</dd>
           </div>
           <div>
-            <dt className="text-muted">Address</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Address</dt>
             <dd>{restaurant.address || "Not set"}</dd>
           </div>
           <div>
-            <dt className="text-muted">Phone</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Phone</dt>
             <dd>{restaurant.phone}</dd>
           </div>
           <div>
-            <dt className="text-muted">GSTIN</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">GSTIN</dt>
             <dd>{restaurant.gstNumber || "Not set"}</dd>
           </div>
           <div>
-            <dt className="text-muted">Username</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Username</dt>
             <dd>{restaurant.username}</dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-muted">Password</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Password</dt>
             <dd className="mt-1 break-all font-mono text-base">
               {savedPassword ? (
                 <span className="inline-flex flex-wrap items-center gap-2">
@@ -70,15 +70,15 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
             </dd>
           </div>
           <div>
-            <dt className="text-muted">Registered</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Registered</dt>
             <dd>{formatStamp(restaurant.createdAt)}</dd>
           </div>
           <div>
-            <dt className="text-muted">Plan</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Plan</dt>
             <dd>{current ? current.name : "Not assigned"}</dd>
           </div>
           <div>
-            <dt className="text-muted">Validity</dt>
+            <dt className="text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">Validity</dt>
             <dd>
               {restaurant.planStartsAt && restaurant.planEndsAt
                 ? `${formatDay(restaurant.planStartsAt)} to ${formatDay(restaurant.planEndsAt)}`
@@ -89,7 +89,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
       </Card>
 
       <Card>
-        <h2 className="font-display text-xl text-[#0b1f44]">Set a new password</h2>
+        <h2 className={panelTitle}>Set a new password</h2>
         <p className="mt-1 text-sm text-muted">Use this if the owner forgets the login. The password above updates to what you save.</p>
         <ActionForm action={ownerPasswordAction} className="mt-4 grid max-w-sm gap-3">
           <input type="hidden" name="restaurantId" value={restaurant.id} />
@@ -98,34 +98,36 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
         </ActionForm>
       </Card>
 
-      <Card className="text-center">
-        <h2 className="font-display text-xl text-[#0b1f44]">Menu QR</h2>
+      <Card>
+        <h2 className={panelTitle}>Menu QR</h2>
         {code ? (
-          <>
-            <p className="mt-1 text-sm text-muted">Print this same code for every table.</p>
+          <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`/admin/restaurants/${restaurant.id}/qr`}
               alt={`Menu QR for ${restaurant.name}`}
-              width={220}
-              height={220}
-              className="mx-auto mt-4"
+              width={180}
+              height={180}
+              className="h-[180px] w-[180px] shrink-0 rounded-lg border border-[#e6ebf4] bg-white p-2"
             />
-            <p className="mx-auto mt-3 max-w-xl break-all text-sm text-muted">{menuUrl}</p>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-              <CopyButton value={menuUrl} />
-              <Link href={`/admin/restaurants/${restaurant.id}/print`} className={quietButton}>
-                Print
-              </Link>
+            <div className="min-w-0">
+              <p className="text-sm text-muted">Print this same code for every table.</p>
+              <p className="mt-3 max-w-xl break-all font-mono text-xs text-[#5b6b80]">{menuUrl}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <CopyButton value={menuUrl} />
+                <Link href={`/admin/restaurants/${restaurant.id}/print`} className={quietButton}>
+                  Print
+                </Link>
+              </div>
             </div>
-          </>
+          </div>
         ) : (
           <p className="mt-3 text-sm leading-6 text-muted">The QR is created when this restaurant is approved.</p>
         )}
       </Card>
 
       <Card>
-        <h2 className="font-display text-xl text-[#0b1f44]">Plan and validity</h2>
+        <h2 className={panelTitle}>Plan and validity</h2>
         <p className="mt-1 text-sm text-muted">Dinevo does not collect payment. This only sets access.</p>
         {choices.length === 0 ? (
           <div className="mt-4">

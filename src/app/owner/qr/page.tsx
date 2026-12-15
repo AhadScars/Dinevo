@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CopyButton } from "@/components/copy-button";
-import { Card, Notice, PosterBanner, quietButton } from "@/components/ui";
+import { Card, ConsoleHeader, Notice, panelTitle, quietButton } from "@/components/ui";
 import { getMenuQr } from "@/lib/db/repo";
 import { formatDay, todayIST } from "@/lib/dates";
 import { readEnv } from "@/lib/env";
@@ -25,9 +25,8 @@ export default async function QrPage() {
   const url = code ? `${env.appUrl}/m/${code.token}` : "";
 
   return (
-    <div className="grid w-full gap-4">
-      <PosterBanner
-        center
+    <div className="grid w-full gap-6">
+      <ConsoleHeader
         title="Menu QR"
         text="Print it for every table."
         extra={
@@ -40,19 +39,29 @@ export default async function QrPage() {
       />
       {message ? <Notice tone="warn">{message}</Notice> : null}
       {code ? (
-        <Card tone="menu" className="w-full text-center">
-          <h2 className="font-display text-lg text-[#0b1f44]">{restaurant.name}</h2>
-          <p className="mt-1 text-sm text-muted">{restaurant.address || restaurant.city}</p>
-          {/* QR image is generated for this restaurant only. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/owner/qr/${code.id}/png`} alt={`Menu QR for ${restaurant.name}`} width={220} height={220} className="mx-auto mt-4" />
-          <p className="mx-auto mt-3 max-w-xl break-all text-sm text-muted">{url}</p>
-          <div className="mt-3 flex justify-center">
-            <CopyButton value={url} />
+        <Card className="w-full">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            {/* QR image is generated for this restaurant only. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/owner/qr/${code.id}/png`}
+              alt={`Menu QR for ${restaurant.name}`}
+              width={180}
+              height={180}
+              className="h-[180px] w-[180px] shrink-0 rounded-lg border border-[#e6ebf4] bg-white p-2"
+            />
+            <div className="min-w-0">
+              <h2 className={panelTitle}>{restaurant.name}</h2>
+              <p className="mt-1 text-sm text-muted">{restaurant.address || restaurant.city}</p>
+              <p className="mt-3 max-w-xl break-all font-mono text-xs text-[#5b6b80]">{url}</p>
+              <div className="mt-4">
+                <CopyButton value={url} />
+              </div>
+            </div>
           </div>
         </Card>
       ) : (
-        <Card tone="menu" className="w-full text-center">
+        <Card className="w-full">
           <p className="text-sm leading-6 text-muted">
             The QR is created when Scanora approves the restaurant. After that, print the same code as many times as you need.
           </p>

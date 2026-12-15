@@ -67,7 +67,7 @@ export function NewCategoryForm() {
       <input type="hidden" name="intent" value="add-category" />
       <input type="hidden" name="image" value={image} />
       <div className="min-w-0">
-        <p className="text-center text-sm font-semibold text-[#0b1f44]">Choose a photo</p>
+        <p className="text-sm font-medium text-[#0b1f44]">Choose a photo</p>
         <nav
           ref={scroller}
           className="mt-3 flex min-w-0 snap-x snap-proximity gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

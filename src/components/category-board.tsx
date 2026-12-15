@@ -8,11 +8,11 @@ function Photo({ category }: { category: CategoryRow }) {
   if (category.image?.startsWith("/categories/")) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={category.image} alt="" className="h-14 w-14 shrink-0 rounded-full border-2 border-[#2f6bff] object-cover" />
+      <img src={category.image} alt="" className="h-12 w-12 shrink-0 rounded-lg border border-[#e6ebf4] object-cover" />
     );
   }
   return (
-    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#ffffff] text-sm font-semibold text-[#0b1f44]">
+    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-[#e6ebf4] bg-[#f4f6fb] text-sm font-semibold text-[#0b1f44]">
       {category.name.slice(0, 1)}
     </span>
   );
@@ -20,13 +20,13 @@ function Photo({ category }: { category: CategoryRow }) {
 
 export function CategoryBoard({ categories, open }: { categories: CategoryRow[]; open: boolean }) {
   if (categories.length === 0) {
-    return <p className="text-center text-sm text-muted">No categories yet. Choose a photo and save one.</p>;
+    return <p className="text-sm text-muted">No categories yet. Choose a photo and save one.</p>;
   }
 
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {categories.map((category) => (
-        <li key={category.id} className="card-lift rounded-2xl border border-[#e5e7eb] bg-white p-3">
+        <li key={category.id} className="rounded-xl border border-[#e6ebf4] bg-white p-4">
           <div className="flex items-center gap-3">
             <Photo category={category} />
             <p className="min-w-0 truncate text-base font-semibold text-[#0b1f44]">{category.name}</p>

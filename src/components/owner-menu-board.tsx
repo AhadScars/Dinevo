@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AddDishButton, EditDishButton } from "@/components/dish-dialog";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { PortionPrice } from "@/components/portion-price";
-import { Card, DietTag } from "@/components/ui";
+import { Card, DietTag, panelTitle } from "@/components/ui";
 import { menuAction } from "@/lib/actions/owner";
 
 type Portion = { label: string; pricePaise: number };
@@ -40,7 +40,7 @@ export function OwnerMenuBoard({
     <div className="grid gap-4">
       {categories.length > 1 ? (
         <nav
-          className="sticky top-0 z-10 flex flex-wrap justify-center gap-2 bg-[#ffffff] py-2"
+          className="sticky top-0 z-10 flex flex-wrap gap-2 bg-[#f4f6fb] py-2"
           style={{ overflowX: "clip", overflowAnchor: "none" }}
         >
           {categories.map((category) => {
@@ -52,7 +52,7 @@ export function OwnerMenuBoard({
                 aria-pressed={on}
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => setActive(category.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap ${on ? "bg-[#2f6bff] text-white" : "bg-white text-[#3d4d66]"}`}
+                className={`rounded-md border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${on ? "border-[#0b1f44] bg-[#0b1f44] text-white" : "border-[#e6ebf4] bg-white text-[#3d4d66] hover:border-[#c5d2ea]"}`}
               >
                 {category.name}
               </button>
@@ -60,17 +60,20 @@ export function OwnerMenuBoard({
           })}
         </nav>
       ) : null}
-      <Card key={current.id} tone="menu" className="w-full">
-        <div className="flex flex-col items-center gap-3 text-center">
+      <Card key={current.id} className="w-full">
+        <div className="flex items-center gap-3">
           {current.image?.startsWith("/categories/") ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={current.image} alt="" className="h-16 w-16 rounded-full border-2 border-[#2f6bff] object-cover" />
+            <img src={current.image} alt="" className="h-10 w-10 rounded-lg border border-[#e6ebf4] object-cover" />
           ) : null}
-          <h2 className="font-display text-lg text-[#0b1f44]">{current.name}</h2>
+          <div>
+            <h2 className={panelTitle}>{current.name}</h2>
+            <p className="text-xs text-[#5b6b80]">{dishes.length} dishes</p>
+          </div>
         </div>
-        <ul className="mt-4 grid gap-2">
+        <ul className="mt-4 divide-y divide-[#e6ebf4]">
           {dishes.map((item) => (
-            <li key={item.id} className="w-full rounded-2xl bg-white px-4 py-3">
+            <li key={item.id} className="w-full py-3">
               <div className="flex flex-nowrap items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   <DietTag diet={item.diet} />

@@ -162,15 +162,17 @@ export function Card({
   tone?: CardTone;
 }) {
   return (
-    <section className={`card-lift overflow-hidden rounded-2xl border p-5 shadow-[0_8px_18px_rgba(11,31,68,0.06)] ${cardTone[tone]} ${className}`}>
+    <section className={`overflow-hidden rounded-xl border p-5 shadow-[0_1px_2px_rgba(11,31,68,0.04)] ${cardTone[tone]} ${className}`}>
       {children}
     </section>
   );
 }
 
-export function PageHeader({ title, text, center = false }: { title: string; text?: string; center?: boolean }) {
-  return <PosterBanner title={title} text={text} center={center} />;
+export function PageHeader({ title, text }: { title: string; text?: string; center?: boolean }) {
+  return <ConsoleHeader title={title} text={text} />;
 }
+
+export const panelTitle = "font-sans text-sm font-semibold tracking-tight text-[#0b1f44]";
 
 export function ConsoleHeader({
   kicker,
@@ -184,15 +186,44 @@ export function ConsoleHeader({
   extra?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4">
+    <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e6ebf4] pb-5">
       <div className="min-w-0">
-        {kicker ? <div className="text-[11px] tracking-[0.18em] text-[#5b6b80] uppercase">{kicker}</div> : null}
-        <h1 className="font-display text-3xl tracking-tight text-[#0b1f44]">{title}</h1>
-        {text ? <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5b6b80]">{text}</p> : null}
+        {kicker ? <div className="text-[11px] font-medium tracking-[0.16em] text-[#5b6b80] uppercase">{kicker}</div> : null}
+        <h1 className="font-sans text-2xl font-semibold tracking-tight text-[#0b1f44]">{title}</h1>
+        {text ? <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[#5b6b80]">{text}</p> : null}
       </div>
       {extra ? <div className="flex flex-wrap items-center gap-2">{extra}</div> : null}
     </header>
   );
+}
+
+export function StatTile({
+  label,
+  value,
+  hint,
+  href,
+}: {
+  label: string;
+  value: React.ReactNode;
+  hint?: string;
+  href?: string;
+}) {
+  const className = "block h-full rounded-xl border border-[#e6ebf4] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(11,31,68,0.04)]";
+  const body = (
+    <>
+      <p className="text-[11px] font-medium tracking-[0.14em] text-[#5b6b80] uppercase">{label}</p>
+      <p className="mt-2 font-sans text-2xl font-semibold tracking-tight text-[#0b1f44] tabular-nums">{value}</p>
+      {hint ? <p className="mt-1 text-xs leading-5 text-[#5b6b80]">{hint}</p> : null}
+    </>
+  );
+  if (href) {
+    return (
+      <Link href={href} className={`${className} hover:border-[#c5d2ea]`}>
+        {body}
+      </Link>
+    );
+  }
+  return <div className={className}>{body}</div>;
 }
 
 const control =

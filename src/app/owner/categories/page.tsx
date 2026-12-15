@@ -1,6 +1,6 @@
 import { CategoryBoard } from "@/components/category-board";
 import { NewCategoryForm } from "@/components/new-category-form";
-import { Card, Notice, PageHeader } from "@/components/ui";
+import { Card, ConsoleHeader, Notice, panelTitle } from "@/components/ui";
 import { listCategories } from "@/lib/db/repo";
 import { formatDay, todayIST } from "@/lib/dates";
 import { requireOwnerPage } from "@/lib/guards";
@@ -16,17 +16,19 @@ export default async function CategoriesPage() {
   const categories = await listCategories(restaurant.id);
 
   return (
-    <div className="grid w-full min-w-0 gap-4">
-      <PageHeader center title="Categories" text="Choose a photo, name the category, and save it." />
+    <div className="grid w-full min-w-0 gap-6">
+      <ConsoleHeader title="Categories" text="Choose a photo, name the category, and save it." />
       {message ? <Notice tone="warn">{message}</Notice> : null}
       {open ? (
-        <Card tone="menu" className="w-full min-w-0">
-          <h2 className="text-center font-display text-lg text-[#0b1f44]">New category</h2>
-          <NewCategoryForm />
+        <Card className="w-full min-w-0">
+          <h2 className={panelTitle}>New category</h2>
+          <div className="mt-4">
+            <NewCategoryForm />
+          </div>
         </Card>
       ) : null}
-      <Card tone="menu" className="w-full min-w-0">
-        <h2 className="text-center font-display text-lg text-[#0b1f44]">Saved categories</h2>
+      <Card className="w-full min-w-0">
+        <h2 className={panelTitle}>Saved categories</h2>
         <div className="mt-4">
           <CategoryBoard
             open={open}

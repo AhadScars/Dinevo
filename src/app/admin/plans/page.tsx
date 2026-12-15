@@ -1,5 +1,5 @@
 import { ActionForm, SubmitButton } from "@/components/forms";
-import { Card, ConsoleHeader, Field } from "@/components/ui";
+import { Card, ConsoleHeader, Field, panelTitle } from "@/components/ui";
 import { planAction } from "@/lib/actions/admin";
 import { listPlans } from "@/lib/db/repo";
 
@@ -12,7 +12,7 @@ export default async function PlansPage() {
     <div className="grid gap-6">
       <ConsoleHeader title="Plans" text="Name the plan and set how many days it lasts. Payment stays outside Dinevo." />
       <Card>
-        <h2 className="font-display text-lg">New plan</h2>
+        <h2 className={panelTitle}>New plan</h2>
         <ActionForm action={planAction} className="mt-4 grid gap-3 sm:grid-cols-2">
           <input type="hidden" name="intent" value="create" />
           <Field label="Name" name="name" required />

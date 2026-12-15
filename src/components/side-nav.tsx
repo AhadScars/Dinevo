@@ -23,10 +23,10 @@ export function SideNav({ links, light = false }: { links: LinkItem[]; light?: b
           <Link
             key={link.href}
             href={link.href}
-            className={`rounded-xl px-3 py-2 text-sm ${
+            className={`rounded-md px-3 py-2 text-sm ${
               light
                 ? on
-                  ? "bg-white/10 font-medium text-white"
+                  ? "bg-white/10 font-medium text-white shadow-[inset_2px_0_0_#ffffff]"
                   : "text-[#c5d2e8] hover:bg-white/10 hover:text-white"
                 : on
                   ? "bg-[#2f6bff] font-semibold text-white"
@@ -64,7 +64,7 @@ export function MobileConsoleMenu({
         </div>
         <button
           type="button"
-          className="shrink-0 rounded-xl border border-white/15 px-3 py-1.5 text-sm font-medium text-[#d5e2f5]"
+          className="shrink-0 rounded-md border border-white/15 px-3 py-1.5 text-sm font-medium text-[#d5e2f5]"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
@@ -81,7 +81,7 @@ export function MobileConsoleMenu({
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-3 py-3 text-base ${on ? "bg-white/10 font-medium text-white" : "text-[#c5d2e8]"}`}
+                  className={`rounded-md px-3 py-3 text-base ${on ? "bg-white/10 font-medium text-white shadow-[inset_2px_0_0_#ffffff]" : "text-[#c5d2e8]"}`}
                 >
                   {link.label}
                 </Link>
@@ -89,8 +89,9 @@ export function MobileConsoleMenu({
             })}
           </nav>
           {account ? (
-            <div className="mt-3 rounded-2xl bg-black/15 px-3 py-3">
-              <p className="truncate text-sm font-semibold text-white">{account.name}</p>
+            <div className="mt-3 rounded-lg border border-white/10 bg-white/5 px-3 py-3">
+              <p className="text-[10px] font-medium tracking-[0.16em] text-[#8ea4d6] uppercase">Account</p>
+              <p className="mt-2 truncate text-sm font-semibold text-white">{account.name}</p>
               <p className="truncate text-sm text-[#c9d4e8]">{account.owner}</p>
               <p className="mt-2 truncate text-xs text-[#9eb6ff]">@{account.username}</p>
               <p className="truncate text-xs text-[#c9d4e8]">
@@ -99,7 +100,7 @@ export function MobileConsoleMenu({
             </div>
           ) : null}
           <form action={logoutAction} className="mt-3">
-            <button className="w-full rounded-xl px-3 py-2 text-left text-sm text-[#c5d2e8]">Logout</button>
+            <button className="w-full rounded-md px-3 py-2 text-left text-sm text-[#c5d2e8]">Logout</button>
           </form>
         </div>
       ) : null}

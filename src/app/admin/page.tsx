@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, ConsoleHeader, StatusPill, primaryButton, quietButton } from "@/components/ui";
+import { Card, ConsoleHeader, StatTile, StatusPill, panelTitle, primaryButton, quietButton } from "@/components/ui";
 import { listPlans, listRestaurants, restaurantCounts, restaurantIdsWithMenuQr, shownDishCounts } from "@/lib/db/repo";
 import { daysUntil, endsWithinDays, formatDay, todayIST } from "@/lib/dates";
 import { isEmptyOpenMenu } from "@/lib/status";
@@ -63,16 +63,12 @@ export default async function AdminHomePage() {
 
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {stats.map((stat) => (
-          <Link key={stat.key} href={stat.href} className="block h-full rounded-2xl border border-[#e6ebf4] bg-white px-4 py-5 shadow-[0_1px_2px_rgba(11,31,68,0.04)] hover:border-[#c5d2ea]">
-            <p className="text-[11px] tracking-[0.16em] text-[#5b6b80] uppercase">{stat.label}</p>
-            <p className="mt-3 font-display text-4xl text-[#0b1f44] tabular-nums">{counts[stat.key]}</p>
-            <p className="mt-2 text-xs leading-5 text-[#5b6b80]">{stat.hint}</p>
-          </Link>
+          <StatTile key={stat.key} href={stat.href} label={stat.label} value={counts[stat.key]} hint={stat.hint} />
         ))}
       </div>
 
       <div className="grid gap-3">
-        <h2 className="font-display text-xl tracking-tight text-[#0b1f44]">Needs attention</h2>
+        <h2 className={panelTitle}>Needs attention</h2>
         <div className="grid gap-4 lg:grid-cols-3">
           <AttentionList
             title="Pending"
@@ -106,7 +102,7 @@ export default async function AdminHomePage() {
 
       <Card>
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-display text-xl tracking-tight text-[#0b1f44]">Plans</h2>
+          <h2 className={panelTitle}>Plans</h2>
           <Link href="/admin/plans" className="text-sm text-olive">
             Edit
           </Link>
@@ -137,7 +133,7 @@ export default async function AdminHomePage() {
 
       <Card>
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-display text-xl tracking-tight text-[#0b1f44]">Restaurants</h2>
+          <h2 className={panelTitle}>Restaurants</h2>
           <Link href="/admin/restaurants" className="text-sm text-olive">
             View all
           </Link>
@@ -147,8 +143,8 @@ export default async function AdminHomePage() {
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="text-xs tracking-wide text-muted uppercase">
-                <tr className="border-b border-line bg-[#ffffff] text-[#0b1f44]">
+              <thead>
+                <tr className="border-b border-[#e6ebf4] text-[11px] tracking-[0.12em] text-[#5b6b80] uppercase">
                   <th className="py-2 pr-3 font-medium">Restaurant</th>
                   <th className="py-2 pr-3 font-medium">Owner</th>
                   <th className="py-2 pr-3 font-medium">City</th>
@@ -204,7 +200,7 @@ function AttentionList({
   return (
     <Card className="h-full">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-lg tracking-tight text-[#0b1f44]">{title}</h2>
+        <h2 className={panelTitle}>{title}</h2>
         <span className="text-sm tabular-nums text-[#5b6b80]">{rows.length}</span>
       </div>
       {rows.length === 0 ? (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, Notice, PosterBanner, PosterCardHead, StatusPill, quietButton } from "@/components/ui";
+import { Card, ConsoleHeader, Notice, StatTile, StatusPill, panelTitle, quietButton } from "@/components/ui";
 import { getMenuQr, getPlan, listCategories, listItems } from "@/lib/db/repo";
 import { daysUntil, formatDay, todayIST } from "@/lib/dates";
 import { requireOwnerPage } from "@/lib/guards";
@@ -26,113 +26,102 @@ export default async function OwnerHomePage() {
   const days =
     restaurant.planEndsAt && restaurant.status === "active" ? daysUntil(today, restaurant.planEndsAt) : null;
 
+  const planHint = restaurant.planStartsAt && restaurant.planEndsAt
+    ? `${formatDay(restaurant.planStartsAt)} – ${formatDay(restaurant.planEndsAt)}`
+    : "Validity is not set";
+  const daysHint = days === null ? "The menu follows the plan dates" : days < 0 ? "Plan ended" : days === 0 ? "Ends today" : `${days} days left`;
+
   return (
-    <div className="grid w-full gap-4">
-      <PosterBanner
-        center
+    <div className="grid w-full gap-6">
+      <ConsoleHeader
         kicker="Restaurant"
         title={restaurant.name}
-        //text={`${restaurant.address || restaurant.city} · ${restaurant.phone} · @${restaurant.username}${restaurant.welcome ? ` · ${restaurant.welcome}` : ""}`}
+        text={`${restaurant.city} · ${restaurant.phone} · @${restaurant.username}`}
         extra={<StatusPill status={restaurant.status} />}
       />
 
       {message ? <Notice tone={restaurant.status === "active" ? "warn" : "bad"}>{message}</Notice> : null}
 
-      <div className="grid w-full gap-4 sm:grid-cols-3">
-        <Card tone="menu" className="flex h-full flex-col text-center">
-          <PosterCardHead title="Plan" />
-          <div className="flex flex-1 flex-col justify-center">
-            <p className="text-2xl font-semibold text-[#0b1f44]">{plan ? plan.name : "Not assigned"}</p>
-            <p className="mt-2 text-sm text-muted">
-              {restaurant.planStartsAt && restaurant.planEndsAt
-                ? `${formatDay(restaurant.planStartsAt)} – ${formatDay(restaurant.planEndsAt)}`
-                : "Validity is not set"}
-            </p>
-            <p className="mt-1 text-sm text-muted">
-              {days === null ? "The menu follows the plan dates" : days < 0 ? "Plan ended" : days === 0 ? "Ends today" : `${days} days left`}
-            </p>
+      <div className="grid w-full gap-3 sm:grid-cols-3">
+        <StatTile label="Plan" value={plan ? plan.name : "Not assigned"} hint={`${planHint} · ${daysHint}`} />
+        <StatTile
+          label="Menu"
+          value={shown}
+          hint={`${categories.length} categories · ${hidden === 0 ? "nothing hidden" : `${hidden} hidden`}`}
+        />
+        <StatTile
+          label="Menu QR"
+          value={menuQr ? "Ready" : "Not created"}
+          hint={menuQr ? "One code for every table" : "Created when the restaurant is approved"}
+        />
+      </div>
+
+      <div className="grid w-full gap-4 xl:grid-cols-2">
+        <Card>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className={panelTitle}>Menu</h2>
+            <div className="flex gap-4 text-sm">
+              <Link href="/owner/categories" className="text-[#0b1f44] hover:underline">
+                Categories
+              </Link>
+              <Link href="/owner/menu" className="text-[#0b1f44] hover:underline">
+                Edit menu
+              </Link>
+            </div>
           </div>
+          {categories.length === 0 ? (
+            <p className="mt-4 text-sm leading-6 text-muted">No categories yet. Add one, then add dishes under it.</p>
+          ) : (
+            <ul className="mt-4 divide-y divide-[#e6ebf4]">
+              {categories.map((category) => {
+                const count = dishes.filter((dish) => dish.categoryId === category.id && dish.available).length;
+                return (
+                  <li key={category.id} className="flex items-center justify-between gap-3 py-3 text-sm">
+                    <span className="font-medium text-[#0b1f44]">{category.name}</span>
+                    <span className="text-[#5b6b80]">{count} on the menu</span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </Card>
-        <Card tone="menu" className="flex h-full flex-col text-center">
-          <PosterCardHead title="Menu" />
-          <div className="flex flex-1 flex-col justify-center">
-            <p className="text-2xl font-semibold text-[#0b1f44] tabular-nums">{shown}</p>
-            <p className="mt-2 text-sm text-muted">
-              {categories.length} categories · {hidden === 0 ? "nothing hidden" : `${hidden} hidden`}
-            </p>
+
+        <Card>
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className={panelTitle}>Menu QR</h2>
+            <Link href="/owner/qr" className="text-sm text-[#0b1f44] hover:underline">
+              Open QR
+            </Link>
           </div>
-        </Card>
-        <Card tone="menu" className="flex h-full flex-col text-center">
-          <PosterCardHead title="Menu QR" />
-          <div className="flex flex-1 flex-col justify-center">
-            <p className="text-2xl font-semibold text-[#0b1f44]">{menuQr ? "Ready" : "Not created"}</p>
-            <p className="mt-2 text-sm text-muted">{menuQr ? "One code for every table" : "Created when the restaurant is approved"}</p>
-          </div>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
+            {menuQr
+              ? "Print this code and put it on every table. The menu is the same everywhere."
+              : "The QR is created when Scanora approves the restaurant."}
+          </p>
+          {menuQr ? (
+            <Link href="/owner/qr/print" className={`${quietButton} mt-4`}>
+              Print
+            </Link>
+          ) : null}
         </Card>
       </div>
 
-      <Card tone="menu" className="w-full text-center">
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <h2 className="font-display text-lg text-[#0b1f44]">Menu</h2>
-          <Link href="/owner/categories" className="text-sm text-olive">
-            Categories
-          </Link>
-          <Link href="/owner/menu" className="text-sm text-olive">
-            Edit menu
-          </Link>
-        </div>
-        {categories.length === 0 ? (
-          <p className="mt-4 text-sm leading-6 text-muted">No categories yet. Add one, then add dishes under it.</p>
-        ) : (
-          <ul className="mt-4 w-full divide-y divide-line text-left">
-            {categories.map((category) => {
-              const count = dishes.filter((dish) => dish.categoryId === category.id && dish.available).length;
-              return (
-                <li key={category.id} className="flex items-center justify-between gap-3 py-3">
-                  <span>{category.name}</span>
-                  <span className="text-sm text-muted">{count} on the menu</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Card>
-
-      <Card tone="menu" className="w-full text-center">
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <h2 className="font-display text-lg text-[#0b1f44]">Menu QR</h2>
-          <Link href="/owner/qr" className="text-sm text-olive">
-            Open QR
-          </Link>
-        </div>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted">
-          {menuQr
-            ? "Print this code and put it on every table. The menu is the same everywhere."
-            : "The QR is created when Scanora approves the restaurant."}
-        </p>
-        {menuQr ? (
-          <Link href="/owner/qr/print" className={`${quietButton} mt-4`}>
-            Print
-          </Link>
-        ) : null}
-      </Card>
-
-      <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Link href="/owner/categories" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="font-display text-lg text-[#0b1f44]">Categories</p>
-          <p className="mt-2 text-sm leading-6 text-muted">Choose a photo and save a category.</p>
+      <div className="grid w-full gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Link href="/owner/categories" className="rounded-xl border border-[#e6ebf4] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(11,31,68,0.04)] hover:border-[#c5d2ea]">
+          <p className="text-sm font-semibold text-[#0b1f44]">Categories</p>
+          <p className="mt-1 text-sm leading-6 text-[#5b6b80]">Choose a photo and save a category.</p>
         </Link>
-        <Link href="/owner/menu" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="font-display text-lg text-[#0b1f44]">Update the menu</p>
-          <p className="mt-2 text-sm leading-6 text-muted">Change a price or hide a dish.</p>
+        <Link href="/owner/menu" className="rounded-xl border border-[#e6ebf4] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(11,31,68,0.04)] hover:border-[#c5d2ea]">
+          <p className="text-sm font-semibold text-[#0b1f44]">Update the menu</p>
+          <p className="mt-1 text-sm leading-6 text-[#5b6b80]">Change a price or hide a dish.</p>
         </Link>
-        <Link href="/owner/qr" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="font-display text-lg text-[#0b1f44]">Print the QR</p>
-          <p className="mt-2 text-sm leading-6 text-muted">One code for the restaurant. Print it as many times as you need.</p>
+        <Link href="/owner/qr" className="rounded-xl border border-[#e6ebf4] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(11,31,68,0.04)] hover:border-[#c5d2ea]">
+          <p className="text-sm font-semibold text-[#0b1f44]">Print the QR</p>
+          <p className="mt-1 text-sm leading-6 text-[#5b6b80]">One code for the restaurant. Print it as many times as you need.</p>
         </Link>
-        <Link href="/owner/settings" className="card-lift flex h-full flex-col items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] p-5 text-center shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
-          <p className="font-display text-lg text-[#0b1f44]">Restaurant profile</p>
-          <p className="mt-2 text-sm leading-6 text-muted">Name, address, GSTIN, phone, and password.</p>
+        <Link href="/owner/settings" className="rounded-xl border border-[#e6ebf4] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(11,31,68,0.04)] hover:border-[#c5d2ea]">
+          <p className="text-sm font-semibold text-[#0b1f44]">Restaurant profile</p>
+          <p className="mt-1 text-sm leading-6 text-[#5b6b80]">Name, address, GSTIN, phone, and password.</p>
         </Link>
       </div>
     </div>
