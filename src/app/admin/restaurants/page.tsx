@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageHeader, StatusPill, primaryButton } from "@/components/ui";
+import { ConsoleHeader, StatusPill, primaryButton } from "@/components/ui";
 import { listRestaurants } from "@/lib/db/repo";
 import { formatDay } from "@/lib/dates";
 import { isStatus, type RestaurantStatus } from "@/lib/status";
@@ -22,13 +22,16 @@ export default async function RestaurantsPage(props: { searchParams: Promise<{ s
 
   return (
     <div>
-      <PageHeader title="Restaurants" text="The username is the login you gave this restaurant." />
-      <div className="mt-4">
-        <Link href="/admin/restaurants/new" className={primaryButton}>
-          Add restaurant
-        </Link>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2 text-sm">
+      <ConsoleHeader
+        title="Restaurants"
+        text="The username is the login you gave this restaurant."
+        extra={
+          <Link href="/admin/restaurants/new" className={primaryButton}>
+            Add restaurant
+          </Link>
+        }
+      />
+      <div className="mt-5 flex flex-wrap gap-2 text-sm">
         {filters.map((item) => {
           const href = item.status ? `/admin/restaurants?status=${item.status}` : "/admin/restaurants";
           const on = filter === item.status;
@@ -36,7 +39,7 @@ export default async function RestaurantsPage(props: { searchParams: Promise<{ s
             <Link
               key={item.label}
               href={href}
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${on ? "bg-[#2f6bff] text-white" : "bg-white text-[#3d4d66]"}`}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold ${on ? "border-[#0b1f44] bg-[#0b1f44] text-white" : "border-[#e6ebf4] bg-white text-[#3d4d66] hover:border-[#c5d2ea]"}`}
             >
               {item.label}
             </Link>
@@ -46,9 +49,9 @@ export default async function RestaurantsPage(props: { searchParams: Promise<{ s
       {rows.length === 0 ? (
         <p className="mt-8 text-sm text-muted">No restaurants in this list.</p>
       ) : (
-        <ul className="mt-6 divide-y divide-[#e5e7eb] overflow-hidden rounded-2xl border border-[#e5e7eb] bg-[#f4f7ff] shadow-[0_8px_18px_rgba(11,31,68,0.06)]">
+        <ul className="mt-5 divide-y divide-[#e6ebf4] overflow-hidden rounded-2xl border border-[#e6ebf4] bg-white shadow-[0_1px_2px_rgba(11,31,68,0.04)]">
           {rows.map((restaurant) => (
-            <li key={restaurant.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#ffffff]">
+            <li key={restaurant.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-[#f7f9fd]">
               <div>
                 <Link href={`/admin/restaurants/${restaurant.id}`} className="font-medium hover:text-olive">
                   {restaurant.name}

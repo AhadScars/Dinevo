@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/copy-button";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { ValidityFields } from "@/components/validity-fields";
-import { Card, Field, Notice, PosterBanner, StatusPill, quietButton } from "@/components/ui";
+import { Card, ConsoleHeader, Field, Notice, StatusPill, quietButton } from "@/components/ui";
 import { accessAction, ownerPasswordAction } from "@/lib/actions/admin";
 import { getMenuQr, getPlan, getRestaurant, listPlans, readSavedPassword } from "@/lib/db/repo";
 import { formatDay, formatStamp } from "@/lib/dates";
@@ -25,14 +25,14 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
 
   return (
     <div className="grid gap-6">
-      <PosterBanner
-        kicker={<Link href="/admin/restaurants">Restaurants</Link>}
+      <ConsoleHeader
+        kicker={<Link href="/admin/restaurants" className="hover:text-[#0b1f44]">Restaurants</Link>}
         title={restaurant.name}
         text={restaurant.city}
         extra={<StatusPill status={restaurant.status} />}
       />
 
-      <Card tone="menu">
+      <Card>
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-muted">Owner</dt>
@@ -88,7 +88,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
         </dl>
       </Card>
 
-      <Card tone="menu">
+      <Card>
         <h2 className="font-display text-xl text-[#0b1f44]">Set a new password</h2>
         <p className="mt-1 text-sm text-muted">Use this if the owner forgets the login. The password above updates to what you save.</p>
         <ActionForm action={ownerPasswordAction} className="mt-4 grid max-w-sm gap-3">
@@ -98,7 +98,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
         </ActionForm>
       </Card>
 
-      <Card tone="menu" className="text-center">
+      <Card className="text-center">
         <h2 className="font-display text-xl text-[#0b1f44]">Menu QR</h2>
         {code ? (
           <>
@@ -124,7 +124,7 @@ export default async function RestaurantDetailPage(props: { params: Promise<{ id
         )}
       </Card>
 
-      <Card tone="menu">
+      <Card>
         <h2 className="font-display text-xl text-[#0b1f44]">Plan and validity</h2>
         <p className="mt-1 text-sm text-muted">Dinevo does not collect payment. This only sets access.</p>
         {choices.length === 0 ? (

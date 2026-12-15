@@ -1,19 +1,18 @@
 import { RegisterForm } from "@/components/register-form";
-import { Card } from "@/components/ui";
+import { Card, ConsoleHeader } from "@/components/ui";
 
 export const metadata = { title: "Add restaurant" };
 
 export default function NewRestaurantPage() {
   return (
-    <div className="grid gap-4">
-      <Card tone="menu">
-        <h1 className="font-display text-2xl text-[#0b1f44]">Add a restaurant</h1>
-        <p className="mt-1 text-sm text-muted">
-          Only you can open an account. It stays pending until you mark it active. The password is saved on the restaurant page.
-        </p>
-        <div className="mt-4">
-          <RegisterForm />
-        </div>
+    <div className="grid gap-6">
+      <ConsoleHeader
+        kicker="Restaurants"
+        title="Add a restaurant"
+        text="Only you can open an account. It stays pending until you mark it active. The password is saved on the restaurant page."
+      />
+      <Card>
+        <RegisterForm />
       </Card>
     </div>
   );

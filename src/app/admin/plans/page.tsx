@@ -1,5 +1,5 @@
 import { ActionForm, SubmitButton } from "@/components/forms";
-import { Card, Field, PageHeader } from "@/components/ui";
+import { Card, ConsoleHeader, Field } from "@/components/ui";
 import { planAction } from "@/lib/actions/admin";
 import { listPlans } from "@/lib/db/repo";
 
@@ -10,8 +10,8 @@ export default async function PlansPage() {
 
   return (
     <div className="grid gap-6">
-      <PageHeader title="Plans" text="Name the plan and set how many days it lasts. Payment stays outside Dinevo." />
-      <Card tone="menu">
+      <ConsoleHeader title="Plans" text="Name the plan and set how many days it lasts. Payment stays outside Dinevo." />
+      <Card>
         <h2 className="font-display text-lg">New plan</h2>
         <ActionForm action={planAction} className="mt-4 grid gap-3 sm:grid-cols-2">
           <input type="hidden" name="intent" value="create" />
@@ -25,7 +25,7 @@ export default async function PlansPage() {
       </Card>
       {plans.length === 0 ? <p className="text-sm text-muted">No plans yet.</p> : null}
       {plans.map((plan) => (
-        <Card key={plan.id} tone="menu">
+        <Card key={plan.id}>
           <ActionForm action={planAction} className="grid gap-3 sm:grid-cols-2">
             <input type="hidden" name="intent" value="update" />
             <input type="hidden" name="planId" value={plan.id} />

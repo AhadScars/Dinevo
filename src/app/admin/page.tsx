@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, PosterBanner, PosterCardHead, StatusPill, primaryButton, quietButton } from "@/components/ui";
+import { Card, ConsoleHeader, StatusPill, primaryButton, quietButton } from "@/components/ui";
 import { listPlans, listRestaurants, restaurantCounts, restaurantIdsWithMenuQr, shownDishCounts } from "@/lib/db/repo";
 import { daysUntil, endsWithinDays, formatDay, todayIST } from "@/lib/dates";
 import { isEmptyOpenMenu } from "@/lib/status";
@@ -46,35 +46,33 @@ export default async function AdminHomePage() {
 
   return (
     <div className="grid gap-6">
-      <PosterBanner
+      <ConsoleHeader
         kicker={`Super admin · ${formatDay(today)}`}
         title="Overview"
         extra={
-          <div className="flex flex-wrap gap-2">
+          <>
             <Link href="/admin/restaurants?status=pending" className={primaryButton}>
               Review pending{counts.pending > 0 ? ` · ${counts.pending}` : ""}
             </Link>
             <Link href="/admin/plans" className={quietButton}>
               Manage plans
             </Link>
-          </div>
+          </>
         }
       />
 
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {stats.map((stat) => (
-          <Link key={stat.key} href={stat.href} className="group block h-full">
-            <Card tone="menu" className="h-full transition-shadow group-hover:shadow-[0_12px_28px_rgba(11,31,68,0.12)]">
-              <PosterCardHead title={stat.label} />
-              <p className="font-sans text-4xl font-semibold text-[#0b1f44] tabular-nums">{counts[stat.key]}</p>
-              <p className="mt-2 text-xs text-[#5b6b80]">{stat.hint}</p>
-            </Card>
+          <Link key={stat.key} href={stat.href} className="block h-full rounded-2xl border border-[#e6ebf4] bg-white px-4 py-5 shadow-[0_1px_2px_rgba(11,31,68,0.04)] hover:border-[#c5d2ea]">
+            <p className="text-[11px] tracking-[0.16em] text-[#5b6b80] uppercase">{stat.label}</p>
+            <p className="mt-3 font-display text-4xl text-[#0b1f44] tabular-nums">{counts[stat.key]}</p>
+            <p className="mt-2 text-xs leading-5 text-[#5b6b80]">{stat.hint}</p>
           </Link>
         ))}
       </div>
 
       <div className="grid gap-3">
-        <h2 className="font-display text-xl text-[#0b1f44]">Needs attention</h2>
+        <h2 className="font-display text-xl tracking-tight text-[#0b1f44]">Needs attention</h2>
         <div className="grid gap-4 lg:grid-cols-3">
           <AttentionList
             title="Pending"
@@ -106,9 +104,9 @@ export default async function AdminHomePage() {
         </div>
       </div>
 
-      <Card tone="menu">
+      <Card>
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-display text-xl text-[#0b1f44]">Plans</h2>
+          <h2 className="font-display text-xl tracking-tight text-[#0b1f44]">Plans</h2>
           <Link href="/admin/plans" className="text-sm text-olive">
             Edit
           </Link>
@@ -122,7 +120,7 @@ export default async function AdminHomePage() {
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="font-medium">{plan.name}</p>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${plan.active ? "bg-[#2f6bff] text-white" : "bg-[#ffffff] text-[#5b6b80]"}`}
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${plan.active ? "bg-[#0b1f44] text-white" : "bg-[#f4f6fb] text-[#5b6b80]"}`}
                   >
                     {plan.active ? "On" : "Off"}
                   </span>
@@ -137,9 +135,9 @@ export default async function AdminHomePage() {
         )}
       </Card>
 
-      <Card tone="menu">
+      <Card>
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-display text-xl text-[#0b1f44]">Restaurants</h2>
+          <h2 className="font-display text-xl tracking-tight text-[#0b1f44]">Restaurants</h2>
           <Link href="/admin/restaurants" className="text-sm text-olive">
             View all
           </Link>
@@ -204,8 +202,11 @@ function AttentionList({
   const visible = rows.slice(0, VISIBLE);
   const more = rows.length - visible.length;
   return (
-    <Card tone="menu" className="h-full">
-      <PosterCardHead title={title} count={rows.length} />
+    <Card className="h-full">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-lg tracking-tight text-[#0b1f44]">{title}</h2>
+        <span className="text-sm tabular-nums text-[#5b6b80]">{rows.length}</span>
+      </div>
       {rows.length === 0 ? (
         <p className="mt-4 text-sm text-muted">None</p>
       ) : (

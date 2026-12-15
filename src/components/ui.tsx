@@ -172,6 +172,29 @@ export function PageHeader({ title, text, center = false }: { title: string; tex
   return <PosterBanner title={title} text={text} center={center} />;
 }
 
+export function ConsoleHeader({
+  kicker,
+  title,
+  text,
+  extra,
+}: {
+  kicker?: React.ReactNode;
+  title: string;
+  text?: string;
+  extra?: React.ReactNode;
+}) {
+  return (
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+        {kicker ? <div className="text-[11px] tracking-[0.18em] text-[#5b6b80] uppercase">{kicker}</div> : null}
+        <h1 className="font-display text-3xl tracking-tight text-[#0b1f44]">{title}</h1>
+        {text ? <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5b6b80]">{text}</p> : null}
+      </div>
+      {extra ? <div className="flex flex-wrap items-center gap-2">{extra}</div> : null}
+    </header>
+  );
+}
+
 const control =
   "w-full rounded-lg border border-line bg-card px-3 py-2.5 text-[15px] text-ink outline-none focus:border-olive";
 

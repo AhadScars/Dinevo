@@ -1,5 +1,5 @@
 import { ActionForm, SubmitButton } from "@/components/forms";
-import { Card, PageHeader } from "@/components/ui";
+import { Card, ConsoleHeader } from "@/components/ui";
 import { deleteContactMessageAction } from "@/lib/actions/contact";
 import { formatStamp } from "@/lib/dates";
 import { listContactMessages } from "@/lib/db/repo";
@@ -17,11 +17,11 @@ export default async function MessagesPage() {
 
   return (
     <div className="grid gap-4">
-      <PageHeader title="Messages" text="Messages sent from the Scanora contact form. Delete a message after you have read it." />
+      <ConsoleHeader title="Messages" text="Messages sent from the Scanora contact form. Delete a message after you have read it." />
       {unavailable ? <p className="text-sm text-muted">Messages could not be loaded.</p> : null}
       {!unavailable && messages.length === 0 ? <p className="text-sm text-muted">No messages yet.</p> : null}
       {messages.map((message) => (
-        <Card key={message.id} tone="menu">
+        <Card key={message.id}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-display text-lg text-[#0b1f44]">{message.name}</h2>
             <p className="text-xs text-[#5b6b80]">{formatStamp(message.createdAt)}</p>
