@@ -4,7 +4,7 @@ import { QrStand } from "@/components/qr-stand";
 import { getMenuQr } from "@/lib/db/repo";
 import { requireOwnerPage } from "@/lib/guards";
 
-export const metadata = { title: "Print QR" };
+export const metadata = { title: "Menu" };
 
 export default async function PrintQrPage() {
   const restaurant = await requireOwnerPage();
@@ -19,7 +19,13 @@ export default async function PrintQrPage() {
         <PrintButton />
       </div>
       {code ? (
-        <QrStand name={restaurant.name} qrSrc={`/owner/qr/${code.id}/png`} alt={`Menu QR for ${restaurant.name}`} />
+        <QrStand
+          name={restaurant.name}
+          address={restaurant.address}
+          city={restaurant.city}
+          qrSrc={`/owner/qr/${code.id}/png`}
+          alt={`Menu QR for ${restaurant.name}`}
+        />
       ) : (
         <p className="mt-6 text-sm text-muted">The QR is created when the restaurant is approved.</p>
       )}

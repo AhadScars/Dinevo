@@ -5,7 +5,7 @@ import { QrStand } from "@/components/qr-stand";
 import { getMenuQr, getRestaurant } from "@/lib/db/repo";
 import { requireAdminPage } from "@/lib/guards";
 
-export const metadata = { title: "Print QR" };
+export const metadata = { title: "Menu" };
 
 export default async function AdminPrintQrPage(props: { params: Promise<{ id: string }> }) {
   await requireAdminPage();
@@ -23,7 +23,13 @@ export default async function AdminPrintQrPage(props: { params: Promise<{ id: st
         <PrintButton />
       </div>
       {code ? (
-        <QrStand name={restaurant.name} qrSrc={`/admin/restaurants/${restaurant.id}/qr`} alt={`Menu QR for ${restaurant.name}`} />
+        <QrStand
+          name={restaurant.name}
+          address={restaurant.address}
+          city={restaurant.city}
+          qrSrc={`/admin/restaurants/${restaurant.id}/qr`}
+          alt={`Menu QR for ${restaurant.name}`}
+        />
       ) : (
         <p className="mt-6 text-sm text-muted">The QR is created when this restaurant is approved.</p>
       )}

@@ -24,8 +24,8 @@ export function ConsoleShell({
   const home = area === "Restaurant" ? "/owner" : "/admin";
 
   return (
-    <div className="min-h-full bg-[#f5f7fb] md:grid md:grid-cols-[260px_1fr]">
-      <aside className="bg-[#0b1f44] text-white md:sticky md:top-0 md:flex md:h-screen md:flex-col">
+    <div className="min-h-full bg-[#f5f7fb] md:grid md:grid-cols-[260px_1fr] print:block print:bg-white">
+      <aside className="bg-[#0b1f44] text-white md:sticky md:top-0 md:flex md:h-screen md:flex-col print:hidden">
         <MobileConsoleMenu area={area} links={links} account={account} logoutAction={logoutAction} />
         <div className="hidden md:flex md:h-full md:flex-col">
           <div className="border-b border-white/10 px-5 py-5">
@@ -72,7 +72,7 @@ export function ConsoleShell({
           accountName={account?.name}
           accountHref={account ? "/owner/settings" : undefined}
         />
-        <main className={wide ? "w-full min-w-0 flex-1 px-4 py-5 md:px-6 md:py-6" : "mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-6 md:px-6"}>
+        <main className={wide ? "w-full min-w-0 flex-1 px-4 py-5 md:px-6 md:py-6 print:p-0" : "mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-6 md:px-6 print:max-w-none print:p-0"}>
           {children}
         </main>
       </div>

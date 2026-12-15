@@ -95,6 +95,7 @@ function MenuHeading({ menu }: { menu: NonNullable<Awaited<ReturnType<typeof res
           <p className="whitespace-nowrap">Fresh. Tasty. Served hot.</p>
           <span className="h-px w-5 shrink-0 bg-[#2f6bff]" />
         </div>
+        {menu.welcome ? <p className="mx-auto mt-3 max-w-xs text-xs leading-5 text-[#3d4d66]">{menu.welcome}</p> : null}
       </div>
     </div>
   );

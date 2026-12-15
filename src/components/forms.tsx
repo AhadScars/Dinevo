@@ -11,20 +11,22 @@ export function ActionForm({
   children,
   className,
   onSuccess,
+  id,
 }: {
   action: (state: FormState, data: FormData) => Promise<FormState>;
   children: React.ReactNode;
   className?: string;
   onSuccess?: () => void;
+  id?: string;
 }) {
   const [state, formAction] = useActionState(action, {});
   const onSuccessRef = useRef(onSuccess);
   onSuccessRef.current = onSuccess;
   useEffect(() => {
     if (state.ok) onSuccessRef.current?.();
-  }, [state.ok]);
+  }, [state]);
   return (
-    <form action={formAction} className={className}>
+    <form id={id} action={formAction} className={className}>
       {children}
       {state.error ? (
         <p className="text-sm text-nonveg" role="alert">
