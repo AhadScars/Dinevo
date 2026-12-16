@@ -85,7 +85,7 @@ export function MenuBoard({
     <div className="flex min-h-0 flex-1 flex-col bg-[#fbf7ef]">
       <div className="shrink-0 bg-[#fbf7ef]">
         {header}
-        <div className="flex justify-end px-4 -mt-3">
+        <div className="flex justify-end px-4 pt-2">
           <button
             type="button"
             aria-pressed={vegOnly}

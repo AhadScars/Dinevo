@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Eczar } from "next/font/google";
 import { formatRupee } from "@/lib/money";
+
+const priceFace = Eczar({ subsets: ["latin", "devanagari"], weight: "600" });
 
 export type PortionChoice = { label: string; pricePaise: number };
 
@@ -10,7 +13,7 @@ export function PortionPrice({
   name,
   pricePaise,
   portions,
-  priceClassName = "font-display",
+  priceClassName = "",
 }: {
   name: string;
   pricePaise: number;
@@ -27,7 +30,7 @@ export function PortionPrice({
       {list.length > 0 && selected ? (
         <ServingSizeMenu name={name} list={list} index={list[index] ? index : 0} onPick={setIndex} />
       ) : null}
-      <p className={`shrink-0 rounded-lg bg-[#f6edd8] px-2 py-1 text-sm font-bold text-[#0e1e38] tabular-nums ${priceClassName}`}>
+      <p className={`${priceFace.className} shrink-0 rounded-lg bg-[#f6edd8] px-2.5 py-1 text-base font-semibold leading-none text-[#0e1e38] tabular-nums ${priceClassName}`}>
         {formatRupee(shown)}
       </p>
     </div>
@@ -120,7 +123,7 @@ function ServingSizeMenu({
                       className={`flex w-full items-center justify-between gap-3 px-2.5 py-2.5 text-left text-sm ${on ? "bg-[#fbf7ef] font-semibold" : "font-medium"}`}
                     >
                       <span className="min-w-0 truncate text-[#0e1e38]">{choice.label}</span>
-                      <span className="shrink-0 text-[#0e1e38] tabular-nums">{formatRupee(choice.pricePaise)}</span>
+                      <span className={`${priceFace.className} shrink-0 text-[15px] font-semibold text-[#0e1e38] tabular-nums`}>{formatRupee(choice.pricePaise)}</span>
                     </button>
                   </li>
                 );

@@ -107,7 +107,9 @@ function MenuNote() {
         <span className="h-1.5 w-1.5 rotate-45 border border-[#c6a36a]" />
         <span className="h-px w-8 bg-[#ead9b0]" />
       </div>
-      <p className="text-sm leading-5 text-[#0e1e38]">Please tell your waiter what you would like.</p>
+      <p className="mx-auto inline-block max-w-full rounded-full border border-[#ead9b0] bg-white px-4 py-2 text-center text-sm leading-5 text-balance text-[#0e1e38]">
+        Please tell your waiter what you would like.
+      </p>
       <p className="mt-4 text-[11px] text-[#5b6b80]">Dinevo by Scanora Digital</p>
     </div>
   );
