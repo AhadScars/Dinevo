@@ -233,7 +233,7 @@ function MenuPreview({ draft, categories }: { draft: Draft; categories: string[]
           <div className="flex justify-center bg-[#0b1f44] pt-2 pb-1">
             <span className="h-4 w-16 rounded-full bg-black/40" />
           </div>
-          <div className="h-20 bg-gradient-to-br from-[#12315f] via-[#1d4e89] to-[#2f6bff]" />
+          <div className="h-20 bg-gradient-to-br from-[#0e2a5c] via-[#1a3d66] to-[#c6a36a]" />
           <div className="px-4 pb-4">
             <span className="-mt-6 grid h-12 w-12 place-items-center rounded-full border-[3px] border-white bg-[#0b1f44] text-base font-semibold text-white">
               {initial}
@@ -241,13 +241,13 @@ function MenuPreview({ draft, categories }: { draft: Draft; categories: string[]
             <p className="mt-2 text-lg font-semibold leading-none text-[#0b1f44]">{name}</p>
             <p className="mt-1 text-[11px] leading-4 text-[#5b6b80]">{[place, draft.phone.trim()].filter(Boolean).join(" · ")}</p>
             {draft.gst.trim() ? <p className="mt-1 text-[10px] tracking-wide text-[#5b6b80]">GSTIN {draft.gst.trim()}</p> : null}
-            <p className="mt-3 rounded-xl bg-[#f4f7ff] px-3 py-2 text-center text-[11px] leading-4 text-[#3d4d66]">
+            <p className="mt-3 rounded-xl bg-[#fbf7ef] px-3 py-2 text-center text-[11px] leading-4 text-[#3d4d66]">
               {draft.welcome.trim() || "The welcome line shows here."}
             </p>
             {categories.length > 0 ? (
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {categories.slice(0, 3).map((category) => (
-                  <span key={category} className="rounded-full border border-[#e6ebf4] bg-white px-2.5 py-1 text-[10px] font-medium text-[#0b1f44]">
+                  <span key={category} className="rounded-full border border-[#ead9b0] bg-[#fbf7ef] px-2.5 py-1 text-[10px] font-medium text-[#0b1f44]">
                     {category}
                   </span>
                 ))}

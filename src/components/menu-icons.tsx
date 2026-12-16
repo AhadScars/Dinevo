@@ -14,7 +14,7 @@ export function Spark({ className = "h-7 w-7" }: { className?: string }) {
 
 export function PinIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#9eb6ff]" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#e4d2a4]" aria-hidden>
       <path
         d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"
         fill="none"
@@ -28,7 +28,7 @@ export function PinIcon() {
 
 export function PhoneIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-[1em] w-[1em] shrink-0 text-[#9eb6ff]" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-[1em] w-[1em] shrink-0 text-[#e4d2a4]" aria-hidden>
       <path
         fill="currentColor"
         d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
@@ -82,6 +82,15 @@ export function FriesIcon({ className = "h-8 w-8" }: { className?: string }) {
     <svg viewBox="0 0 48 48" className={className} aria-hidden>
       <path d="M15 20h18l-2 18H17L15 20z" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
       <path d="M18 20 16 8M24 20V6M30 20l3-11" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function BasketIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <path d="M6.5 9h11l-1 11h-9l-1-11z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }

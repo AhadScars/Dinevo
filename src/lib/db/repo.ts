@@ -687,6 +687,14 @@ function cachedPublicQr(qrId: string) {
   })();
 }
 
+function placeLine(address: string, city: string) {
+  const street = address.trim();
+  const town = city.trim();
+  if (!street) return town;
+  if (!town || street.toLowerCase().includes(town.toLowerCase())) return street;
+  return `${street}, ${town}`;
+}
+
 async function readPublicMenu(restaurantId: string, today: string): Promise<PublicMenu | null> {
   const restaurant = await db().select().from(restaurants).where(eq(restaurants.id, restaurantId)).get();
   if (!restaurant) return null;
@@ -696,7 +704,7 @@ async function readPublicMenu(restaurantId: string, today: string): Promise<Publ
   const items = (await itemsFor(restaurant.id)).filter((item) => item.available);
   return {
     restaurantName: restaurant.name,
-    address: restaurant.address || restaurant.city,
+    address: placeLine(restaurant.address, restaurant.city),
     phone: restaurant.phone,
     gstNumber: restaurant.gstNumber,
     welcome: restaurant.welcome,
