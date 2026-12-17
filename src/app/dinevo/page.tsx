@@ -5,6 +5,7 @@ import { DinevoPreview } from "@/components/dinevo-preview";
 import { FaqList } from "@/components/faq-list";
 import { PaperMenuScenes } from "@/components/paper-menu-scenes";
 import { CardRings, SoftDots } from "@/components/navy-motion";
+import { companyEmail } from "@/components/company-site";
 import { Wordmark, primaryButton, quietButton } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 import { getSession } from "@/lib/session";
@@ -391,6 +392,7 @@ export default async function DinevoPage() {
             <ul className="mt-4 grid gap-2 text-sm font-medium text-[#d5e2f5]">
               <li><Link href="/login" className="hover:text-white">Log in</Link></li>
               <li><Link href="/talk-to-us" className="hover:text-white">Talk to us</Link></li>
+              <li><a href={`mailto:${companyEmail}`} className="hover:text-white">{companyEmail}</a></li>
             </ul>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CompanyFrame, modernPrimary } from "@/components/company-site";
+import { CompanyFrame, companyEmail, modernPrimary } from "@/components/company-site";
 import { CardRings, SoftDots } from "@/components/navy-motion";
 import { readEnv } from "@/lib/env";
 
@@ -49,8 +49,8 @@ export default async function HomePage() {
               <Link href="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#2f6bff] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white hover:bg-[#1f5bef] md:px-3 md:py-1.5 md:text-xs lg:px-6 lg:py-3 lg:text-base">
                 Contact us
               </Link>
-              <Link href="#services" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#c9d6ee] bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#0b1f44] hover:border-[#2f6bff] md:gap-2 md:px-3 md:py-1.5 md:text-xs lg:px-6 lg:py-3 lg:text-base">
-                Explore Our Services
+              <Link href="/products" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#c9d6ee] bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#0b1f44] hover:border-[#2f6bff] md:gap-2 md:px-3 md:py-1.5 md:text-xs lg:px-6 lg:py-3 lg:text-base">
+                Explore Our Products
                 <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-3 md:w-3 lg:h-4 lg:w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
@@ -173,19 +173,27 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_16px_40px_rgba(11,31,68,0.08)] sm:p-8">
-            <p className="font-display text-2xl text-[#0b1f44]">Call us directly</p>
+            <p className="font-display text-2xl text-[#0b1f44]">Reach us directly</p>
             <div className="mt-5 grid gap-3">
               {[
                 ["+91 91409 80834", "tel:+919140980834"],
                 ["+91 93355 36438", "tel:+919335536438"],
+                [companyEmail, `mailto:${companyEmail}`],
               ].map(([label, href]) => (
                 <a key={href} href={href} className="card-lift flex items-center gap-3 rounded-2xl border border-[#e5e7eb] px-4 py-3 text-[#0b1f44] hover:border-[#2f6bff] hover:bg-[#f4f7ff]">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f4f7ff] text-[#2f6bff]">
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2" />
-                    </svg>
+                    {href.startsWith("mailto:") ? (
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4 7.5h16v10H4z" />
+                        <path d="m4.5 8 7.5 6 7.5-6" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2" />
+                      </svg>
+                    )}
                   </span>
-                  <span className="text-lg font-semibold">{label}</span>
+                  <span className={`font-semibold ${href.startsWith("mailto:") ? "text-base break-all" : "text-lg"}`}>{label}</span>
                 </a>
               ))}
             </div>

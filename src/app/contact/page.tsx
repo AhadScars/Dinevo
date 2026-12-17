@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
-import { CompanyFrame, modernLink } from "@/components/company-site";
+import { CompanyFrame, companyEmail, modernLink } from "@/components/company-site";
 
 const phones = [
   { display: "+91 91409 80834", href: "tel:+919140980834" },
@@ -9,7 +9,7 @@ const phones = [
 
 export const metadata = {
   title: { absolute: "Contact us · Scanora Digital" },
-  description: "Call Scanora Digital, or send your name, phone, and a message.",
+  description: "Call or email Scanora Digital, or send your name, phone, and a message.",
 };
 
 export default function ContactPage() {
@@ -20,7 +20,7 @@ export default function ContactPage() {
           <p className="page-kicker text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Contact us</p>
           <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-[#0b1f44] sm:text-5xl">Get In Touch</h1>
           <p className="mt-5 max-w-md text-base leading-7 text-[#3d4d66]">
-            Call either number, or send a message. If you want a product, open Our products. The price and the way to start are on that product&apos;s page.
+            Call either number, email us, or send a message. If you want a product, open Our products. The price and the way to start are on that product&apos;s page.
           </p>
 
           <div className="mt-10 grid gap-6">
@@ -37,6 +37,18 @@ export default function ContactPage() {
                     </a>
                   ))}
                 </div>
+              </div>
+            </section>
+
+            <section className="flex gap-4">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#0b1f44] text-white">
+                <MailMark />
+              </span>
+              <div>
+                <h2 className="font-display text-sm text-[#0b1f44]">Email</h2>
+                <a href={`mailto:${companyEmail}`} className={`mt-1 inline-block text-lg break-all ${modernLink}`}>
+                  {companyEmail}
+                </a>
               </div>
             </section>
 
@@ -75,6 +87,15 @@ function PhoneMark() {
         strokeWidth="1.7"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+function MailMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-6 w-6">
+      <path d="M4 7.5h16v10H4z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="m4.5 8 7.5 6 7.5-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

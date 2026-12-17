@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { CompanyFrame, modernLink } from "@/components/company-site";
+import { CompanyFrame, companyEmail, modernLink } from "@/components/company-site";
 import { FaqList } from "@/components/faq-list";
 
 export const metadata = {
@@ -77,7 +77,7 @@ const groups: { title: string; text: string; items: { question: string; answer: 
         question: "How can I contact Scanora Digital?",
         answer: (
           <>
-            You can reach us through the contact numbers and details available on our <Link href="/contact" className={modernLink}>Contact us</Link> page. For product-related questions, you can also visit the respective product page from <Link href="/products" className={modernLink}>Our products</Link>.
+            You can call us, or email <a href={`mailto:${companyEmail}`} className={modernLink}>{companyEmail}</a>. The numbers and the form are on our <Link href="/contact" className={modernLink}>Contact us</Link> page. For product-related questions, you can also visit the respective product page from <Link href="/products" className={modernLink}>Our products</Link>.
           </>
         ),
       },

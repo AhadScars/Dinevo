@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CompanyFrame, modernLink } from "@/components/company-site";
+import { CompanyFrame, companyEmail, modernLink } from "@/components/company-site";
 
 export const metadata = {
   title: { absolute: "Terms · Scanora Digital" },
@@ -113,6 +113,8 @@ export default function TermsPage() {
             Phone: <a href="tel:+919140980834" className={modernLink}>+91 91409 80834</a>
             <br />
             Phone: <a href="tel:+919335536438" className={modernLink}>+91 93355 36438</a>
+            <br />
+            Email: <a href={`mailto:${companyEmail}`} className={modernLink}>{companyEmail}</a>
           </p>
         </Section>
 

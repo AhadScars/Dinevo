@@ -8,7 +8,7 @@ export const companyPages: CompanyPage[] = [
   { href: "/vision", label: "Our vision", blurb: "A scan should open the thing someone came for." },
   { href: "/products", label: "Our products", blurb: "What Scanora makes, each on its own page." },
   { href: "/faq", label: "FAQ", blurb: "Questions about the company." },
-  { href: "/contact", label: "Contact us", blurb: "Call Scanora Digital, or send a message." },
+  { href: "/contact", label: "Contact us", blurb: "Call or email Scanora Digital, or send a message." },
 ];
 
 const headerHrefs = ["/who-we-are", "/vision", "/products", "/faq"];
@@ -25,6 +25,8 @@ export const modernQuiet =
   "inline-flex items-center justify-center rounded-full border border-[#2f6bff] bg-white px-4 py-2 text-sm font-semibold text-[#0b1f44] hover:bg-[#f4f7ff]";
 export const modernLink =
   "font-semibold text-[#0b1f44] underline decoration-[#2f6bff] underline-offset-4";
+
+export const companyEmail = "scanoradigital@gmail.com";
 
 export function CompanyFrame({ children }: { children: React.ReactNode }) {
   return (
@@ -72,6 +74,7 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
             <div className="mt-4 grid gap-2 text-sm font-medium text-[#d5e2f5]">
               <a href="tel:+919140980834" className="hover:text-white">+91 91409 80834</a>
               <a href="tel:+919335536438" className="hover:text-white">+91 93355 36438</a>
+              <a href={`mailto:${companyEmail}`} className="hover:text-white">{companyEmail}</a>
               <p className="pt-1 text-[#c9d4e8]">Kanpur, Uttar Pradesh, India</p>
             </div>
             <p className="mt-8 text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">Products</p>
