@@ -110,7 +110,7 @@ function MenuNote() {
       <p className="mx-auto inline-block max-w-full rounded-full border border-[#ead9b0] bg-white px-4 py-2 text-center text-sm leading-5 text-balance text-[#0e1e38]">
         Please tell your waiter what you would like.
       </p>
-      <p className="mt-4 text-[11px] text-[#5b6b80]">Dinevo by Scanora Digital</p>
+      <p className="mt-4 text-[11px] text-[#5b6b80]">Scanora Digital</p>
     </div>
   );
 }
