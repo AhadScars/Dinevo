@@ -58,6 +58,20 @@ export function CompanyFrame({ children }: { children: React.ReactNode }) {
             <p className="font-[family-name:var(--font-menu)] text-4xl leading-none">Scanora</p>
             <p className="mt-3 text-sm text-[#c9d4e8]">Scanora Digital. Where Scanner Meets Technology.</p>
             <p className="mt-4 max-w-sm text-sm leading-6 text-[#d5e2f5]">Building smart, simple, and accessible digital solutions that make everyday experiences seamless.</p>
+            <div className="mt-5 flex gap-3">
+              <a href="https://www.instagram.com/scanoradigital" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#d5e2f5] hover:border-white hover:text-white">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a href="https://www.facebook.com/people/Scanora-Digital/61595312403557/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#d5e2f5] hover:border-white hover:text-white">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
+                  <path d="M14.5 8.5V6.8c0-.7.5-1 1.2-1H17V3h-2.1C12.4 3 11 4.5 11 6.6v1.9H9v2.8h2V21h3.5v-9.7h2.3l.4-2.8h-2.7z" />
+                </svg>
+              </a>
+            </div>
           </div>
           <nav aria-label="Quick links">
             <p className="text-xs tracking-[0.16em] text-[#9eb6ff] uppercase">Quick links</p>
