@@ -163,13 +163,13 @@ export default async function HomePage() {
       <section className="border-t border-[#e5e7eb] bg-[#f4f7ff]">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="text-xs tracking-[0.18em] text-[#5b6b80] uppercase">Get in touch</p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Have An Idea? Let&apos;s Make It Digital.</h2>
+            <p className="text-xs tracking-[0.18em] text-[#5b6b80]">Get in Touch</p>
+            <h2 className="mt-3 max-w-xl font-display text-3xl tracking-tight text-[#0b1f44] sm:text-4xl">Have a Digital Product Idea? Let&apos;s Make It Happen.</h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-[#3d4d66]">
-              Whether you&apos;re looking for a smarter way to connect customers, exploring our products, or interested in something new, we&apos;d love to hear from you.
+              Whether you&apos;re looking to build a powerful digital product, explore innovative solutions, or turn your business idea into reality, we&apos;d love to hear from you.
             </p>
             <p className="mt-3 max-w-xl text-base leading-7 text-[#3d4d66]">
-              Have a restaurant? Ask us about Dinevo. Have a new idea or business requirement? Let&apos;s discuss how Scanora Digital can help.
+              Have an idea for a SaaS platform, web application, or any other digital product? Let&apos;s discuss how Scanora Digital can help you transform your vision into a smart, scalable, and impactful digital solution.
             </p>
           </div>
           <div className="rounded-[28px] border border-[#e5e7eb] bg-white p-6 shadow-[0_16px_40px_rgba(11,31,68,0.08)] sm:p-8">
