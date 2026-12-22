@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     template: "%s · Dinevo",
   },
   description: "Scanora Digital. Where Scanner Meets Technology.",
+  verification: {
+    google: "B5szAxHTr32LUgyHk4pFKuRmOm12EtgoEvVQ_3fA2NE",
+  },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
