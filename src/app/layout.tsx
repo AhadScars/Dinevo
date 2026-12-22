@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Libre_Franklin, Lobster, Poppins } from "next/font/google";
 import { connection } from "next/server";
+import Script from "next/script";
 import "./globals.css";
 
 const sans = Libre_Franklin({
@@ -35,6 +36,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   await connection();
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${script.variable} h-full antialiased`}>
+      <head>
+        <Script id="google-tag-init" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'GTM-MZWKW52C');`}
+        </Script>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-MZWKW52C" strategy="beforeInteractive" />
+      </head>
       <body className="min-h-full">{children}</body>
     </html>
   );
