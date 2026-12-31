@@ -5,8 +5,28 @@ import { CardRings, SoftDots } from "@/components/navy-motion";
 import { readEnv } from "@/lib/env";
 
 export const metadata = {
-  title: { absolute: "Scanora Digital" },
-  description: "Scanora Digital. Where Scanner Meets Technology. Dinevo, our QR menu, is the product you can use today.",
+  title: { absolute: "Scanora Digital | Smart QR, NFC & Digital Business Solutions." },
+  description:
+    "Grow your business with Scanora Digital's QR menus, Google Review solutions, NFC cards, billing systems and cyber cafe services. Contact us today!",
+  keywords: [
+    "Scanora Digital",
+    "Digital Menu",
+    "QR Code Menu",
+    "Restaurant Digital Menu",
+    "Google Review QR Code",
+    "Google Review Card",
+    "Smart NFC Card",
+    "Digital Visiting Card",
+    "NFC Business Card",
+    "Billing Software",
+    "Cyber Cafe",
+    "Smart QR Solutions",
+    "Restaurant Technology",
+    "Digital Business Solutions",
+    "Digital Services Kanpur",
+    "QR Menu India",
+    "Restaurant Billing System",
+  ],
 };
 
 const services = [
