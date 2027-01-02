@@ -10,10 +10,19 @@ import { Wordmark, primaryButton, quietButton } from "@/components/ui";
 import { readEnv } from "@/lib/env";
 import { getSession } from "@/lib/session";
 
+const dinevoTitle = "Restaurant Digital Menu | QR & NFC Menu | Dinevo";
+const dinevoDescription =
+  "Get a Digital Menu for Restaurants and Cafes with Dinevo by Scanora Digital. Explore smart QR Code Menus, NFC Menus and instant menu updates.";
+
 export const metadata = {
-  title: "QR menus for restaurants",
-  description:
-    "One QR for every table. Guests read your menu and order with the waiter. ₹199 a month without NFC. ₹249 a month with NFC.",
+  title: { absolute: dinevoTitle },
+  description: dinevoDescription,
+  openGraph: {
+    title: dinevoTitle,
+    description: dinevoDescription,
+    url: "https://www.scanoradigital.com/dinevo",
+    type: "website",
+  },
 };
 
 const nav = [
