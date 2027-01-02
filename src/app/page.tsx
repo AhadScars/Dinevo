@@ -4,12 +4,21 @@ import { CompanyFrame, companyEmail, modernPrimary } from "@/components/company-
 import { CardRings, SoftDots } from "@/components/navy-motion";
 import { readEnv } from "@/lib/env";
 
+const homeTitle = "Scanora Digital | Smart QR, NFC & Digital Business Solutions.";
+const homeDescription =
+  "Grow your business with Scanora Digital's QR menus, Google Review solutions, NFC cards, billing systems and cyber cafe services. Contact us today!";
+
 export const metadata = {
-  title: { absolute: "Scanora Digital | Smart QR, NFC & Digital Business Solutions." },
-  description:
-    "Grow your business with Scanora Digital's QR menus, Google Review solutions, NFC cards, billing systems and cyber cafe services. Contact us today!",
+  title: { absolute: homeTitle },
+  description: homeDescription,
   keywords:
     "Scanora Digital, Digital Menu, QR Code Menu, Restaurant Digital Menu, Google Review QR Code, Google Review Card, Smart NFC Card, Digital Visiting Card, NFC Business Card, Billing Software, Cyber Cafe, Smart QR Solutions, Restaurant Technology, Digital Business Solutions, Digital Services Kanpur, QR Menu India, Restaurant Billing System",
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: "https://www.scanoradigital.com/",
+    type: "website",
+  },
 };
 
 const services = [
@@ -46,7 +55,7 @@ export default async function HomePage() {
   </span>
 </span>            </h1>
             <p className="mt-4 max-w-md text-base leading-7 text-[#3d4d66] md:mt-2 md:text-xs md:leading-5 lg:mt-6 lg:text-base lg:leading-7">
-              Complete digital scanner solutions for modern businesses. From Google Reviews and digital restaurant menus to cyber cafe management and billing systems — we make business operations simpler, faster, and more connected.
+              {homeDescription}
             </p>
             <div className="mt-6 flex flex-wrap gap-3 md:mt-3 md:flex-nowrap md:gap-2 lg:mt-8 lg:gap-3">
               <Link href="/contact" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#2f6bff] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white hover:bg-[#1f5bef] md:px-3 md:py-1.5 md:text-xs lg:px-6 lg:py-3 lg:text-base">
